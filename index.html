@@ -416,7 +416,7 @@ const SECOURS=[["shampooing-reparateur-acidic-bonding-concentrate", "Shampooing 
 let prods=SECOURS,live=false,cur='Tout',all=false;
 const MORE=document.getElementById('more');MORE.onclick=()=>{all=true;draw()};
 const F=document.getElementById('filters'),G=document.getElementById('grid');
-const fill=root=>root.querySelectorAll('.pic:not([data-done])').forEach(el=>{el.dataset.done=1;const cap=document.createElement('span');cap.className='cap';cap.textContent=el.dataset.cap||'';el.appendChild(cap);if(!el.dataset.img&&!el.dataset.src)return;const im=new Image();im.alt=el.dataset.cap||'';im.loading='lazy';im.decoding='async';im.onload=()=>{cap.remove();el.prepend(im)};im.src=el.dataset.src||('img/'+el.dataset.img+'.webp')});
+const fill=root=>root.querySelectorAll('.pic:not([data-done])').forEach(el=>{el.dataset.done=1;const cap=document.createElement('span');cap.className='cap';cap.textContent=el.dataset.cap||'';el.appendChild(cap);if(!el.dataset.img&&!el.dataset.src)return;const im=new Image();im.alt=el.dataset.cap||'';im.decoding='async';im.onload=()=>{cap.remove();el.prepend(im)};im.src=el.dataset.src||('img/'+el.dataset.img+'.webp')});
 const draw=()=>{
  const cs=['Tout',...CATS.filter(c=>prods.some(x=>x.c===c))];
  F.innerHTML=cs.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
