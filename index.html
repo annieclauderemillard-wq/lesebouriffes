@@ -53,6 +53,8 @@ b,strong{font-weight:600}a{color:inherit}
 .nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
 .nav a{text-decoration:none;padding:6px 0;color:var(--ink);white-space:nowrap}
 .nav a:hover{color:var(--deep)}
+.acct{background:var(--rose2);border:0;color:var(--deeper);width:48px;height:48px;border-radius:50%;cursor:pointer;flex:none;position:relative}
+.acct.on::after{content:"";position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#6BA36B;border:2px solid #fff}
 .cart{position:relative;background:var(--rose2);border:0;color:var(--deeper);width:48px;height:48px;border-radius:50%;cursor:pointer;flex:none}
 .cart b{position:absolute;top:-2px;right:-4px;background:var(--deep);color:#fff;font-size:11px;border-radius:10px;padding:1px 6px}
 .top .sm{display:none}
@@ -64,10 +66,11 @@ b,strong{font-weight:600}a{color:inherit}
  <div class="wrap">
   <a class="logo" href="#accueil"><img src="img/logo.webp" alt="Les Ébouriffés Bar Capillaire" width="84" height="84"></a>
   <nav class="nav" aria-label="Navigation principale">
-   <a href="#bar">Le Bar</a><a href="#melanges">Mélanges signature</a><a href="#mixologue">La mixologue</a><a href="#conseils">Conseils</a><a href="#salon">Le salon</a>
+   <a href="#bar">Le Bar</a><a href="#melanges">Mélanges signature</a><a href="#mixologue">La mixologue</a><a href="#conseils">Conseils</a><a href="#le-salon">Le salon</a>
   </nav>
   <button class="cart" type="button" aria-label="Panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 7h14l-1.2 12H6.2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b>0</b></button>
-  <a class="btn" href="#composer"><span class="lg">Composer mon mélange</span><span class="sm">Mon mélange</span></a>
+  <button class="acct" type="button" aria-label="Mon compte" data-acct><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  <a class="btn" href="#profil"><span class="lg">Mon profil capillaire</span><span class="sm">Mon profil</span></a>
  </div>
 </header>
 
@@ -88,13 +91,13 @@ b,strong{font-weight:600}a{color:inherit}
 @keyframes float{50%{transform:translateY(-8px)}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{order:-1;margin:0 auto 20px;max-width:440px}.chip{right:0}}
 </style>
-<section class="band hero" id="accueil" style="padding-top:clamp(32px,4vw,64px)">
+<section data-view="bar" class="band hero" id="accueil" style="padding-top:clamp(32px,4vw,64px)">
  <div class="wrap">
   <div>
    <span class="kick">Le bar capillaire de Varennes, en ligne</span>
    <h1>Les produits de votre salon, <em>et la façon de s'en servir.</em></h1>
    <p>Chez nous, chaque produit vient avec le mot de votre mixologue capillaire : pour qui il est fait, comment l'utiliser et avec quoi l'agencer. Comme au comptoir, mais chez vous.</p>
-   <div class="acts"><a class="btn" href="#composer">Composer mon mélange</a><a class="btn soft" href="#bar">Voir la carte</a></div>
+   <div class="acts"><a class="btn" href="#profil">Créer mon profil capillaire</a><a class="btn soft" href="#bar">Voir la carte</a></div>
   </div>
   <div class="stage">
    <div class="arch"><div class="pic" data-img="hero" data-cap="Le salon"></div></div>
@@ -112,12 +115,38 @@ b,strong{font-weight:600}a{color:inherit}
 .trust span{font-size:14px;color:var(--soft)}
 @media(max-width:700px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
 </style>
-<div class="trust"><div class="wrap">
+<div class="trust" data-view="bar"><div class="wrap">
  <div><b>Testés au salon</b><span>chaque produit de la carte</span></div>
  <div><b>4,9 ★</b><span>36 avis Google</span></div>
  <div><b>7 ans</b><span>de conseils à Varennes</span></div>
  <div><b>Certifié</b><span>Green Circle Salons</span></div>
 </div></div>
+
+<style>
+.manif{background:var(--paper)}
+.manif .wrap{text-align:center}
+.manif h2{max-width:20em;margin:0 auto 14px}
+.manif .lead{max-width:38em;margin:0 auto;color:var(--soft)}
+.prom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;text-align:left}
+.prom div{background:var(--bg);border-radius:26px;padding:28px 26px}
+.prom i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--rose);color:var(--deeper);font-style:normal;margin-bottom:14px}
+.prom i svg{width:24px;height:24px}
+.prom b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:22px;line-height:1.25;margin-bottom:6px}
+.prom p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.prom{grid-template-columns:1fr}}
+</style>
+<section class="band manif reveal" data-view="bar" aria-label="Notre façon de conseiller">
+ <div class="wrap">
+  <span class="kick">Notre façon de faire</span>
+  <h2>Ici, on ne vous vendra pas tout le rayon.</h2>
+  <p class="lead">Les grandes surfaces vendent les mêmes marques, souvent en rabais. Ce qu'elles ne vendent pas, c'est le regard d'une coiffeuse qui connaît vos cheveux. Chez nous, on vous conseille ce dont vous avez besoin, et rien de plus.</p>
+  <div class="prom">
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i><b>Un vrai humain derrière chaque conseil</b><p>Chaque fiche est écrite par Martine et son équipe, et une styliste vous répond quand vous avez une question.</p></div>
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9"/></svg></i><b>Le bon produit, pas le plus en rabais</b><p>Une routine pensée pour vos cheveux, avec le mode d'emploi. Mieux vaut deux produits bien utilisés que dix qui dorment sous l'évier.</p></div>
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 8v8"/></svg></i><b>Moins, mais mieux</b><p>Acheter juste, c'est aussi plus vert : formats litre, cueillette au salon et un salon certifié Green Circle.</p></div>
+  </div>
+ </div>
+</section>
 
 <style>
 .needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:34px}
@@ -144,7 +173,7 @@ b,strong{font-weight:600}a{color:inherit}
 @media(max-width:1000px){.grid,.needs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.grid,.needs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 </style>
-<section class="band reveal" id="bar">
+<section data-view="bar" class="band reveal" id="bar">
  <div class="wrap">
   <div class="head"><div><span class="kick">La carte</span><h2 style="margin:0">Le Bar · Boutique en ligne</h2></div><p>Choisissez selon vos cheveux, pas selon la marque. Chaque produit a sa fiche conseil : mode d'emploi, erreurs à éviter et accords.</p></div>
   <div class="needs" id="needs" role="group" aria-label="Magasiner par besoin"></div>
@@ -168,9 +197,9 @@ b,strong{font-weight:600}a{color:inherit}
 .mixc .price s{color:var(--soft)}
 @media(max-width:900px){.mixes{grid-template-columns:1fr}}
 </style>
-<section class="band mix reveal" id="melanges">
+<section data-view="bar" class="band mix reveal" id="melanges">
  <div class="wrap">
-  <div class="head"><div><span class="kick">Composés par la mixologue</span><h2 style="margin:0">Mélanges signature · Routines complètes</h2></div><p style="color:var(--deeper)">Trois produits qui travaillent ensemble, dans le bon ordre. 10 % de moins qu'à l'unité.</p></div>
+  <div class="head"><div><span class="kick">Composés par la mixologue</span><h2 style="margin:0">Mélanges signature · Routines complètes</h2></div><p style="color:var(--deeper)">Trois produits qui travaillent ensemble, dans le bon ordre. Pas un de trop.</p></div>
   <div class="mixes" id="mixes"></div>
  </div>
 </section>
@@ -193,9 +222,38 @@ b,strong{font-weight:600}a{color:inherit}
 .res .it small{display:block;color:var(--soft);font-size:13px}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style>
-<section class="band quiz reveal" id="composer">
+<style>
+.pf{border:0;margin:0 0 26px;padding:0}
+.pf legend{font-family:"Playfair Display",serif;font-size:21px;margin-bottom:4px;padding:0}
+.pf .hint{font-size:13px;color:var(--soft);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:40px;background:var(--bg);font-size:15px;cursor:pointer;transition:all .2s}
+.chips input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--deeper);outline-offset:2px}
+.steps-top{display:flex;gap:8px;margin-bottom:26px;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.steps-top span{padding:6px 12px;border-radius:20px;background:var(--bg)}
+.steps-top span.on{background:var(--rose);color:var(--deeper);font-weight:500}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field input{min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font:16px Raleway,sans-serif;background:var(--bg)}
+.profile{background:linear-gradient(150deg,var(--rose2),var(--rose));border-radius:24px;padding:26px 28px;margin-bottom:26px}
+.profile h3{font-size:clamp(24px,3vw,30px);margin:4px 0 12px}
+.traits{display:flex;flex-wrap:wrap;gap:8px}
+.traits span{background:#fff;border-radius:20px;padding:5px 12px;font-size:14px}
+.baskets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 26px}
+.basket{border:1px solid var(--line);border-radius:22px;padding:22px}
+.basket h4{font-family:"Playfair Display",serif;font-weight:400;font-size:21px;margin:0 0 4px}
+.basket ul{margin:10px 0 14px;padding-left:18px;font-size:15px}
+.basket .tot{font-weight:500;margin-bottom:12px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.picks button{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg);border:0;border-radius:16px;padding:14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.picks button small{color:var(--soft)}
+@media(max-width:700px){.baskets,.picks{grid-template-columns:1fr}}
+</style>
+<section class="band quiz reveal" id="profil" data-view="bar">
  <div class="wrap">
-  <div style="text-align:center;margin-bottom:30px"><span class="kick">Comme au comptoir</span><h2 style="margin:0">Composer mon mélange</h2><p style="color:var(--soft);max-width:32em;margin:12px auto 0">Cinq questions, une minute, et votre mixologue vous propose une routine faite pour vos cheveux.</p></div>
+  <div style="text-align:center;margin-bottom:30px"><span class="kick">Comme en consultation</span><h2 style="margin:0">Mon profil capillaire</h2><p style="color:var(--soft);max-width:36em;margin:12px auto 0">Décrivez vos cheveux, créez votre compte, et votre mixologue vous propose des paniers faits pour vous. Votre profil reste dans votre compte : on s'en souvient à chaque visite.</p></div>
   <div class="qbox" id="qbox" aria-live="polite"></div>
  </div>
 </section>
@@ -210,7 +268,7 @@ b,strong{font-weight:600}a{color:inherit}
 .vids svg{width:34px;height:34px;display:block;margin:0 auto 6px}
 @media(max-width:860px){.mx .wrap{grid-template-columns:1fr}.mx .pic{aspect-ratio:1;max-width:420px}}
 </style>
-<section class="band mx reveal" id="mixologue">
+<section data-view="bar" class="band mx reveal" id="mixologue">
  <div class="wrap">
   <div class="pic" data-img="couleur" data-cap="Photo de Martine à venir"></div>
   <div>
@@ -241,7 +299,7 @@ b,strong{font-weight:600}a{color:inherit}
 .tip ul{margin:0;padding:0 28px 28px 46px;color:var(--ink);font-size:15px}.tip li{margin-bottom:8px}
 @media(max-width:860px){.tips{grid-template-columns:1fr}}
 </style>
-<section class="band reveal" id="conseils">
+<section data-view="bar" class="band reveal" id="conseils">
  <div class="wrap">
   <div class="head"><div><span class="kick">Les gestes qui changent tout</span><h2 style="margin:0">Conseils de la mixologue</h2></div><p>Des petits gestes à adopter entre deux visites au comptoir.</p></div>
   <div class="tips">
@@ -259,7 +317,7 @@ b,strong{font-weight:600}a{color:inherit}
 .quotes blockquote{margin:0;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.35}
 .quotes cite{display:block;margin-top:18px;font-style:normal;font-size:14px;color:var(--deeper)}
 </style>
-<section class="band quotes reveal" aria-label="Avis de clientes">
+<section data-view="bar" class="band quotes reveal" aria-label="Avis de clientes">
  <div class="wrap">
   <div style="color:var(--deep);letter-spacing:4px;margin-bottom:18px">★★★★★</div>
   <blockquote>« Joëlle est une coiffeuse d'expérience et c'est pour moi la meilleure, ça fait plus de 15 ans que je la suis ! »</blockquote>
@@ -278,21 +336,92 @@ b,strong{font-weight:600}a{color:inherit}
 .hours tr.today td{font-weight:600}
 @media(max-width:860px){.salon .wrap{grid-template-columns:1fr}}
 </style>
-<section class="band salon reveal" id="salon" style="background:var(--paper)">
- <div class="wrap">
-  <div>
-   <span class="kick">Là où tout a commencé</span>
-   <h2>Le salon</h2>
-   <span class="full">Notre salon affiche complet</span>
-   <p style="color:var(--soft)">Depuis 7 ans, notre salon éco-responsable de Varennes prend soin d'une clientèle fidèle. Nous n'acceptons plus de nouvelles clientes pour l'instant, mais toute notre expertise se retrouve au Bar, en ligne.</p>
-   <p style="color:var(--soft)">Certifié Green Circle Salons : cheveux, papier d'aluminium et produits chimiques sont détournés des sites d'enfouissement.</p>
-   <h3 style="margin-top:22px;font-size:19px">Cueillette au salon</h3>
-   <table class="hours" id="hours"></table>
-   <p style="font-size:15px;margin-top:16px">1623, route 132, local 2, Varennes (Québec) J3X 1P7<br>450 929-2777 · salon@lesebouriffesbarcapillaire.com<br><a href="https://www.facebook.com/lesebouriffesbarcapillaire/">Facebook</a> · <a href="https://www.google.com/maps/search/?api=1&query=1623+route+132+Varennes+QC">Itinéraire</a></p>
-  </div>
-  <div class="duo"><div class="pic" data-img="salon" data-cap="L'intérieur du salon"></div><div class="pic" data-img="deco" data-cap="Un coin du salon"></div></div>
+<section class="band reveal" data-view="bar" style="background:var(--paper)">
+ <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center">
+  <div class="pic" data-img="salon" data-cap="Le salon" style="aspect-ratio:4/3"></div>
+  <div><span class="kick">Là où tout a commencé</span><h2>Un salon de quartier, éco-responsable, qui prend le temps</h2><p style="color:var(--soft)">Depuis 7 ans à Varennes, Les Ébouriffés soigne une clientèle fidèle, au point d'afficher complet. Le Bar en ligne, c'est notre façon de partager ces conseils avec tout le monde.</p><a class="btn soft" href="#le-salon">Découvrir le salon</a></div>
  </div>
 </section>
+<style>
+.sv-hero{background:linear-gradient(180deg,var(--bg),var(--rose2))}
+.sv-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.sv-hero h1{font-size:clamp(40px,5vw,62px);margin:0 0 18px}
+.sv-hero .pic{aspect-ratio:1;border-radius:260px 260px 26px 26px}
+.full{display:inline-block;background:var(--rose);color:var(--deeper);border-radius:30px;padding:6px 14px;font-size:14px;margin-bottom:14px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.story h2{font-size:clamp(28px,3.4vw,40px)}
+.story p{color:var(--soft)}
+.mission{background:var(--rose);text-align:center}
+.mission blockquote{margin:0 auto;max-width:24em;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(26px,3.4vw,40px);line-height:1.3}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps3 div{background:var(--paper);border-radius:24px;padding:28px 26px}
+.steps3 div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--deep);color:var(--deep);font-family:"Playfair Display",serif;margin-bottom:12px}
+.steps3 b{display:block;font-weight:500;font-size:18px;margin-bottom:4px}.steps3 p{margin:0;color:var(--soft);font-size:15px}
+.eco{background:#EEF2EA}
+.eco .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.eco .grid4 div{background:#fff;border-radius:22px;padding:24px}
+.eco .grid4 b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:21px;line-height:1.2;margin-bottom:6px;color:#4E6B4A}
+.eco .grid4 p{margin:0;font-size:15px;color:var(--soft)}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.team div{text-align:center}.team .pic{aspect-ratio:3/4;border-radius:120px 120px 18px 18px;margin-bottom:10px}
+.team b{display:block;font-weight:500}.team span{font-size:14px;color:var(--soft)}
+.hours{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{font-weight:600}
+@media(max-width:900px){.sv-hero .wrap,.story{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}.eco .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.eco .grid4{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div data-view="salon" hidden id="le-salon">
+<section class="band sv-hero">
+ <div class="wrap">
+  <div><span class="kick">Le salon</span><h1>Un salon de quartier qui prend le temps de vous écouter</h1><span class="full">Notre salon affiche complet</span><p style="color:var(--soft)">Depuis 7 ans, Les Ébouriffés Bar Capillaire accueille une clientèle fidèle à Varennes, dans un salon lumineux et éco-responsable. Aujourd'hui, nos chaises sont pleines, alors on a ouvert le Bar en ligne pour partager nos conseils avec tout le monde.</p><a class="btn" href="#bar">Visiter le Bar</a></div>
+  <div class="pic" data-img="hero" data-cap="Le salon"></div>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap story">
+  <div><span class="kick">Notre histoire</span><h2>Tout a commencé par une idée simple</h2><p>Martine a ouvert Les Ébouriffés avec une conviction : avant de couper, de colorer ou de recommander un produit, on écoute. Votre routine, vos habitudes, ce que vous aimez et ce qui vous décourage.</p><p>Le bouche-à-oreille a fait le reste. Des clientes nous suivent depuis plus de 15 ans, et le salon affiche maintenant complet.</p></div>
+  <div class="pic" data-img="deco" data-cap="Un coin du salon" style="aspect-ratio:4/3;align-self:center"></div>
+ </div>
+ <p class="note" style="max-width:1180px;margin:18px auto 0">Texte de départ à compléter avec Martine : année d'ouverture, son parcours, ce qui l'a menée à ouvrir son salon.</p>
+</section>
+<section class="band mission">
+ <div class="wrap"><span class="kick" style="color:var(--deeper)">Notre mission</span><blockquote>Être à l'écoute de chaque personne pour lui offrir ce dont ses cheveux ont vraiment besoin. Rien de plus, rien de moins.</blockquote></div>
+</section>
+<section class="band">
+ <div class="wrap"><div class="head"><div><span class="kick">Notre approche</span><h2 style="margin:0">Le conseil avant la vente</h2></div><p>C'est ce qui nous distingue des rayons de produits en rabais : on vous connaît, et on vous explique.</p></div>
+  <div class="steps3">
+   <div><b>On écoute avant de recommander</b><p>Votre type de cheveux, votre couleur, votre routine du matin et votre budget.</p></div>
+   <div><b>On explique le geste</b><p>La bonne quantité, le bon moment, les erreurs à éviter. Le meilleur produit mal utilisé ne donne rien.</p></div>
+   <div><b>On préfère vous voir satisfaite qu'acheter plus</b><p>Si un produit que vous avez déjà fait l'affaire, on vous le dira.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band eco">
+ <div class="wrap"><div class="head"><div><span class="kick" style="color:#4E6B4A">Nos engagements</span><h2 style="margin:0">Un salon éco-responsable, pour vrai</h2></div><p>Prendre soin de vos cheveux sans oublier la planète.</p></div>
+  <div class="grid4">
+   <div><b>Certifié Green Circle Salons</b><p>Cheveux, papier d'aluminium, contenants et surplus de couleur sont récupérés et détournés des sites d'enfouissement.</p></div>
+   <div><b>Moins, mais mieux</b><p>On vous conseille seulement ce dont vous avez besoin. Moins de produits achetés pour rien, c'est moins de déchets.</p></div>
+   <div><b>Formats litre</b><p>Vos produits préférés en grand format, avec moins de plastique et une pompe à réutiliser.</p></div>
+   <div><b>Cueillette au salon</b><p>Commandez en ligne et passez chercher vos produits : moins de transport, moins d'emballage.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">À valider avec Martine : les matières récupérées et les autres gestes verts du salon.</p>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap"><div class="head"><div><span class="kick">Derrière le comptoir</span><h2 style="margin:0">L'équipe</h2></div><p>Quatre stylistes et une technicienne en coloration. Les noms et les photos seront ajoutés avec Martine.</p></div>
+  <div class="team" id="team"></div>
+ </div>
+</section>
+<section class="band" style="background:var(--paper)">
+ <div class="wrap story">
+  <div><span class="kick">Cueillette au salon</span><h2>Nous trouver</h2><p style="color:var(--ink)">1623, route 132, local 2<br>Varennes (Québec) J3X 1P7<br>450 929-2777 · salon@lesebouriffesbarcapillaire.com</p><p><a href="https://www.facebook.com/lesebouriffesbarcapillaire/">Facebook</a> · <a href="https://www.google.com/maps/search/?api=1&query=1623+route+132+Varennes+QC">Itinéraire</a></p></div>
+  <div><h3 style="font-size:20px;margin:0">Heures de cueillette</h3><table class="hours" id="hours"></table></div>
+ </div>
+</section>
+</div>
+
 
 <style>
 .news{background:var(--deep);color:#fff;text-align:center}
@@ -303,9 +432,9 @@ b,strong{font-weight:600}a{color:inherit}
 .news .ok{margin-top:16px;font-size:15px;min-height:1.5em}
 </style>
 <section class="band news" style="padding-block:clamp(56px,7vw,96px)">
- <span class="kick" style="color:#fbe2e2">Le carnet de la mixologue</span>
- <h2>10 % sur votre première commande</h2>
- <p>Un conseil, un geste en vidéo et les promos en primeur, une fois par mois.</p>
+ <span class="kick" style="color:#fbe2e2">Infolettre</span>
+ <h2>Le carnet de la mixologue</h2>
+ <p>Un geste expliqué en vidéo, une routine de saison et les nouveautés du Bar. Une fois par mois, c'est tout.</p>
  <form id="nl"><label for="em" style="position:absolute;left:-9999px">Courriel</label><input id="em" type="email" required placeholder="Votre courriel"><button class="btn light" type="submit">Je m'inscris</button></form>
  <div class="ok" id="ok" role="status"></div>
 </section>
@@ -349,6 +478,8 @@ b,strong{font-weight:600}a{color:inherit}
 <div class="layer" id="fiche" hidden role="dialog" aria-modal="true" aria-label="Fiche produit"><div class="panel fiche"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll" id="fbody"></div><div class="foot2"><b id="fprice"></b><button class="btn" type="button" id="fadd">Ajouter au panier</button></div></div></div>
 <div class="layer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Panier"><div class="panel cartp"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div class="body"><h3 style="margin:0 0 10px">Votre panier</h3><div id="lines"></div></div></div><div class="foot2" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Sous-total</span><span id="subtotal">0,00 $</span></div><a class="btn" id="pay" href="#" aria-disabled="true">Passer à la caisse</a><p class="note" style="margin:0">Cueillette gratuite au salon ou livraison au Québec. Taxes et livraison calculées à la caisse.</p></div></div></div>
 <div class="layer" id="ask" hidden role="dialog" aria-modal="true" aria-label="Demander à la mixologue"><div class="panel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div style="padding:30px 26px"><span class="kick">Une question sur un produit ?</span><h3 style="font-size:26px">Demander à la mixologue</h3><p style="color:var(--soft);font-size:15px">Décrivez vos cheveux et ce que vous cherchez. Martine ou une styliste vous répond, habituellement en 48 h.</p><form id="askf" style="display:grid;gap:12px;margin-top:16px"><input required placeholder="Votre prénom" style="min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:16px Raleway"><input required type="email" placeholder="Votre courriel" style="min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:16px Raleway"><textarea required rows="5" placeholder="Mes cheveux sont… et je cherche…" style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px Raleway"></textarea><button class="btn" type="submit">Envoyer ma question</button><p class="note" id="askok" role="status" style="margin:0"></p></form></div></div></div></div>
+
+<div class="layer" id="acctp" hidden role="dialog" aria-modal="true" aria-label="Mon compte"><div class="panel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div style="padding:30px 26px" id="acctbody"></div></div></div></div>
 
 <div id="toast" role="status" aria-live="polite" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--deeper);color:#fff;padding:12px 20px;border-radius:40px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60;max-width:90vw"></div>
 
@@ -411,7 +542,7 @@ const render=()=>{let rows,tot,n;
  if(cart){rows=cart.lines.nodes.map(l=>[l.merchandise.product.title,l.quantity,l.merchandise.price.amount*l.quantity]);tot=+cart.cost.subtotalAmount.amount;n=cart.totalQuantity;PAY.href=cart.checkoutUrl;PAY.removeAttribute('aria-disabled');PAY.textContent='Passer à la caisse'}
  else{rows=demo.map(x=>[x.n,x.q,x.p*x.q]);tot=rows.reduce((s,r)=>s+r[2],0);n=demo.reduce((s,x)=>s+x.q,0);PAY.href='#';PAY.setAttribute('aria-disabled','true');PAY.textContent=live?'Passer à la caisse':'Caisse disponible au lancement'}
  $('.cart b').textContent=n;
- $('#lines').innerHTML=rows.length?rows.map(r=>`<div class="line"><span>${esc(r[0])} <small>× ${r[1]}</small></span><b>${money(r[2])}</b></div>`).join(''):'<p class="note">Votre panier est vide. Composez votre mélange ou parcourez la carte.</p>';
+ $('#lines').innerHTML=rows.length?rows.map(r=>`<div class="line"><span>${esc(r[0])} <small>× ${r[1]}</small></span><b>${money(r[2])}</b></div>`).join(''):'<p class="note">Votre panier est vide. Créez votre profil capillaire ou parcourez la carte.</p>';
  $('#subtotal').textContent=money(tot)};
 const add=(hs,label)=>{const xs=hs.map(h=>byH[h]).filter(Boolean);if(!xs.length)return;
  if(live&&xs.every(x=>x.vid)){const lines=xs.map(x=>({merchandiseId:x.vid,quantity:1}));
@@ -426,37 +557,65 @@ if(SHOP.token){sf('{products(first:100){nodes{handle featuredImage{url(transform
 
 /* ---- Mélanges signature ---- */
 const drawMix=()=>{$('#mixes').innerHTML=MIX.map((m,i)=>{const xs=m.items.map(h=>byH[h]).filter(Boolean);const tot=xs.reduce((s,x)=>s+x.p,0);
- return `<article class="mixc"><span class="kick" style="position:relative;margin:0;font-size:16px">Mélange signature</span><h3>${esc(m.n)}</h3><p class="for">${esc(m.f)}</p><ol>${xs.map(x=>`<li><a href="#" data-open="${esc(x.h)}">${esc(x.n)}</a></li>`).join('')}</ol><div class="price"><b>${money(tot*.9)}</b><s>${money(tot)}</s></div><button class="btn" type="button" data-mix="${i}">Ajouter le mélange</button></article>`}).join('')};
+ return `<article class="mixc"><span class="kick" style="position:relative;margin:0;font-size:16px">Mélange signature</span><h3>${esc(m.n)}</h3><p class="for">${esc(m.f)}</p><ol>${xs.map(x=>`<li><a href="#" data-open="${esc(x.h)}">${esc(x.n)}</a></li>`).join('')}</ol><div class="price"><b>${money(tot)}</b></div><button class="btn" type="button" data-mix="${i}">Ajouter le mélange</button></article>`}).join('')};
 $('#mixes').addEventListener('click',e=>{const a=e.target.closest('a[data-open]');if(a)e.preventDefault();const b=e.target.closest('[data-mix]');if(b){const m=MIX[+b.dataset.mix];add(m.items,m.n)}});
-$('#mixes').insertAdjacentHTML('afterend','<p class="note" style="margin-top:14px;color:var(--deeper)">Le rabais de 10 % sur les mélanges sera appliqué à la caisse lors du lancement.</p>');
 
-/* ---- Composer mon mélange ---- */
-const Q=[
- {q:'Comment sont vos cheveux au naturel ?',o:[['Raides','raide'],['Ondulés','ondule'],['Bouclés ou frisés','boucle'],['Je ne sais pas trop','raide']]},
- {q:'Sont-ils colorés, méchés ou décolorés ?',o:[['Oui, blonds ou méchés','blond'],['Oui, coloration foncée ou cuivrée','couleur'],['Non, couleur naturelle','naturel']]},
- {q:'Quel est votre principal souci ?',o:[['Ils sont abîmés ou cassants','abime'],['Ils manquent de volume','fin'],['Ils frisent ou gonflent','frisottis'],['Ma couleur ternit','terne'],['Mon cuir chevelu me démange','cuir']]},
- {q:'Utilisez-vous le séchoir ou le fer ?',o:[['Presque tous les jours','chaleur'],['De temps en temps','parfois'],['Presque jamais','jamais']]},
- {q:'Combien de temps le matin ?',o:[['5 minutes, max !','rapide'],['Le temps qu\'il faut','temps']]}];
-let step=0,ans=[];const QB=$('#qbox');
-const recommend=()=>{const [t,c,s,h,m]=ans;let r=[];
- if(s==='cuir')r=['shampooing-antipelliculaire-scalp-relief','revitalisant-reparateur-acidic-bonding-concentrate'];
- else if(t==='boucle')r=['shampooing-boucles-acidic-bonding-curls','revitalisant-boucles-acidic-bonding-curls',s==='frisottis'?'creme-sans-rincage-acidic-bonding-curls':'mousse-pour-boucles'];
- else if(s==='fin')r=['shampooing-densifiant-acidic-grow-full','revitalisant-densifiant-acidic-grow-full',m==='rapide'?'poudre-volumisante-puff-me':'serum-cuir-chevelu-et-cheveux-acidic-grow-full'];
- else if(c!=='naturel'&&(s==='terne'||c==='blond'))r=['shampooing-eclat-couleur-acidic-color-gloss','revitalisant-eclat-couleur-acidic-color-gloss','traitement-brillance-miroir-acidic-color-gloss'];
- else if(s==='abime'||c==='blond')r=['shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','masque-liquide-5-minutes-acidic-bonding-concentrate'];
- else if(s==='frisottis')r=['shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','spray-anti-frisottis-dream-coat'];
- else r=['shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','soin-multi-bienfaits-one-united'];
- if(h==='chaleur'&&!r.some(x=>/protecteur|soin-sans-rincage|quick-blowout/.test(x)))r.push(c!=='naturel'?'protecteur-thermique-sans-rincage-acidic-color-gloss':'soin-sans-rincage-acidic-bonding-concentrate');
- if(m==='rapide'&&r.length<4&&t!=='boucle')r.push('accelerateur-de-sechage-quick-blowout');
- return r.slice(0,4)};
-const drawQ=()=>{if(step<Q.length){const s=Q[step];QB.innerHTML=`<div class="qbar"><i style="width:${step/Q.length*100}%"></i></div><p class="qstep">Question ${step+1} sur ${Q.length}</p><p class="qq">${esc(s.q)}</p><div class="opts">${s.o.map(([l,v])=>`<button type="button" data-v="${v}">${esc(l)}</button>`).join('')}</div>${step?'<button class="qback" type="button" data-back>Revenir</button>':''}`;return}
- const r=recommend().map(h=>byH[h]).filter(Boolean),tot=r.reduce((s,x)=>s+x.p,0);
- QB.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="res"><span class="kick">Votre mélange est prêt</span><h3>La routine que votre mixologue vous propose</h3><div class="lst">${r.map((x,i)=>`<div class="it"><span>${i+1}</span><span><a href="#" data-open="${esc(x.h)}">${esc(x.n)}</a><small>${esc(x.how.match(/^[^.!?]+[.!?]/)?.[0]||x.how)}</small></span><b style="font-weight:500">${money(x.p)}</b></div>`).join('')}</div><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" data-addall>Ajouter mon mélange · ${money(tot)}</button><button class="qback" type="button" data-restart>Recommencer</button></div><p class="note" style="margin-top:16px">Un doute ? <a href="#" data-ask>Demandez à la mixologue</a>, elle ajustera votre mélange.</p></div>`};
-QB.addEventListener('click',e=>{const o=e.target.closest('[data-v]');if(o){ans[step]=o.dataset.v;step++;drawQ();return}
- if(e.target.closest('[data-back]')){step--;drawQ();return}
- if(e.target.closest('[data-restart]')){step=0;ans=[];drawQ();return}
- if(e.target.closest('[data-addall]'))add(recommend(),'votre mélange');
+/* ---- Mon profil capillaire + compte ----
+   Prototype : le compte et le profil sont gardés dans ce navigateur seulement.
+   Au lancement : comptes clients Shopify (connexion par code reçu par courriel) et profil enregistré dans la fiche cliente. */
+const OPTS=[
+ {k:'len',q:'Longueur',o:[['court','Courts'],['mi','Mi-longs'],['long','Longs']]},
+ {k:'tex',q:'Texture au naturel',o:[['raide','Raides'],['ondule','Ondulés'],['boucle','Bouclés ou frisés']]},
+ {k:'epa',q:'Épaisseur',o:[['fin','Fins'],['moyen','Moyens'],['epais','Épais']]},
+ {k:'col',q:'Couleur',o:[['naturel','Naturelle'],['blond','Blonds, méchés ou décolorés'],['couleur','Colorés (foncé, cuivré, roux)']]},
+ {k:'con',q:'Vos préoccupations',multi:1,hint:'Choisissez tout ce qui s\'applique.',o:[['abime','Abîmés, cassants'],['sec','Secs, ternes'],['volume','Manque de volume'],['frisottis','Frisottis'],['terne','Couleur qui ternit ou jaunit'],['gras','Racines qui graissent vite'],['cuir','Cuir chevelu qui démange']]},
+ {k:'chal',q:'Séchoir ou fer',o:[['souvent','Presque tous les jours'],['parfois','De temps en temps'],['jamais','Presque jamais']]},
+ {k:'temps',q:'Votre temps le matin',o:[['rapide','5 minutes, maximum'],['temps','Le temps qu\'il faut']]},
+ {k:'pref',q:'Vos préférences',multi:1,hint:'Optionnel.',o:[['qc','Marques québécoises'],['eco','Formats économiques (litre)'],['cadeau','Je cherche aussi un cadeau']]}];
+const LAB=Object.fromEntries(OPTS.flatMap(g=>g.o.map(([v,l])=>[g.k+':'+v,l])));
+const AK='ebouriffes-compte';
+const load=()=>{try{return JSON.parse(localStorage.getItem(AK))||null}catch(e){return null}};
+const save=a=>{try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}};
+let acct=load(),draft=null,codeStep=null;const QB=$('#qbox');
+const routine=pr=>{const c=pr.con||[];let r=[];
+ if(c.includes('cuir'))r.push('shampooing-antipelliculaire-scalp-relief');
+ if(pr.tex==='boucle')r.push('shampooing-boucles-acidic-bonding-curls','revitalisant-boucles-acidic-bonding-curls',c.includes('frisottis')?'creme-sans-rincage-acidic-bonding-curls':'mousse-pour-boucles');
+ else if(pr.epa==='fin'||c.includes('volume'))r.push('shampooing-densifiant-acidic-grow-full','revitalisant-densifiant-acidic-grow-full',pr.temps==='rapide'?'poudre-volumisante-puff-me':'serum-cuir-chevelu-et-cheveux-acidic-grow-full');
+ else if(pr.col!=='naturel'&&(c.includes('terne')||pr.col==='blond')&&!c.includes('abime'))r.push('shampooing-eclat-couleur-acidic-color-gloss','revitalisant-eclat-couleur-acidic-color-gloss','traitement-brillance-miroir-acidic-color-gloss');
+ else if(c.includes('abime')||pr.col==='blond')r.push('shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','masque-liquide-5-minutes-acidic-bonding-concentrate');
+ else if(c.includes('sec'))r.push('shampooing-hydratant-gloss-me','revitalisant-reparateur-acidic-bonding-concentrate','soin-multi-bienfaits-one-united');
+ else r.push('shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','soin-multi-bienfaits-one-united');
+ if(c.includes('frisottis')&&pr.tex!=='boucle')r.push('spray-anti-frisottis-dream-coat');
+ if(pr.chal==='souvent'&&!r.some(x=>/protecteur|soin-sans-rincage|blowout/.test(x)))r.push(pr.col!=='naturel'?'protecteur-thermique-sans-rincage-acidic-color-gloss':'soin-sans-rincage-acidic-bonding-concentrate');
+ return [...new Set(r)].filter(h=>byH[h])};
+const needsOf=pr=>{const c=pr.con||[],s=new Set();if(pr.col!=='naturel')s.add('Colorés et blonds');if(pr.tex==='boucle')s.add('Boucles');if(pr.epa==='fin'||c.includes('volume'))s.add('Fins et volume');if(c.includes('abime')||c.includes('sec'))s.add('Secs et abîmés');if(c.includes('cuir'))s.add('Cuir chevelu');if(c.includes('frisottis')||c.includes('gras')||pr.chal==='souvent')s.add('Coiffage');if((pr.pref||[]).includes('cadeau'))s.add('Coffrets et cadeaux');return [...s]};
+const profName=pr=>{const tex={raide:'raides',ondule:'ondulés',boucle:'bouclés'}[pr.tex],col={naturel:'',blond:'blonds',couleur:'colorés'}[pr.col],epa={fin:'fins',moyen:'',epais:'épais'}[pr.epa];
+ const c=pr.con||[];const main=c.includes('abime')?'à réparer':c.includes('terne')?'à illuminer':c.includes('volume')?'en quête de volume':c.includes('frisottis')?'à apaiser':c.includes('sec')?'à hydrater':c.includes('cuir')?'au cuir chevelu sensible':'à chouchouter';
+ return `Cheveux ${[tex,epa,col].filter(Boolean).join(', ')} ${main}`};
+const formHTML=pr=>`<div class="steps-top"><span class="on">1. Vos cheveux</span><span>2. Votre compte</span><span>3. Votre profil et vos paniers</span></div><form id="pform">${OPTS.map(g=>`<fieldset class="pf"><legend>${esc(g.q)}</legend>${g.hint?`<p class="hint">${esc(g.hint)}</p>`:''}<div class="chips">${g.o.map(([v,l])=>{const on=g.multi?(pr&&(pr[g.k]||[]).includes(v)):(pr&&pr[g.k]===v);return `<label><input type="${g.multi?'checkbox':'radio'}" name="${g.k}" value="${v}"${on?' checked':''}${g.multi?'':' required'}><span>${esc(l)}</span></label>`}).join('')}</div></fieldset>`).join('')}<button class="btn" type="submit">Voir mon profil capillaire</button></form>`;
+const acctHTML=()=>`<div class="steps-top"><span>1. Vos cheveux</span><span class="on">2. Votre compte</span><span>3. Votre profil et vos paniers</span></div><span class="kick">Presque prêt !</span><h3 style="font-size:26px">Créez votre compte pour voir votre profil</h3><p style="color:var(--soft);font-size:15px;margin-top:0">Votre profil capillaire et vos paniers y seront gardés. Pas de mot de passe : vous recevrez un code par courriel pour vous connecter.</p>${codeStep?`<form id="cform"><div class="field"><label for="code">Code reçu à ${esc(codeStep.email)}</label><input id="code" inputmode="numeric" required placeholder="6 chiffres"></div><p class="note">Démo : entrez n'importe quels 6 chiffres.</p><button class="btn" type="submit">Créer mon compte</button></form>`:`<form id="aform"><div class="field"><label for="pn">Prénom</label><input id="pn" required autocomplete="given-name"></div><div class="field"><label for="ce">Courriel</label><input id="ce" type="email" required autocomplete="email"></div><label style="display:flex;gap:10px;font-size:14px;color:var(--soft);margin:4px 0 16px"><input type="checkbox" id="nlc" checked>Recevoir le carnet de la mixologue, une fois par mois</label><button class="btn" type="submit">Recevoir mon code</button></form>`}<button class="qback" type="button" data-edit>Revenir à mes réponses</button>`;
+const resultHTML=a=>{const pr=a.profile,r=routine(pr),ess=r.slice(0,2),all=r.slice(0,4),tot=l=>l.reduce((s,h)=>s+byH[h].p,0);
+ const picks=CAT.filter(x=>needsOf(pr).includes(x.need)&&!all.includes(x.h)).slice(0,6);
+ const traits=OPTS.flatMap(g=>g.multi?(pr[g.k]||[]).map(v=>LAB[g.k+':'+v]):[LAB[g.k+':'+pr[g.k]]]).filter(Boolean);
+ const bk=(n,d,l)=>`<div class="basket"><h4>${n}</h4><p class="note" style="margin:0">${d}</p><ul>${l.map(h=>`<li><a href="#" data-open="${esc(h)}">${esc(byH[h].n)}</a></li>`).join('')}</ul><div class="tot">${money(tot(l))}</div><button class="btn" type="button" data-basket="${esc(l.join(','))}" data-name="${esc(n)}">Ajouter ce panier</button></div>`;
+ return `<div class="steps-top"><span>1. Vos cheveux</span><span>2. Votre compte</span><span class="on">3. Votre profil et vos paniers</span></div><div class="profile"><span class="kick" style="margin:0">Bonjour ${esc(a.prenom)}, voici votre profil capillaire</span><h3>${esc(profName(pr))}</h3><div class="traits">${traits.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+ <span class="kick">Proposés par votre mixologue</span><h3 style="margin:0">Vos paniers</h3><p style="margin:4px 0 0;color:var(--soft);font-size:15px">Commencez par l'essentiel. Le reste viendra si vos cheveux en ont besoin.</p>
+ <div class="baskets">${bk('Panier essentiel','Les 2 gestes de base, à faire à chaque lavage.',ess)}${all.length>2?bk('Panier complet','Votre routine au complet, dans le bon ordre.',all):''}</div>
+ ${picks.length?`<h3 style="margin:0">Pour vos besoins</h3><p style="margin:4px 0 0;color:var(--soft);font-size:15px">D'autres produits de la carte qui correspondent à votre profil.</p><div class="picks">${picks.map(x=>`<button type="button" data-open="${esc(x.h)}"><b style="font-weight:500">${esc(x.n)}</b><small>${esc(x.b)} · ${money(x.p)}</small></button>`).join('')}</div>`:''}
+ <p class="note" style="margin-top:22px">Un doute ? <a href="#" data-ask>Demandez à la mixologue</a> : elle peut ajuster votre profil avec vous. · <button class="qback" type="button" data-edit style="margin:0">Modifier mon profil</button></p>`};
+const drawQ=()=>{QB.innerHTML=acct&&acct.profile&&!draft?resultHTML(acct):draft?acctHTML():formHTML(acct&&acct.profile);fill(QB);refreshAcct()};
+QB.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='pform'){const fd=new FormData(f),pr={};OPTS.forEach(g=>{pr[g.k]=g.multi?fd.getAll(g.k):fd.get(g.k)});if(acct){acct.profile=pr;save(acct);draft=null}else draft=pr;drawQ();QB.scrollIntoView({behavior:'smooth',block:'start'})}
+ if(f.id==='aform'){codeStep={prenom:$('#pn').value.trim(),email:$('#ce').value.trim()};drawQ()}
+ if(f.id==='cform'){if(!/^\d{6}$/.test($('#code').value.trim())){toast('Entrez les 6 chiffres du code.');return}acct={prenom:codeStep.prenom,email:codeStep.email,profile:draft};save(acct);draft=null;codeStep=null;drawQ();toast('Bienvenue, '+acct.prenom+' ! Votre profil est enregistré.')}});
+QB.addEventListener('click',e=>{if(e.target.closest('[data-edit]')){if(acct&&!draft){draft=null;QB.innerHTML=formHTML(acct.profile);acct.editing=1}else{const pr=draft;draft=null;codeStep=null;QB.innerHTML=formHTML(pr)}return}
+ const b=e.target.closest('[data-basket]');if(b)add(b.dataset.basket.split(','),b.dataset.name);
  if(e.target.closest('a[data-open]'))e.preventDefault()});
+const refreshAcct=()=>{$('[data-acct]').classList.toggle('on',!!acct);$('[data-acct]').setAttribute('aria-label',acct?'Mon compte, '+acct.prenom:'Mon compte')};
+const acctPanel=()=>{const B=$('#acctbody');
+ B.innerHTML=acct?`<span class="kick">Mon compte</span><h3 style="font-size:26px">Bonjour ${esc(acct.prenom)}</h3><p class="note" style="margin-top:-6px">${esc(acct.email)}</p>${acct.profile?`<div class="profile" style="padding:20px;margin:18px 0"><span class="note">Mon profil capillaire</span><h3 style="font-size:22px;margin:4px 0 0">${esc(profName(acct.profile))}</h3></div><a class="btn" href="#profil" data-closeacct>Voir mes paniers</a>`:`<a class="btn" href="#profil" data-closeacct>Créer mon profil capillaire</a>`}<div style="margin-top:26px;display:grid;gap:10px;font-size:15px"><a href="#profil" data-closeacct>Modifier mon profil</a><span class="note">Mes commandes : disponible au lancement de la boutique.</span><button class="qback" type="button" data-logout style="text-align:left;margin:0">Me déconnecter</button></div>`
+ :`<span class="kick">Mon compte</span><h3 style="font-size:26px">Votre profil capillaire vous attend</h3><p style="color:var(--soft);font-size:15px">Créez votre compte en faisant votre profil capillaire : vos paniers proposés et vos commandes seront toujours au même endroit.</p><a class="btn" href="#profil" data-closeacct>Créer mon profil capillaire</a><p class="note" style="margin-top:20px">Vous avez déjà un compte ? La connexion par code courriel sera active au lancement.</p>`;open('acctp')};
+document.addEventListener('click',e=>{if(e.target.closest('[data-acct]'))acctPanel();if(e.target.closest('[data-closeacct]'))close($('#acctp'));if(e.target.closest('[data-logout]')){try{localStorage.removeItem(AK)}catch(x){}acct=null;close($('#acctp'));drawQ();toast('Vous êtes déconnectée.')}});
 
 /* ---- Divers ---- */
 $('#askf').addEventListener('submit',e=>{e.preventDefault();$('#askok').textContent='Merci ! (démo : ce formulaire sera relié au courriel du salon)';e.target.reset()});
@@ -467,7 +626,12 @@ $('#hours').innerHTML=H.map((h,i)=>`<tr class="${i===d?'today':''}"><td>${h[0]}$
 const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>40),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-draw();drawMix();drawQ();render();fill(document);
+document.getElementById('team').innerHTML=[['Martine Dalpe','Propriétaire et mixologue'],['Styliste','Nom à venir'],['Styliste','Nom à venir'],['Styliste','Nom à venir'],['Coloriste','Nom à venir']].map(([a,b])=>`<div><div class="pic" data-cap="Photo à venir"></div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+const route=()=>{const s=location.hash==='#le-salon';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=(el.dataset.view==='salon')!==s);
+ document.querySelectorAll('.nav a').forEach(a=>a.style.color=(s&&a.getAttribute('href')==='#le-salon')?'var(--deep)':'');
+ if(s){scrollTo(0,0);document.querySelectorAll('#le-salon .pic').forEach(()=>{});fill(document)}else if(location.hash){const el=document.querySelector(location.hash);if(el)setTimeout(()=>el.scrollIntoView(),0)}};
+addEventListener('hashchange',route);
+draw();drawMix();drawQ();render();fill(document);route();
 }
 </script>
 </body>
