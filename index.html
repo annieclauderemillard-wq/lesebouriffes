@@ -48,8 +48,8 @@ b,strong{font-weight:600}a{color:inherit}
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 .top.scrolled{border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:26px;padding:12px max(6vw,18px)}
-.logo{display:block;flex:none;line-height:0}.logo img{width:84px;height:84px;border-radius:6px;display:block;transition:width .3s,height .3s}
-.top.scrolled .logo img{width:60px;height:60px}
+.logo{display:block;flex:none;line-height:0}.logo img{width:176px;height:auto;display:block;transition:width .3s}
+.top.scrolled .logo img{width:128px}
 .nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
 .nav a{text-decoration:none;padding:6px 0;color:var(--ink);white-space:nowrap}
 .nav a:hover{color:var(--deep)}
@@ -60,11 +60,11 @@ b,strong{font-weight:600}a{color:inherit}
 .top .sm{display:none}
 @media(max-width:1080px){.nav{display:none}.top .cart{margin-left:auto}}
 @media(max-width:520px){.top .lg{display:none}.top .sm{display:inline}}
-@media(max-width:460px){.logo img{width:64px;height:64px}.top .btn{padding:0 16px;font-size:14px;min-height:44px}}
+@media(max-width:460px){.top .wrap{gap:10px}.logo img,.top.scrolled .logo img{width:106px}.top .btn{padding:0 16px;font-size:14px;min-height:44px}}
 </style>
 <header class="top" id="top">
  <div class="wrap">
-  <a class="logo" href="#accueil"><img src="img/logo.webp" alt="Les Ébouriffés Bar Capillaire" width="84" height="84"></a>
+  <a class="logo" href="#accueil"><img src="img/logo-rose.webp" alt="Les Ébouriffés Bar Capillaire" width="176" height="89"></a>
   <nav class="nav" aria-label="Navigation principale">
    <a href="#bar">Le Bar</a><a href="#melanges">Mélanges signature</a><a href="#mixologue">La mixologue</a><a href="#conseils">Conseils</a><a href="#le-salon">Le salon</a>
   </nav>
@@ -375,16 +375,16 @@ b,strong{font-weight:600}a{color:inherit}
 <div data-view="salon" hidden id="le-salon">
 <section class="band sv-hero">
  <div class="wrap">
-  <div><span class="kick">Le salon</span><h1>Un salon de quartier qui prend le temps de vous écouter</h1><span class="full">Notre salon affiche complet</span><p style="color:var(--soft)">Depuis 7 ans, Les Ébouriffés Bar Capillaire accueille une clientèle fidèle à Varennes, dans un salon lumineux et éco-responsable. Aujourd'hui, nos chaises sont pleines, alors on a ouvert le Bar en ligne pour partager nos conseils avec tout le monde.</p><a class="btn" href="#bar">Visiter le Bar</a></div>
+  <div><img class="sv-logo" src="img/logo-rose.webp" alt="Les Ébouriffés Bar Capillaire" width="340" height="172"><h1>Un salon de quartier qui prend le temps de vous écouter</h1><span class="full">Notre salon affiche complet</span><p style="color:var(--soft)">Depuis 7 ans, Les Ébouriffés Bar Capillaire accueille une clientèle fidèle à Varennes, dans un salon lumineux et éco-responsable. Aujourd'hui, nos chaises sont pleines, alors on a ouvert le Bar en ligne pour partager nos conseils avec tout le monde.</p><a class="btn" href="#bar">Visiter le Bar</a></div>
   <div class="pic" data-img="hero" data-cap="Le salon"></div>
  </div>
 </section>
 <section class="band">
  <div class="wrap story">
-  <div><span class="kick">Notre histoire</span><h2>Tout a commencé par une idée simple</h2><p>Martine a ouvert Les Ébouriffés avec une conviction : avant de couper, de colorer ou de recommander un produit, on écoute. Votre routine, vos habitudes, ce que vous aimez et ce qui vous décourage.</p><p>Le bouche-à-oreille a fait le reste. Des clientes nous suivent depuis plus de 15 ans, et le salon affiche maintenant complet.</p></div>
+  <div><span class="kick">Notre histoire</span><h2>Née en 2019, à Varennes</h2><p>Les Ébouriffés Bar Capillaire a ouvert ses portes en 2019 sur la route 132, avec une idée simple : un salon où chaque tête est accueillie telle qu'elle est. Belle tignasse de lionne, afro incontrôlable ou cheveux raides comme de la broche à foin, on écoute d'abord, on coiffe ensuite.</p><p>Dès le départ, Martine et son équipe ont fait un choix : exercer leur passion en étant engagées envers notre belle planète. Le salon est aujourd'hui certifié Green Circle.</p><p>En 2022, on soufflait nos 3 bougies autour d'un 5 à 7 avec nos clientes. Depuis, le bouche-à-oreille a fait le reste : l'équipe compte quatre stylistes et une technicienne en coloration, nos clientes nous recommandent à 100 %, et le salon affiche complet.</p></div>
   <div class="pic" data-img="deco" data-cap="Un coin du salon" style="aspect-ratio:4/3;align-self:center"></div>
  </div>
- <p class="note" style="max-width:1180px;margin:18px auto 0">Texte de départ à compléter avec Martine : année d'ouverture, son parcours, ce qui l'a menée à ouvrir son salon.</p>
+ <p class="note" style="max-width:1180px;margin:18px auto 0">Tiré de la page Facebook et du site actuel. À valider avec Martine, et à enrichir avec son parcours avant 2019.</p>
 </section>
 <section class="band mission">
  <div class="wrap"><span class="kick" style="color:var(--deeper)">Notre mission</span><blockquote>Être à l'écoute de chaque personne pour lui offrir ce dont ses cheveux ont vraiment besoin. Rien de plus, rien de moins.</blockquote></div>
@@ -440,10 +440,13 @@ b,strong{font-weight:600}a{color:inherit}
 </section>
 
 <style>
+.foot img{display:block;width:min(300px,70vw);height:auto;margin:0 auto 26px}
+.sv-logo{display:block;width:min(340px,80%);height:auto;margin:0 0 26px}
 .foot{background:var(--bg);color:var(--soft);font-size:14px;text-align:center;padding-block:56px}
 .foot b{display:block;color:var(--deep);font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:28px;margin-bottom:6px}
 </style>
 <footer class="band foot">
+ <img src="img/logo-rose.webp" alt="Les Ébouriffés Bar Capillaire" width="300" height="152" loading="lazy">
  <b>Au plaisir de vous ébouriffer</b>
  Les Ébouriffés Bar Capillaire · Varennes · Prototype par Stratégie Pragmatik, décembre 2026
 </footer>
