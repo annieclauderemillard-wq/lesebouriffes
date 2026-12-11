@@ -58,7 +58,8 @@ b,strong{font-weight:600}a{color:inherit}
 .cart{position:relative;background:var(--rose2);border:0;color:var(--deeper);width:48px;height:48px;border-radius:50%;cursor:pointer;flex:none}
 .cart b{position:absolute;top:-2px;right:-4px;background:var(--deep);color:#fff;font-size:11px;border-radius:10px;padding:1px 6px}
 .top .sm{display:none}
-@media(max-width:1080px){.nav{display:none}.top .cart{margin-left:auto}}
+.nav{gap:34px;font-size:16px}.nav a{position:relative}.nav a.on{color:var(--deep);font-weight:500}.nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--deep)}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;row-gap:6px;padding-bottom:0}.top .cart{margin-left:auto}.nav{order:5;width:100%;margin:0;justify-content:space-around;gap:0;border-top:1px solid var(--line);padding:4px 0 2px;font-size:15px}.nav a{padding:10px 6px}.nav a.on::after{bottom:4px}}
 @media(max-width:520px){.top .lg{display:none}.top .sm{display:inline}}
 @media(max-width:460px){.top .wrap{gap:10px}.logo img,.top.scrolled .logo img{width:106px}.top .btn{padding:0 16px;font-size:14px;min-height:44px}}
 </style>
@@ -66,11 +67,10 @@ b,strong{font-weight:600}a{color:inherit}
  <div class="wrap">
   <a class="logo" href="#accueil"><img src="img/logo-noir.webp" alt="Les Ébouriffés Bar Capillaire" width="176" height="89"></a>
   <nav class="nav" aria-label="Navigation principale">
-   <a href="#bar">Le Bar</a><a href="#melanges">Mélanges signature</a><a href="#mixologue">La mixologue</a><a href="#conseils">Conseils</a><a href="#le-salon">Le salon</a>
+   <a href="#boutique" data-tab="bar">Boutique</a><a href="#profil" data-tab="profil">Mon profil</a><a href="#le-salon" data-tab="salon">Le salon</a>
   </nav>
   <button class="cart" type="button" aria-label="Panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 7h14l-1.2 12H6.2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b>0</b></button>
   <button class="acct" type="button" aria-label="Mon compte" data-acct><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
-  <a class="btn" href="#profil"><span class="lg">Mon profil capillaire</span><span class="sm">Mon profil</span></a>
  </div>
 </header>
 
@@ -282,9 +282,8 @@ b,strong{font-weight:600}a{color:inherit}
 .mtip b{display:block;font:italic 400 17px "Playfair Display",serif;color:var(--deeper)}
 
 </style>
-<section class="band quiz reveal" id="profil" data-view="bar">
+<section class="band quiz" id="profil" data-view="profil" hidden style="padding-top:clamp(36px,5vw,70px);min-height:80vh">
  <div class="wrap">
-  <div style="text-align:center;margin-bottom:30px"><span class="kick">Mon profil capillaire</span><h2 style="margin:0">Le quiz de la mixologue</h2></div>
   <div class="qbox" id="qbox" aria-live="polite"></div>
  </div>
 </section>
@@ -299,6 +298,20 @@ b,strong{font-weight:600}a{color:inherit}
 .vids svg{width:34px;height:34px;display:block;margin:0 auto 6px}
 @media(max-width:860px){.mx .wrap{grid-template-columns:1fr}.mx .pic{aspect-ratio:1;max-width:420px}}
 </style>
+<style>
+.qteaser{background:#141112;color:#E9CFC8}
+.qteaser .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:30px;align-items:center}
+.qteaser h2{color:#fff;margin:0 0 8px}.qteaser h2 em{color:#E7A9A0}
+.qteaser p{margin:0;max-width:34em}
+.qteaser .mag-menu{justify-content:flex-start;margin-top:18px}.qteaser .mag-menu span{color:#F6D8CC;border-color:rgba(246,216,204,.4)}
+@media(max-width:760px){.qteaser .wrap{grid-template-columns:1fr}}
+</style>
+<section data-view="bar" class="band qteaser reveal" aria-label="Le quiz de la mixologue">
+ <div class="wrap">
+  <div><span class="kick" style="color:#E7A9A0">Pas certaine de quoi choisir?</span><h2>Quel cocktail capillaire <em>es-tu?</em></h2><p>Fais le quiz de la mixologue : huit questions, deux minutes, et Martine te prépare tes paniers.</p><div class="mag-menu"><span>L'Espresso</span><span>Le Champagne rosé</span><span>La Sangria bohème</span><span>Le Mojito audacieux</span><span>La Tisane douce</span><span>Le Classique sur glace</span></div></div>
+  <a class="btn" href="#profil">Je fais le quiz</a>
+ </div>
+</section>
 <section data-view="bar" class="band mx reveal" id="mixologue">
  <div class="wrap">
   <div class="pic" data-img="couleur" data-cap="Photo de Martine à venir"></div>
@@ -638,7 +651,7 @@ const TR={tex:{raide:'Raides',ondule:'Ondulés',boucle:'Bouclés ou frisés'},ep
 const traitsOf=pr=>Object.entries(TR).flatMap(([k,m])=>[].concat(pr[k]||[]).map(v=>m[v])).filter(Boolean);
 const profName=pr=>pr&&pr.persona?PERS[pr.persona].n:'Profil à refaire';
 const menu=cur=>`<div class="mag-menu">${Object.entries(PERS).map(([k,p])=>`<span${k===cur?' class="on"':''}>${esc(p.n)}</span>`).join('')}</div>`;
-const introHTML=()=>`<div class="mag"><span class="mag-k">Le quiz de la mixologue</span><h3 class="mag-h">Quel cocktail capillaire<br><em>es-tu?</em></h3><p class="mag-p">Huit questions, deux minutes, comme les quiz des revues qu'on faisait au chalet. Réponds sans trop réfléchir : à la fin, Martine te révèle ton profil, et les produits qui vont avec.</p><button class="btn" type="button" data-start>Je fais le quiz</button><p class="mag-s">Les six cocktails de la carte</p>${menu()}</div>`;
+const introHTML=()=>`<div class="mag"><span class="mag-k">Le quiz de la mixologue</span><h3 class="mag-h">Quel cocktail capillaire<br><em>es-tu?</em></h3><p class="mag-p">Huit questions, deux minutes, comme les quiz qu'on faisait dans les revues. Réponds sans trop réfléchir : à la fin, Martine te révèle ton profil, et les produits qui vont avec.</p><button class="btn" type="button" data-start>Je fais le quiz</button><p class="mag-s">Les six cocktails de la carte</p>${menu()}</div>`;
 const qHTML=i=>`<div class="qbar"><i style="width:${i/QZ.length*100}%"></i></div><p class="qstep">Question ${i+1} sur ${QZ.length}</p><h3 class="qq">${esc(QZ[i].q)}</h3><div class="mag-opts">${QZ[i].o.map((o,j)=>`<button type="button" data-a="${j}"${quiz.ans[i]===j?' class="was"':''}><b>${L[j]}</b><span>${esc(o[0].charAt(0).toUpperCase()+o[0].slice(1))}</span></button>`).join('')}</div>${i?'<button class="qback" type="button" data-prev>← Question précédente</button>':''}`;
 const acctHTML=()=>`<div class="lock"><span class="mag-k" style="color:#E7A9A0">Ton résultat est prêt!</span><h3>Tu es... <span class="blur">${esc(PERS[draft.persona].n)}</span></h3><p>Crée ton compte pour découvrir ton cocktail capillaire et les paniers que Martine a préparés pour toi.</p></div><p style="color:var(--soft);font-size:15px">Ton résultat et tes paniers seront gardés dans ton compte. Pas de mot de passe : tu reçois un code par courriel pour te connecter.</p>${codeStep?`<form id="cform"><div class="field"><label for="code">Code reçu à ${esc(codeStep.email)}</label><input id="code" inputmode="numeric" required placeholder="6 chiffres"></div><p class="note">Démo : entre n'importe quels 6 chiffres.</p><button class="btn" type="submit">Voir mon résultat</button></form>`:`<form id="aform"><div class="field"><label for="pn">Prénom</label><input id="pn" required autocomplete="given-name"></div><div class="field"><label for="ce">Courriel</label><input id="ce" type="email" required autocomplete="email"></div><label style="display:flex;gap:10px;font-size:14px;color:var(--soft);margin:4px 0 16px"><input type="checkbox" id="nlc" checked>Recevoir le carnet de la mixologue, une fois par mois</label><button class="btn" type="submit">Recevoir mon code</button></form>`}<button class="qback" type="button" data-redo>Refaire le quiz</button>`;
 const resultHTML=a=>{const pr=a.profile,P=PERS[pr.persona],r=routine(pr),ess=r.slice(0,2),all=r.slice(0,4),tot=l=>l.reduce((s,h)=>s+byH[h].p,0);
@@ -651,7 +664,7 @@ const resultHTML=a=>{const pr=a.profile,P=PERS[pr.persona],r=routine(pr),ess=r.s
  <p class="mag-s" style="margin-top:28px;text-align:center">Les autres cocktails de la carte</p>${menu(pr.persona)}
  <p class="note" style="margin-top:22px">Pas certaine? <a href="#" data-ask>Écris-nous</a>, on va t'aider à choisir. · <button class="qback" type="button" data-redo style="margin:0">Refaire le quiz</button></p>`};
 const drawQ=()=>{QB.innerHTML=quiz?qHTML(quiz.i):draft?acctHTML():acct&&acct.profile?resultHTML(acct):introHTML();fill(QB);refreshAcct()};
-const top2=()=>QB.scrollIntoView({behavior:'smooth',block:'start'});
+const top2=()=>scrollTo({top:0,behavior:'smooth'});
 QB.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='aform'){codeStep={prenom:$('#pn').value.trim(),email:$('#ce').value.trim()};drawQ()}
  if(f.id==='cform'){if(!/^\d{6}$/.test($('#code').value.trim())){toast('Entre les 6 chiffres du code.');return}acct={prenom:codeStep.prenom,email:codeStep.email,profile:draft};save(acct);draft=null;codeStep=null;drawQ();top2();toast('Bienvenue, '+acct.prenom+'! Ton profil est enregistré.')}});
@@ -678,9 +691,9 @@ const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('scrolled
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.getElementById('team').innerHTML=[['Martine Dalpe','Propriétaire et mixologue'],['Styliste','Nom à venir'],['Styliste','Nom à venir'],['Styliste','Nom à venir'],['Coloriste','Nom à venir']].map(([a,b])=>`<div><div class="pic" data-cap="Photo à venir"></div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
-const route=()=>{const s=location.hash==='#le-salon';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=(el.dataset.view==='salon')!==s);
- document.querySelectorAll('.nav a').forEach(a=>a.style.color=(s&&a.getAttribute('href')==='#le-salon')?'var(--deep)':'');
- if(s){scrollTo(0,0);document.querySelectorAll('#le-salon .pic').forEach(()=>{});fill(document)}else if(location.hash){const el=document.querySelector(location.hash);if(el)setTimeout(()=>el.scrollIntoView(),0)}};
+const route=()=>{const h=location.hash,v=h==='#le-salon'?'salon':h==='#profil'?'profil':'bar';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===v));
+ if(v!=='bar'||!h||h==='#boutique'||h==='#accueil')scrollTo(0,0);else{const el=document.querySelector(h);if(el)setTimeout(()=>el.scrollIntoView(),0)}fill(document)};
 addEventListener('hashchange',route);
 draw();drawMix();drawQ();render();fill(document);route();
 }
