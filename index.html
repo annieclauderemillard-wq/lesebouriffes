@@ -97,7 +97,7 @@ b,strong{font-weight:600}a{color:inherit}
    <span class="kick">Votre salon de Varennes, maintenant en ligne</span>
    <h1>Les produits qu'on aime au salon, <em>et nos trucs pour bien s'en servir.</em></h1>
    <p>Chaque produit vient avec nos conseils : pour quels cheveux il est fait, comment l'appliquer et avec quoi le jumeler. Comme si on était à côté de vous devant le miroir!</p>
-   <div class="acts"><a class="btn" href="#profil">Créer mon profil capillaire</a><a class="btn soft" href="#bar">Voir la carte</a></div>
+   <div class="acts"><a class="btn" href="#profil">Faire le quiz capillaire</a><a class="btn soft" href="#bar">Voir la carte</a></div>
   </div>
   <div class="stage">
    <div class="arch"><div class="pic" data-img="hero" data-cap="Le salon"></div></div>
@@ -254,10 +254,37 @@ b,strong{font-weight:600}a{color:inherit}
 .picks button{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg);border:0;border-radius:16px;padding:14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .picks button small{color:var(--soft)}
 @media(max-width:700px){.baskets,.picks{grid-template-columns:1fr}}
+.mag{text-align:center}
+.mag-k{display:block;font:italic 400 18px "Playfair Display",serif;color:var(--deep);margin-bottom:6px}
+.mag-h{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:0 0 16px}.mag-h em{color:var(--deep)}
+.mag-p{color:var(--soft);max-width:30em;margin:0 auto 26px}
+.mag-s{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:30px 0 10px}
+.mag-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.mag-menu span{font:italic 400 15px "Playfair Display",serif;padding:6px 14px;border:1px dashed var(--rose3);border-radius:30px;color:var(--deeper)}
+.mag-menu span.on{background:#141112;color:#fff;border-color:#141112}
+.mag-opts{display:grid;gap:12px}
+.mag-opts button{display:flex;align-items:center;gap:16px;min-height:62px;padding:12px 18px;border:1px solid var(--line);background:var(--bg);border-radius:18px;font:400 17px Raleway,sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:all .2s}
+.mag-opts button b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#141112;color:#fff;font:400 18px "Playfair Display",serif}
+.mag-opts button:hover,.mag-opts button.was{border-color:var(--deep);background:var(--rose2)}
+.mag-opts button:hover b,.mag-opts button.was b{background:var(--deep)}
+.lock{background:#141112;color:#fff;border-radius:24px;padding:30px 28px;margin-bottom:20px;text-align:center}
+.lock h3{color:#fff;font-size:clamp(26px,3.4vw,36px);margin:0 0 10px}
+.lock .blur{filter:blur(9px);user-select:none;color:#F6D8CC}
+.lock p{color:#E9CFC8;margin:0 auto;max-width:28em;font-size:15px}
+.reveal-card{background:#141112;color:#E9CFC8;border-radius:26px;padding:clamp(26px,4vw,40px);margin-bottom:30px;text-align:center}
+.reveal-card .mag-k{color:#E7A9A0}
+.reveal-card h3{color:#fff;font-size:clamp(36px,5.4vw,60px);margin:0;line-height:1.05}
+.reveal-card .tag-line{font:italic 400 20px "Playfair Display",serif;color:#F6D8CC;margin:8px 0 16px}
+.reveal-card>p{max-width:34em;margin:0 auto 18px;font-size:16px}
+.reveal-card .traits{justify-content:center;margin-bottom:20px}
+.reveal-card .traits span{background:rgba(255,255,255,.1);color:#fff}
+.mtip{background:var(--rose);color:var(--ink);border-radius:18px;padding:16px 20px;max-width:34em;margin:0 auto;font-size:15px;text-align:left}
+.mtip b{display:block;font:italic 400 17px "Playfair Display",serif;color:var(--deeper)}
+
 </style>
 <section class="band quiz reveal" id="profil" data-view="bar">
  <div class="wrap">
-  <div style="text-align:center;margin-bottom:30px"><span class="kick">Comme au salon</span><h2 style="margin:0">Mon profil capillaire</h2><p style="color:var(--soft);max-width:36em;margin:12px auto 0">Parlez-nous de vos cheveux, créez votre compte et on vous propose des paniers faits pour vous. Votre profil reste dans votre compte pour la prochaine fois.</p></div>
+  <div style="text-align:center;margin-bottom:30px"><span class="kick">Mon profil capillaire</span><h2 style="margin:0">Le quiz de la mixologue</h2></div>
   <div class="qbox" id="qbox" aria-live="polite"></div>
  </div>
 </section>
@@ -567,23 +594,34 @@ const drawMix=()=>{$('#mixes').innerHTML=MIX.map((m,i)=>{const xs=m.items.map(h=
  return `<article class="mixc"><span class="kick" style="position:relative;margin:0;font-size:16px">Mélange signature</span><h3>${esc(m.n)}</h3><p class="for">${esc(m.f)}</p><ol>${xs.map(x=>`<li><a href="#" data-open="${esc(x.h)}">${esc(x.n)}</a></li>`).join('')}</ol><div class="price"><b>${money(tot)}</b></div><button class="btn" type="button" data-mix="${i}">Ajouter le mélange</button></article>`}).join('')};
 $('#mixes').addEventListener('click',e=>{const a=e.target.closest('a[data-open]');if(a)e.preventDefault();const b=e.target.closest('[data-mix]');if(b){const m=MIX[+b.dataset.mix];add(m.items,m.n)}});
 
-/* ---- Mon profil capillaire + compte ----
+/* ---- Le quiz de la mixologue (profil capillaire) + compte ----
    Prototype : le compte et le profil sont gardés dans ce navigateur seulement.
    Au lancement : comptes clients Shopify (connexion par code reçu par courriel) et profil enregistré dans la fiche cliente. */
-const OPTS=[
- {k:'len',q:'Longueur',o:[['court','Courts'],['mi','Mi-longs'],['long','Longs']]},
- {k:'tex',q:'Texture au naturel',o:[['raide','Raides'],['ondule','Ondulés'],['boucle','Bouclés ou frisés']]},
- {k:'epa',q:'Épaisseur',o:[['fin','Fins'],['moyen','Moyens'],['epais','Épais']]},
- {k:'col',q:'Couleur',o:[['naturel','Naturelle'],['blond','Blonds, méchés ou décolorés'],['couleur','Colorés (foncé, cuivré, roux)']]},
- {k:'con',q:'Vos préoccupations',multi:1,hint:'Choisissez tout ce qui s\'applique.',o:[['abime','Abîmés, cassants'],['sec','Secs, ternes'],['volume','Manque de volume'],['frisottis','Frisottis'],['terne','Couleur qui ternit ou jaunit'],['gras','Racines qui graissent vite'],['cuir','Cuir chevelu qui démange']]},
- {k:'chal',q:'Séchoir ou fer',o:[['souvent','Presque tous les jours'],['parfois','De temps en temps'],['jamais','Presque jamais']]},
- {k:'temps',q:'Votre temps le matin',o:[['rapide','5 minutes, maximum'],['temps','Le temps qu\'il faut']]},
- {k:'pref',q:'Vos préférences',multi:1,hint:'Optionnel.',o:[['qc','Marques québécoises'],['eco','Formats économiques (litre)'],['cadeau','Je cherche aussi un cadeau']]}];
-const LAB=Object.fromEntries(OPTS.flatMap(g=>g.o.map(([v,l])=>[g.k+':'+v,l])));
+const PERS={
+ espresso:{n:"L'Espresso",t:"Vite fait, bien fait.",d:"Toi, tu n'as pas de temps à perdre le matin, et tes cheveux le savent. Il te faut des produits qui font la job du premier coup, sans douze étapes. Efficace, directe, et toujours à l'heure (ou presque).",tip:"Un bon shampooing sec, c'est ton meilleur ami : il te fait gagner une journée entre deux lavages."},
+ champagne:{n:"Le Champagne rosé",t:"Pétillante, et ça paraît.",d:"Tu aimes sortir du salon avec le brushing parfait, et le garder le plus longtemps possible. Le séchoir ne te fait pas peur, la brosse ronde non plus. Tu mérites des produits qui protègent tout ça.",tip:"Jamais de séchoir sans protecteur thermique. Jamais! Même quand tu es pressée."},
+ sangria:{n:"La Sangria bohème",t:"Libre, naturelle, un brin rebelle.",d:"Tes cheveux ont du caractère et tu les laisses s'exprimer. Séchage à l'air, boucles ou vagues en liberté : tu veux de la définition sans perdre ce côté naturel qui te ressemble.",tip:"Applique tes produits sur les cheveux bien mouillés, puis ne touche plus à rien jusqu'à ce que ce soit sec. Ça change tout!"},
+ mojito:{n:"Le Mojito audacieux",t:"Fraîche, changeante, toujours une longueur d'avance.",d:"Blonde au printemps, cuivrée à l'automne, et qui sait la suite? Tu aimes changer et essayer les tendances. Ta couleur, c'est ta signature, et elle mérite qu'on en prenne soin pour qu'elle reste éclatante.",tip:"Attends 48 heures avant ton premier shampooing après une couleur, et lave-toi à l'eau tiède."},
+ tisane:{n:"La Tisane douce",t:"Zen, simple et bonne pour la planète.",d:"Tu préfères moins de produits, mais des bons. Tu lis les étiquettes, tu aimes les grands formats et tu fais attention à ton cuir chevelu. Pour toi, prendre soin de tes cheveux, c'est aussi prendre soin du reste.",tip:"Les formats litre, c'est plus économique et moins de plastique. Garde ta pompe et réutilise-la!"},
+ classique:{n:"Le Classique sur glace",t:"Fidèle, élégante, intemporelle.",d:"Tu sais ce qui te va et tu n'as pas besoin de tout changer. « Comme d'habitude » est ta phrase préférée chez la coiffeuse, et c'est très bien comme ça. Ton défi : garder tes cheveux en santé, coupe après coupe.",tip:"Un masque une fois par semaine, et ta coupe aura toujours l'air de sortir du salon."}};
+const QZ=[
+ {q:"Ton réveil sonne. Devant le miroir, tu...",o:[["fais un chignon, prends ton café et pars. Cinq minutes, max.",{temps:'rapide'},'espresso'],["sors le séchoir et la brosse ronde : c'est ton moment.",{temps:'temps',chal:'souvent'},'champagne'],["laisses sécher à l'air et fais confiance à la vie.",{chal:'jamais'},'sangria'],["décides selon ton humeur. Lundi lisse, mardi ondulé!",{chal:'parfois'},'mojito']]},
+ {q:"Laissés à eux-mêmes, tes cheveux ressemblent à...",o:[["une rivière tranquille. Raides, raides, raides.",{tex:'raide'},'classique'],["une vague en fin de journée à la plage.",{tex:'ondule'},'sangria'],["un ressort qui a du caractère. Bouclés ou frisés!",{tex:'boucle'},'sangria'],["honnêtement? Un mystère chaque matin.",{tex:'ondule'},'mojito']]},
+ {q:"Quand tu passes la main dedans, tu sens...",o:[["pas grand-chose. J'en voudrais plus!",{epa:'fin',con:'volume'},'espresso'],["juste ce qu'il faut.",{epa:'moyen'},'classique'],["une vraie crinière de lionne.",{epa:'epais'},'champagne'],["de la paille au soleil...",{con:'sec'},'tisane']]},
+ {q:"Ta couleur, en ce moment?",o:[["100 % naturelle, jamais touchée.",{col:'naturel'},'tisane'],["blonde, et elle demande beaucoup d'amour.",{col:'blond'},'champagne'],["elle change avec les saisons (et mes envies).",{col:'couleur'},'mojito'],["toujours la même teinte, fidèle au poste.",{col:'couleur'},'classique']]},
+ {q:"Ton pire ennemi capillaire?",o:[["L'humidité de juillet et ses frisottis.",{con:'frisottis'},'sangria'],["La couleur qui ternit ou qui jaunit.",{con:'terne'},'mojito'],["Les pointes qui cassent.",{con:'abime'},'champagne'],["Un cuir chevelu qui gratte ou qui graisse vite.",{con:'cuir'},'tisane']]},
+ {q:"Assise dans la chaise de ta coiffeuse, tu dis...",o:[["« Comme d'habitude! »",{},'classique'],["« Surprends-moi! »",{},'mojito'],["« J'ai vu ça sur Pinterest... »",{},'champagne'],["« Juste les pointes, promis. »",{},'espresso']]},
+ {q:"Ta tablette de salle de bain, c'est...",o:[["un shampooing, un revitalisant, point.",{},'espresso'],["une collection de flacons à moitié vides.",{},'mojito'],["des produits choisis avec soin, en grand format.",{pref:'eco'},'tisane'],["ce que ma coiffeuse m'a dit d'acheter (bonne fille!).",{},'classique']]},
+ {q:"Ce qui compte le plus pour toi?",o:[["Que ce soit vite fait, bien fait.",{temps:'rapide'},'espresso'],["Me sentir belle comme en sortant du salon.",{},'champagne'],["Que ce soit bon pour moi et pour la planète.",{pref:'eco'},'tisane'],["Que ça me ressemble, sans tout contrôler.",{},'sangria']]}];
+const L='ABCD';
 const AK='ebouriffes-compte';
 const load=()=>{try{return JSON.parse(localStorage.getItem(AK))||null}catch(e){return null}};
 const save=a=>{try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}};
-let acct=load(),draft=null,codeStep=null;const QB=$('#qbox');
+let acct=load(),draft=null,codeStep=null,quiz=null;const QB=$('#qbox');
+if(acct&&acct.profile&&!acct.profile.persona)acct.profile=null;
+const compute=ans=>{const pr={tex:'ondule',epa:'moyen',col:'naturel',chal:'parfois',temps:'temps',con:[],pref:[]},sc={};
+ ans.forEach((a,i)=>{const [,s,p]=QZ[i].o[a];Object.entries(s).forEach(([k,v])=>{if(k==='con'||k==='pref')pr[k].push(v);else pr[k]=v});sc[p]=(sc[p]||0)+1});
+ pr.persona=Object.keys(PERS).reduce((b,k)=>(sc[k]||0)>(sc[b]||0)?k:b,'classique');pr.ans=ans;return pr};
 const routine=pr=>{const c=pr.con||[];let r=[];
  if(c.includes('cuir'))r.push('shampooing-antipelliculaire-scalp-relief');
  if(pr.tex==='boucle')r.push('shampooing-boucles-acidic-bonding-curls','revitalisant-boucles-acidic-bonding-curls',c.includes('frisottis')?'creme-sans-rincage-acidic-bonding-curls':'mousse-pour-boucles');
@@ -596,32 +634,38 @@ const routine=pr=>{const c=pr.con||[];let r=[];
  if(pr.chal==='souvent'&&!r.some(x=>/protecteur|soin-sans-rincage|blowout/.test(x)))r.push(pr.col!=='naturel'?'protecteur-thermique-sans-rincage-acidic-color-gloss':'soin-sans-rincage-acidic-bonding-concentrate');
  return [...new Set(r)].filter(h=>byH[h])};
 const needsOf=pr=>{const c=pr.con||[],s=new Set();if(pr.col!=='naturel')s.add('Colorés et blonds');if(pr.tex==='boucle')s.add('Boucles');if(pr.epa==='fin'||c.includes('volume'))s.add('Fins et volume');if(c.includes('abime')||c.includes('sec'))s.add('Secs et abîmés');if(c.includes('cuir'))s.add('Cuir chevelu');if(c.includes('frisottis')||c.includes('gras')||pr.chal==='souvent')s.add('Coiffage');if((pr.pref||[]).includes('cadeau'))s.add('Coffrets et cadeaux');return [...s]};
-const profName=pr=>{const tex={raide:'raides',ondule:'ondulés',boucle:'bouclés'}[pr.tex],col={naturel:'',blond:'blonds',couleur:'colorés'}[pr.col],epa={fin:'fins',moyen:'',epais:'épais'}[pr.epa];
- const c=pr.con||[];const main=c.includes('abime')?'à réparer':c.includes('terne')?'à illuminer':c.includes('volume')?'en quête de volume':c.includes('frisottis')?'à apaiser':c.includes('sec')?'à hydrater':c.includes('cuir')?'au cuir chevelu sensible':'à chouchouter';
- return `Cheveux ${[tex,epa,col].filter(Boolean).join(', ')} ${main}`};
-const formHTML=pr=>`<div class="steps-top"><span class="on">1. Vos cheveux</span><span>2. Votre compte</span><span>3. Votre profil et vos paniers</span></div><form id="pform">${OPTS.map(g=>`<fieldset class="pf"><legend>${esc(g.q)}</legend>${g.hint?`<p class="hint">${esc(g.hint)}</p>`:''}<div class="chips">${g.o.map(([v,l])=>{const on=g.multi?(pr&&(pr[g.k]||[]).includes(v)):(pr&&pr[g.k]===v);return `<label><input type="${g.multi?'checkbox':'radio'}" name="${g.k}" value="${v}"${on?' checked':''}${g.multi?'':' required'}><span>${esc(l)}</span></label>`}).join('')}</div></fieldset>`).join('')}<button class="btn" type="submit">Voir mon profil capillaire</button></form>`;
-const acctHTML=()=>`<div class="steps-top"><span>1. Vos cheveux</span><span class="on">2. Votre compte</span><span>3. Votre profil et vos paniers</span></div><span class="kick">Presque prêt !</span><h3 style="font-size:26px">Créez votre compte pour voir votre profil</h3><p style="color:var(--soft);font-size:15px;margin-top:0">Votre profil capillaire et vos paniers y seront gardés. Pas de mot de passe : vous recevrez un code par courriel pour vous connecter.</p>${codeStep?`<form id="cform"><div class="field"><label for="code">Code reçu à ${esc(codeStep.email)}</label><input id="code" inputmode="numeric" required placeholder="6 chiffres"></div><p class="note">Démo : entrez n'importe quels 6 chiffres.</p><button class="btn" type="submit">Créer mon compte</button></form>`:`<form id="aform"><div class="field"><label for="pn">Prénom</label><input id="pn" required autocomplete="given-name"></div><div class="field"><label for="ce">Courriel</label><input id="ce" type="email" required autocomplete="email"></div><label style="display:flex;gap:10px;font-size:14px;color:var(--soft);margin:4px 0 16px"><input type="checkbox" id="nlc" checked>Recevoir le carnet de la mixologue, une fois par mois</label><button class="btn" type="submit">Recevoir mon code</button></form>`}<button class="qback" type="button" data-edit>Revenir à mes réponses</button>`;
-const resultHTML=a=>{const pr=a.profile,r=routine(pr),ess=r.slice(0,2),all=r.slice(0,4),tot=l=>l.reduce((s,h)=>s+byH[h].p,0);
+const TR={tex:{raide:'Raides',ondule:'Ondulés',boucle:'Bouclés ou frisés'},epa:{fin:'Fins',epais:'Épais'},col:{naturel:'Couleur naturelle',blond:'Blonds',couleur:'Colorés'},con:{frisottis:'Frisottis',terne:'Couleur qui ternit',abime:'Pointes qui cassent',cuir:'Cuir chevelu sensible',volume:'Envie de volume',sec:'Cheveux secs'},chal:{souvent:'Séchoir tous les jours',jamais:"Séchage à l'air"},temps:{rapide:'Cinq minutes le matin'},pref:{eco:'Grands formats'}};
+const traitsOf=pr=>Object.entries(TR).flatMap(([k,m])=>[].concat(pr[k]||[]).map(v=>m[v])).filter(Boolean);
+const profName=pr=>pr&&pr.persona?PERS[pr.persona].n:'Profil à refaire';
+const menu=cur=>`<div class="mag-menu">${Object.entries(PERS).map(([k,p])=>`<span${k===cur?' class="on"':''}>${esc(p.n)}</span>`).join('')}</div>`;
+const introHTML=()=>`<div class="mag"><span class="mag-k">Le quiz de la mixologue</span><h3 class="mag-h">Quel cocktail capillaire<br><em>es-tu?</em></h3><p class="mag-p">Huit questions, deux minutes, comme les quiz des revues qu'on faisait au chalet. Réponds sans trop réfléchir : à la fin, Martine te révèle ton profil, et les produits qui vont avec.</p><button class="btn" type="button" data-start>Je fais le quiz</button><p class="mag-s">Les six cocktails de la carte</p>${menu()}</div>`;
+const qHTML=i=>`<div class="qbar"><i style="width:${i/QZ.length*100}%"></i></div><p class="qstep">Question ${i+1} sur ${QZ.length}</p><h3 class="qq">${esc(QZ[i].q)}</h3><div class="mag-opts">${QZ[i].o.map((o,j)=>`<button type="button" data-a="${j}"${quiz.ans[i]===j?' class="was"':''}><b>${L[j]}</b><span>${esc(o[0].charAt(0).toUpperCase()+o[0].slice(1))}</span></button>`).join('')}</div>${i?'<button class="qback" type="button" data-prev>← Question précédente</button>':''}`;
+const acctHTML=()=>`<div class="lock"><span class="mag-k" style="color:#E7A9A0">Ton résultat est prêt!</span><h3>Tu es... <span class="blur">${esc(PERS[draft.persona].n)}</span></h3><p>Crée ton compte pour découvrir ton cocktail capillaire et les paniers que Martine a préparés pour toi.</p></div><p style="color:var(--soft);font-size:15px">Ton résultat et tes paniers seront gardés dans ton compte. Pas de mot de passe : tu reçois un code par courriel pour te connecter.</p>${codeStep?`<form id="cform"><div class="field"><label for="code">Code reçu à ${esc(codeStep.email)}</label><input id="code" inputmode="numeric" required placeholder="6 chiffres"></div><p class="note">Démo : entre n'importe quels 6 chiffres.</p><button class="btn" type="submit">Voir mon résultat</button></form>`:`<form id="aform"><div class="field"><label for="pn">Prénom</label><input id="pn" required autocomplete="given-name"></div><div class="field"><label for="ce">Courriel</label><input id="ce" type="email" required autocomplete="email"></div><label style="display:flex;gap:10px;font-size:14px;color:var(--soft);margin:4px 0 16px"><input type="checkbox" id="nlc" checked>Recevoir le carnet de la mixologue, une fois par mois</label><button class="btn" type="submit">Recevoir mon code</button></form>`}<button class="qback" type="button" data-redo>Refaire le quiz</button>`;
+const resultHTML=a=>{const pr=a.profile,P=PERS[pr.persona],r=routine(pr),ess=r.slice(0,2),all=r.slice(0,4),tot=l=>l.reduce((s,h)=>s+byH[h].p,0);
  const picks=CAT.filter(x=>needsOf(pr).includes(x.need)&&!all.includes(x.h)).slice(0,6);
- const traits=OPTS.flatMap(g=>g.multi?(pr[g.k]||[]).map(v=>LAB[g.k+':'+v]):[LAB[g.k+':'+pr[g.k]]]).filter(Boolean);
  const bk=(n,d,l)=>`<div class="basket"><h4>${n}</h4><p class="note" style="margin:0">${d}</p><ul>${l.map(h=>`<li><a href="#" data-open="${esc(h)}">${esc(byH[h].n)}</a></li>`).join('')}</ul><div class="tot">${money(tot(l))}</div><button class="btn" type="button" data-basket="${esc(l.join(','))}" data-name="${esc(n)}">Ajouter ce panier</button></div>`;
- return `<div class="steps-top"><span>1. Vos cheveux</span><span>2. Votre compte</span><span class="on">3. Votre profil et vos paniers</span></div><div class="profile"><span class="kick" style="margin:0">Bonjour ${esc(a.prenom)}, voici votre profil capillaire</span><h3>${esc(profName(pr))}</h3><div class="traits">${traits.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
- <span class="kick">Choisis pour vous</span><h3 style="margin:0">Vos paniers</h3><p style="margin:4px 0 0;color:var(--soft);font-size:15px">Commencez par l'essentiel. Vous pourrez toujours ajouter le reste plus tard.</p>
- <div class="baskets">${bk('Panier essentiel','Le shampooing et le revitalisant qu’il vous faut.',ess)}${all.length>2?bk('Panier complet','Toute votre routine, du lavage au coiffage.',all):''}</div>
- ${picks.length?`<h3 style="margin:0">Pour vos besoins</h3><p style="margin:4px 0 0;color:var(--soft);font-size:15px">D'autres produits qui pourraient vous plaire.</p><div class="picks">${picks.map(x=>`<button type="button" data-open="${esc(x.h)}"><b style="font-weight:500">${esc(x.n)}</b><small>${esc(x.b)} · ${money(x.p)}</small></button>`).join('')}</div>`:''}
- <p class="note" style="margin-top:22px">Pas certaine? <a href="#" data-ask>Écrivez-nous</a>, on va vous aider à choisir. · <button class="qback" type="button" data-edit style="margin:0">Modifier mon profil</button></p>`};
-const drawQ=()=>{QB.innerHTML=acct&&acct.profile&&!draft?resultHTML(acct):draft?acctHTML():formHTML(acct&&acct.profile);fill(QB);refreshAcct()};
+ return `<div class="reveal-card"><span class="mag-k">${esc(a.prenom)}, ton cocktail capillaire</span><h3>${esc(P.n)}</h3><p class="tag-line">${esc(P.t)}</p><p>${esc(P.d)}</p><div class="traits">${traitsOf(pr).map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="mtip"><b>Le conseil de Martine</b>${esc(P.tip)}</div></div>
+ <span class="kick">Préparés pour toi</span><h3 style="margin:0">Tes paniers</h3><p style="margin:4px 0 0;color:var(--soft);font-size:15px">Commence par l'essentiel. Tu pourras toujours ajouter le reste plus tard.</p>
+ <div class="baskets">${bk('Panier essentiel','Le shampooing et le revitalisant qu’il te faut.',ess)}${all.length>2?bk('Panier complet','Toute ta routine, du lavage au coiffage.',all):''}</div>
+ ${picks.length?`<h3 style="margin:0">Pour tes besoins</h3><p style="margin:4px 0 0;color:var(--soft);font-size:15px">D'autres produits qui pourraient te plaire.</p><div class="picks">${picks.map(x=>`<button type="button" data-open="${esc(x.h)}"><b style="font-weight:500">${esc(x.n)}</b><small>${esc(x.b)} · ${money(x.p)}</small></button>`).join('')}</div>`:''}
+ <p class="mag-s" style="margin-top:28px;text-align:center">Les autres cocktails de la carte</p>${menu(pr.persona)}
+ <p class="note" style="margin-top:22px">Pas certaine? <a href="#" data-ask>Écris-nous</a>, on va t'aider à choisir. · <button class="qback" type="button" data-redo style="margin:0">Refaire le quiz</button></p>`};
+const drawQ=()=>{QB.innerHTML=quiz?qHTML(quiz.i):draft?acctHTML():acct&&acct.profile?resultHTML(acct):introHTML();fill(QB);refreshAcct()};
+const top2=()=>QB.scrollIntoView({behavior:'smooth',block:'start'});
 QB.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
- if(f.id==='pform'){const fd=new FormData(f),pr={};OPTS.forEach(g=>{pr[g.k]=g.multi?fd.getAll(g.k):fd.get(g.k)});if(acct){acct.profile=pr;save(acct);draft=null}else draft=pr;drawQ();QB.scrollIntoView({behavior:'smooth',block:'start'})}
  if(f.id==='aform'){codeStep={prenom:$('#pn').value.trim(),email:$('#ce').value.trim()};drawQ()}
- if(f.id==='cform'){if(!/^\d{6}$/.test($('#code').value.trim())){toast('Entrez les 6 chiffres du code.');return}acct={prenom:codeStep.prenom,email:codeStep.email,profile:draft};save(acct);draft=null;codeStep=null;drawQ();toast('Bienvenue, '+acct.prenom+' ! Votre profil est enregistré.')}});
-QB.addEventListener('click',e=>{if(e.target.closest('[data-edit]')){if(acct&&!draft){draft=null;QB.innerHTML=formHTML(acct.profile);acct.editing=1}else{const pr=draft;draft=null;codeStep=null;QB.innerHTML=formHTML(pr)}return}
+ if(f.id==='cform'){if(!/^\d{6}$/.test($('#code').value.trim())){toast('Entre les 6 chiffres du code.');return}acct={prenom:codeStep.prenom,email:codeStep.email,profile:draft};save(acct);draft=null;codeStep=null;drawQ();top2();toast('Bienvenue, '+acct.prenom+'! Ton profil est enregistré.')}});
+QB.addEventListener('click',e=>{
+ if(e.target.closest('[data-start]')||e.target.closest('[data-redo]')){quiz={i:0,ans:[]};draft=null;codeStep=null;drawQ();top2();return}
+ if(e.target.closest('[data-prev]')){quiz.i--;drawQ();return}
+ const o=e.target.closest('[data-a]');if(o){quiz.ans[quiz.i]=+o.dataset.a;if(quiz.i<QZ.length-1){quiz.i++;drawQ()}else{const pr=compute(quiz.ans);quiz=null;if(acct){acct.profile=pr;save(acct)}else draft=pr;drawQ();top2()}return}
  const b=e.target.closest('[data-basket]');if(b)add(b.dataset.basket.split(','),b.dataset.name);
  if(e.target.closest('a[data-open]'))e.preventDefault()});
+
 const refreshAcct=()=>{$('[data-acct]').classList.toggle('on',!!acct);$('[data-acct]').setAttribute('aria-label',acct?'Mon compte, '+acct.prenom:'Mon compte')};
 const acctPanel=()=>{const B=$('#acctbody');
- B.innerHTML=acct?`<span class="kick">Mon compte</span><h3 style="font-size:26px">Bonjour ${esc(acct.prenom)}</h3><p class="note" style="margin-top:-6px">${esc(acct.email)}</p>${acct.profile?`<div class="profile" style="padding:20px;margin:18px 0"><span class="note">Mon profil capillaire</span><h3 style="font-size:22px;margin:4px 0 0">${esc(profName(acct.profile))}</h3></div><a class="btn" href="#profil" data-closeacct>Voir mes paniers</a>`:`<a class="btn" href="#profil" data-closeacct>Créer mon profil capillaire</a>`}<div style="margin-top:26px;display:grid;gap:10px;font-size:15px"><a href="#profil" data-closeacct>Modifier mon profil</a><span class="note">Mes commandes : disponible au lancement de la boutique.</span><button class="qback" type="button" data-logout style="text-align:left;margin:0">Me déconnecter</button></div>`
- :`<span class="kick">Mon compte</span><h3 style="font-size:26px">Votre profil capillaire vous attend</h3><p style="color:var(--soft);font-size:15px">Créez votre compte en faisant votre profil capillaire : vos paniers proposés et vos commandes seront toujours au même endroit.</p><a class="btn" href="#profil" data-closeacct>Créer mon profil capillaire</a><p class="note" style="margin-top:20px">Vous avez déjà un compte ? La connexion par code courriel sera active au lancement.</p>`;open('acctp')};
+ B.innerHTML=acct?`<span class="kick">Mon compte</span><h3 style="font-size:26px">Bonjour ${esc(acct.prenom)}</h3><p class="note" style="margin-top:-6px">${esc(acct.email)}</p>${acct.profile?`<div class="profile" style="padding:20px;margin:18px 0"><span class="note">Mon cocktail capillaire</span><h3 style="font-size:22px;margin:4px 0 0">${esc(profName(acct.profile))}</h3></div><a class="btn" href="#profil" data-closeacct>Voir mes paniers</a>`:`<a class="btn" href="#profil" data-closeacct>Faire le quiz</a>`}<div style="margin-top:26px;display:grid;gap:10px;font-size:15px"><a href="#profil" data-closeacct>Refaire le quiz</a><span class="note">Mes commandes : disponible au lancement de la boutique.</span><button class="qback" type="button" data-logout style="text-align:left;margin:0">Me déconnecter</button></div>`
+ :`<span class="kick">Mon compte</span><h3 style="font-size:26px">Votre profil capillaire vous attend</h3><p style="color:var(--soft);font-size:15px">Fais le quiz de la mixologue pour découvrir ton cocktail capillaire. Ton compte garde ton résultat, tes paniers et tes commandes.</p><a class="btn" href="#profil" data-closeacct>Faire le quiz</a><p class="note" style="margin-top:20px">Vous avez déjà un compte ? La connexion par code courriel sera active au lancement.</p>`;open('acctp')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-acct]'))acctPanel();if(e.target.closest('[data-closeacct]'))close($('#acctp'));if(e.target.closest('[data-logout]')){try{localStorage.removeItem(AK)}catch(x){}acct=null;close($('#acctp'));drawQ();toast('Vous êtes déconnectée.')}});
 
 /* ---- Divers ---- */
