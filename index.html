@@ -110,16 +110,20 @@ b,strong{font-weight:600}a{color:inherit}
 
 <style>
 .trust{background:var(--paper);border-block:1px solid var(--line)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:28px max(6vw,18px);text-align:center}
-.trust b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:30px;color:var(--deep);line-height:1.1}
-.trust span{font-size:14px;color:var(--soft)}
-@media(max-width:700px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+.trust .wrap{max-width:1040px;padding:clamp(44px,6vw,80px) max(6vw,18px);text-align:center}
+.trust p{margin:0;font-family:"Playfair Display",serif;font-size:clamp(24px,3.1vw,40px);line-height:1.55;color:var(--ink)}
+.trust .ph{display:inline-block;vertical-align:-.12em;width:2.1em;height:1em;border-radius:1em;overflow:hidden;margin:0 .12em;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.trust .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.trust .tag{display:inline-flex;align-items:center;gap:.25em;vertical-align:.12em;font:500 .5em/1 Raleway,sans-serif;padding:.55em 1em;border-radius:2em;margin:0 .15em;white-space:nowrap}
+.trust .tag.k{background:#141112;color:#fff}
+.trust .tag.g{background:#E3EBDD;color:#3F5C3B}
+.trust .tag svg{width:1.2em;height:1.2em}
+.trust em{color:var(--deep)}
+.trust .sig{display:block;margin-top:22px;font:italic 400 17px "Playfair Display",serif;color:var(--soft)}
 </style>
 <div class="trust" data-view="bar"><div class="wrap">
- <div><b>Depuis 2019</b><span>à Varennes</span></div>
- <div><b>4,9 ★</b><span>36 avis Google</span></div>
- <div><b>Cueillette</b><span>au salon, ou livraison au Québec</span></div>
- <div><b>Certifié</b><span>Green Circle Salons</span></div>
+ <p>On coiffe Varennes depuis 2019 <span class="ph"><img src="img/salon.webp" alt="" loading="lazy"></span> et nos clientes nous donnent <span class="tag k">4,9 ★ sur Google</span>. Le salon est certifié <span class="tag g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></svg>Green Circle</span> et vos produits vous attendent <em>au salon</em> <span class="ph"><img src="img/deco.webp" alt="" loading="lazy"></span> ou arrivent chez vous, <em>partout au Québec.</em></p>
+ <span class="sig">Martine et l'équipe des Ébouriffés</span>
 </div></div>
 
 <style>
