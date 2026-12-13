@@ -100,17 +100,138 @@ b,strong{font-weight:600}a{color:inherit}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{order:-1;margin:0 auto 20px;max-width:440px}.chip{right:0}}
 </style>
 <style>
-.shophead{padding-top:clamp(30px,4vw,56px);padding-bottom:0}
-.shophead .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.shophead h1{font-size:clamp(32px,4.2vw,52px);margin:0 0 10px;max-width:16em}
-.shophead p{margin:0;color:var(--soft);max-width:40em}
+/* ===== Accueil boutique : carrousel, bandeau, besoins en images, incontournables ===== */
+.hs{position:relative;height:clamp(480px,76vh,760px);overflow:hidden;background:#141112;color:#fff;isolation:isolate}
+.hs-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s}
+.hs-s.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+.hs-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 8s cubic-bezier(.2,.6,.3,1)}
+.hs-s.on img{transform:scale(1)}
+.hs-s::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,18,.78) 0%,rgba(20,17,18,.42) 42%,rgba(20,17,18,0) 72%),linear-gradient(0deg,rgba(20,17,18,.55),rgba(20,17,18,0) 40%)}
+.hs-c{position:absolute;z-index:2;inset:auto 0 clamp(70px,11vh,120px);padding-inline:max(6vw,18px)}
+.hs-c .in{max-width:1180px;margin:0 auto}
+.hs-c .in>*{max-width:600px}
+.hs-k{display:inline-flex;align-items:center;gap:10px;font:500 12px Raleway,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F6D8CC;margin-bottom:18px}
+.hs-k::before{content:"";width:34px;height:1px;background:#E7A9A0}
+.hs h1,.hs h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(40px,6.2vw,86px);line-height:1.02;letter-spacing:-.015em;color:#fff;margin:0 0 18px}
+.hs h1 em,.hs h2 em{color:#F2B8AE}
+.hs p{font-size:clamp(16px,1.4vw,19px);color:#F3E4E0;margin:0 0 28px;max-width:30em}
+.hs .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hs .btn{background:#fff;color:#141112;border-color:#fff}.hs .btn:hover{background:#F6D8CC;border-color:#F6D8CC}
+.hs .btn.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.hs .btn.gh:hover{background:rgba(255,255,255,.12)}
+.hs-s .hs-c .in>*{opacity:0;transform:translateY(22px)}
+.hs-s.on .hs-c .in>*{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.hs-s.on .hs-c .in>:nth-child(2){transition-delay:.12s}.hs-s.on .hs-c .in>:nth-child(3){transition-delay:.24s}.hs-s.on .hs-c .in>:nth-child(4){transition-delay:.36s}
+.hs-ui{position:absolute;z-index:3;left:0;right:0;bottom:26px;padding-inline:max(6vw,18px)}
+.hs-ui .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px}
+.hs-dots{display:flex;gap:8px;flex:1;max-width:340px}
+.hs-dots button{flex:1;height:22px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.hs-dots button::before,.hs-dots button i{content:"";position:absolute;left:0;right:0;top:10px;height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
+.hs-dots button i{right:auto;width:0;background:#fff}
+.hs-dots button.on i{animation:hsfill var(--hsd,7s) linear forwards}.hs.paused .hs-dots button.on i{animation-play-state:paused}
+.hs-dots button.done i{width:100%}
+@keyframes hsfill{to{width:100%}}
+.hs-n{font:500 13px Raleway,sans-serif;letter-spacing:.12em;color:#F3E4E0;font-variant-numeric:tabular-nums}
+.hs-ar{display:flex;gap:8px;margin-left:auto}
+.hs-ar button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(20,17,18,.25);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.hs-ar button:hover{background:rgba(255,255,255,.16)}.hs-ar svg{width:18px;height:18px}
+@media(max-width:760px){.hs{height:min(86vh,680px)}.hs-s::after{background:linear-gradient(0deg,rgba(20,17,18,.85) 0%,rgba(20,17,18,.45) 45%,rgba(20,17,18,0) 70%)}
+ .hs-c{bottom:88px}.hs p{margin-bottom:22px}.hs .btn{min-height:46px;padding:0 20px}.hs-ar{display:none}.hs-dots{max-width:none}}
+@media(prefers-reduced-motion:reduce){.hs-s img,.hs-s.on img{transform:none;transition:none}.hs-dots button.on i{animation:none;width:100%}}
+
+.promise{background:#141112;color:#F3E4E0;overflow:hidden}
+.promise ul{list-style:none;margin:0 auto;padding:16px max(6vw,18px);max-width:1180px;display:flex;justify-content:space-between;gap:26px;overflow-x:auto;scrollbar-width:none}
+.promise ul::-webkit-scrollbar{display:none}
+.promise li{flex:none;display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.promise li.dup{display:none}
+@media(max-width:900px){.promise ul{justify-content:flex-start;overflow:visible;width:max-content;gap:40px;padding-inline:20px;animation:marq 26s linear infinite}.promise li.dup{display:flex}.promise:hover ul{animation-play-state:paused}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.promise ul{animation:none;overflow-x:auto;width:auto}}
+.promise svg{width:20px;height:20px;color:#E7A9A0;flex:none}
+
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.shead h2{margin:0;font-size:clamp(28px,3.4vw,42px)}
+.shead p{margin:6px 0 0;color:var(--soft)}
+.shead .nav2{display:flex;gap:8px;align-items:center}
+.shead .nav2 a{color:var(--deeper);font-size:14px;margin-right:8px;white-space:nowrap}
+.rbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .2s,border-color .2s}
+.rbtn:hover{border-color:var(--deep);background:var(--rose2)}.rbtn svg{width:17px;height:17px}
+.rail{display:grid;grid-auto-flow:column;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:6px;margin-inline:calc(-1*max(6vw,18px));padding-inline:max(6vw,18px);scroll-padding-inline:max(6vw,18px)}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.ntiles{grid-auto-columns:clamp(210px,22vw,280px)}
+.ntile{position:relative;display:block;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--rose);color:#fff;text-align:left;font:inherit}
+.ntile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ntile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,17,18,.78),rgba(20,17,18,0) 55%);transition:opacity .3s}
+.ntile:hover img{transform:scale(1.07)}
+.ntile .t{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}
+.ntile b{display:block;font:400 25px/1.1 "Playfair Display",serif;margin-bottom:6px}
+.ntile small{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#F3E4E0}
+.ntile small i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);transition:background .25s,transform .25s}
+.ntile:hover small i{background:#fff;color:#141112;transform:translateX(3px)}
+.ntile:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.picks{grid-auto-columns:clamp(230px,24vw,290px)}
+.picks .prod{animation:none}
+.homeband{padding-block:clamp(44px,6vw,80px) 0}
+@media(max-width:700px){.ntiles{grid-auto-columns:62vw}.picks{grid-auto-columns:70vw}.shead .rbtn{display:none}.ntile b{font-size:22px}}
 </style>
-<section data-view="bar" class="band shophead" id="accueil">
+<section data-view="bar" class="hs" id="accueil" aria-roledescription="carrousel" aria-label="À la une">
+ <div class="hs-s on" aria-roledescription="diapositive" aria-label="1 sur 3">
+  <img src="img/hs-1.webp" alt="Cliente aux longs cheveux blonds ondulés, coiffée au salon Les Ébouriffés" style="object-position:50% 22%" fetchpriority="high">
+  <div class="hs-c"><div class="in">
+   <span class="hs-k">Boutique en ligne · Salon de coiffure à Varennes</span>
+   <h1>Les produits du salon, <em>avec nos conseils</em></h1>
+   <p>Produits capillaires professionnels choisis par Martine. Cueillette au salon à Varennes ou livraison partout au Québec.</p>
+   <div class="acts"><a class="btn" href="#bar">Magasiner</a><a class="btn gh" href="#profil">Trouver mon profil</a></div>
+  </div></div>
+ </div>
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="2 sur 3">
+  <img src="img/hs-2.webp" alt="Cliente à la frange et aux cheveux blonds, dans le salon" style="object-position:50% 20%" loading="lazy">
+  <div class="hs-c"><div class="in">
+   <span class="hs-k">Le quiz des Ébouriffés</span>
+   <h2>Quel Ébouriffé <em>es-tu?</em></h2>
+   <p>Treize questions, trois minutes. Martine te prépare tes paniers selon tes cheveux.</p>
+   <div class="acts"><a class="btn" href="#profil">Faire le quiz</a><a class="btn gh" href="#pdir">Voir les 14 profils</a></div>
+  </div></div>
+ </div>
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="3 sur 3">
+  <img src="img/hs-3.webp" alt="Les postes de coiffure lumineux du salon Les Ébouriffés à Varennes" style="object-position:50% 55%" loading="lazy">
+  <div class="hs-c"><div class="in">
+   <span class="hs-k">Salon écoresponsable Green Circle</span>
+   <h2>Le format litre, <em>moins d'emballage</em></h2>
+   <p>Vos produits préférés en grand format, et des contenants à rapporter au salon.</p>
+   <div class="acts"><button class="btn" type="button" data-hstag="litre">Voir les formats litre</button><a class="btn gh" href="#le-salon">Notre engagement</a></div>
+  </div></div>
+ </div>
+ <div class="hs-ui"><div class="in">
+  <div class="hs-dots" role="group" aria-label="Choisir une diapositive"><button type="button" aria-label="Diapositive 1"><i></i></button><button type="button" aria-label="Diapositive 2"><i></i></button><button type="button" aria-label="Diapositive 3"><i></i></button></div>
+  <span class="hs-n" aria-hidden="true"><b id="hsi">01</b> / 03</span>
+  <div class="hs-ar"><button type="button" data-hs="-1" aria-label="Diapositive précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-hs="1" aria-label="Diapositive suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ </div></div>
+</section>
+<div data-view="bar" class="promise"><ul>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Livraison partout au Québec</li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Cueillette au salon à Varennes</li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Un conseil de Martine sur chaque produit</li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>Salon certifié Green Circle</li>
+
+ <li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Livraison partout au Québec</li>
+ <li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Cueillette au salon à Varennes</li>
+ <li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Un conseil de Martine sur chaque produit</li>
+ <li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>Salon certifié Green Circle</li>
+</ul></div>
+<section data-view="bar" class="band homeband" aria-labelledby="nh">
  <div class="wrap">
-  <div><span class="kick">Les Ébouriffés · Salon de coiffure à Varennes</span><h1>Boutique de produits capillaires professionnels</h1><p>Les produits qu'on utilise au salon, avec nos conseils pour bien s'en servir. Cueillette au salon à Varennes ou livraison partout au Québec.</p></div>
-  <a class="btn soft" href="#profil">Trouver mon profil</a>
+  <div class="shead"><div><h2 id="nh">Magasiner par besoin</h2><p>Dites-nous ce que vos cheveux demandent.</p></div><div class="nav2"><a href="#bar">Tout voir</a><button class="rbtn" type="button" data-rail="ntiles" data-dir="-1" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rbtn" type="button" data-rail="ntiles" data-dir="1" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="rail ntiles" id="ntiles"></div>
  </div>
 </section>
+<section data-view="bar" class="band homeband" aria-labelledby="ph">
+ <div class="wrap">
+  <div class="shead"><div><h2 id="ph">Les incontournables du salon</h2><p>Ceux qu'on utilise sur vos cheveux, chaque jour.</p></div><div class="nav2"><button class="rbtn" type="button" data-rail="picks" data-dir="-1" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rbtn" type="button" data-rail="picks" data-dir="1" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="rail picks" id="picks"></div>
+ </div>
+</section>
+
 
 
 
@@ -200,12 +321,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 
 .prod .tip{overflow:visible;border-radius:0;align-self:flex-start}
 .prod .add:hover{background:var(--rose3);color:#fff}
+.prod .add{display:inline-flex;align-items:center;justify-content:center}
 
 
 </style>
 <section data-view="bar" class="band" id="bar" style="padding-top:clamp(20px,3vw,36px)">
  <div class="wrap">
-  <h2 class="vh">Magasiner les produits</h2>
+  <div class="shead" style="margin-bottom:18px"><div><h2>Tous les produits</h2></div></div>
   <div class="sb-top">
     <div class="seg" role="tablist" aria-label="Magasiner par">
      <button type="button" role="tab" data-mode="besoin">Par besoin</button>
@@ -951,6 +1073,26 @@ const route=()=>{const h=location.hash,el=h&&h.length>1?document.getElementById(
  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===v));
  if(!el||el===host||h==='#accueil'||h==='#boutique')scrollTo(0,0);else setTimeout(()=>el.scrollIntoView(),0);fill(document)};
 addEventListener('hashchange',route);
+/* Accueil boutique */
+(()=>{const HS=$('#accueil');if(!HS)return;const S=[...HS.querySelectorAll('.hs-s')],D=[...HS.querySelectorAll('.hs-dots button')],DUR=7000,still=matchMedia('(prefers-reduced-motion:reduce)').matches;let i=0,t=null;
+ const go=n=>{i=(n+S.length)%S.length;S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);s.querySelectorAll('a,button').forEach(b=>b.tabIndex=k===i?0:-1)});D.forEach((d,k)=>{d.classList.remove('on','done');void d.offsetWidth;if(k===i)d.classList.add('on');else if(k<i)d.classList.add('done')});$('#hsi').textContent=String(i+1).padStart(2,'0');plan()};
+ const plan=()=>{clearTimeout(t);if(still||HS.classList.contains('paused'))return;t=setTimeout(()=>go(i+1),DUR)};
+ HS.style.setProperty('--hsd',DUR+'ms');D.forEach((d,k)=>d.onclick=()=>go(k));HS.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>go(i+ +b.dataset.hs));
+ const pause=p=>{HS.classList.toggle('paused',p);if(p)clearTimeout(t);else{D[i].classList.remove('on');void D[i].offsetWidth;D[i].classList.add('on');plan()}};
+ HS.addEventListener('mouseenter',()=>pause(true));HS.addEventListener('mouseleave',()=>pause(false));HS.addEventListener('focusin',()=>pause(true));HS.addEventListener('focusout',()=>pause(false));
+ document.addEventListener('visibilitychange',()=>pause(document.hidden));
+ let x0=null;HS.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});HS.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(i+(dx<0?1:-1));x0=null});
+ go(0);
+ const toShop=()=>{limit=16;draw();setTimeout(()=>$('#bar').scrollIntoView({behavior:'smooth'}),30)};
+ HS.addEventListener('click',e=>{const b=e.target.closest('[data-hstag]');if(!b)return;mode='besoin';cur='';mine=false;F.tag.clear();F.tag.add(b.dataset.hstag);toShop()});
+ const IMGS={'Colorés et blonds':'r1','Boucles':'r3','Fins et volume':'r4','Secs et abîmés':'r2','Cuir chevelu':'deco','Coiffage':'p-livingproof','Coffrets et cadeaux':'p-to112','Outils et accessoires':'salon'};
+ $('#ntiles').innerHTML=NEEDS.map(([n,s])=>{const c=CAT.filter(x=>x.need===n).length;return `<button class="ntile" type="button" data-need="${esc(n)}"><img src="img/${IMGS[n]}.webp" alt="" loading="lazy"><span class="t"><b>${esc(n)}</b><small>${c} produit${c>1?'s':''}<i aria-hidden="true">→</i></small></span></button>`}).join('');
+ $('#ntiles').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(!b)return;mode='besoin';cur=b.dataset.need;mine=false;toShop()});
+ const PICKS=['shampooing-reparateur-acidic-bonding-concentrate','masque-reparateur-sans-rincage-k18','spray-anti-frisottis-dream-coat','shampooing-hydratant-gloss-me','soin-multi-bienfaits-one-united','shampooing-eclat-couleur-acidic-color-gloss','duo-shampooing-sec-perfect-hair-day','poudre-volumisante-puff-me','shampooing-boucles-acidic-bonding-curls','mousse-pour-boucles'];
+ const drawPicks=()=>{const R=$('#picks');R.innerHTML=PICKS.map(h=>byH[h]).filter(Boolean).map(card).join('');fill(R)};drawPicks();
+ $('#picks').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)add([b.dataset.add])});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(!b)return;const R=$('#'+b.dataset.rail);R.scrollBy({left:(+b.dataset.dir)*R.clientWidth*.8,behavior:'smooth'})});
+})();
 draw();drawMix();drawQ();render();fill(document);route();
 }
 </script>
