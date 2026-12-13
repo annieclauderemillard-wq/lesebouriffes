@@ -108,7 +108,7 @@ b,strong{font-weight:600}a{color:inherit}
 .hs-s.on img{transform:scale(1)}
 .hs-s::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,18,.86) 0%,rgba(20,17,18,.6) 40%,rgba(20,17,18,0) 72%),linear-gradient(0deg,rgba(20,17,18,.55),rgba(20,17,18,0) 40%)}
 @media(min-width:761px){.hs-s.split{background:radial-gradient(circle at 18% 80%,#3a2328,#141112 60%)}.hs-s.split img{left:auto;right:0;width:56%}.hs-s.split::after{background:linear-gradient(90deg,#141112 0%,rgba(20,17,18,.92) 44%,rgba(20,17,18,0) 62%)}}
-.hs-c{position:absolute;z-index:2;inset:auto 0 clamp(70px,11vh,120px);padding-inline:max(6vw,18px)}
+.hs-c{position:absolute;z-index:2;inset:auto 0 clamp(56px,10vh,110px);padding-inline:max(6vw,18px)}
 .hs-c .in{max-width:1180px;margin:0 auto}
 .hs-c .in>*{max-width:600px}
 .hs-k{display:inline-flex;align-items:center;gap:10px;font:500 12px Raleway,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F6D8CC;margin-bottom:18px}
@@ -185,8 +185,8 @@ b,strong{font-weight:600}a{color:inherit}
    <div class="acts"><a class="btn" href="#bar">Magasiner</a><a class="btn gh" href="#profil">Trouver mon profil</a></div>
   </div></div>
  </div>
- <div class="hs-s split" aria-roledescription="diapositive" aria-label="2 sur 3">
-  <img src="img/hs-2.webp" alt="Cliente à la frange et aux cheveux blonds, dans le salon" style="object-position:50% 20%" loading="lazy">
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="2 sur 3">
+  <img src="https://cdn.shopify.com/s/files/1/0874/6608/2525/files/photo-1629397685944-7073f5589754.jpg?v=1797183691&width=2000" alt="Coiffeuse qui met en forme les boucles d'une cliente" style="object-position:50% 40%" loading="lazy" onerror="this.onerror=null;this.src='img/hs-2.webp'">
   <div class="hs-c"><div class="in">
    <span class="hs-k">Le quiz des Ébouriffés</span>
    <h2>Quel Ébouriffé <em>es-tu?</em></h2>
@@ -194,8 +194,8 @@ b,strong{font-weight:600}a{color:inherit}
    <div class="acts"><a class="btn" href="#profil">Faire le quiz</a><a class="btn gh" href="#pdir">Voir les 14 profils</a></div>
   </div></div>
  </div>
- <div class="hs-s split" aria-roledescription="diapositive" aria-label="3 sur 3">
-  <img src="img/hs-1.webp" alt="Cliente aux longs cheveux blonds ondulés, coiffée au salon Les Ébouriffés" style="object-position:50% 22%" loading="lazy">
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="3 sur 3">
+  <img src="https://cdn.shopify.com/s/files/1/0874/6608/2525/files/photo-1717160675489-7779f2c91999.jpg?v=1797183691&width=2000" alt="Shampooing au lavabo du salon" style="object-position:50% 50%" loading="lazy" onerror="this.onerror=null;this.src='img/hs-1.webp'">
   <div class="hs-c"><div class="in">
    <span class="hs-k">Salon écoresponsable Green Circle</span>
    <h2>Le format litre, <em>moins d'emballage</em></h2>
@@ -203,11 +203,7 @@ b,strong{font-weight:600}a{color:inherit}
    <div class="acts"><button class="btn" type="button" data-hstag="litre">Voir les formats litre</button><a class="btn gh" href="#le-salon">Notre engagement</a></div>
   </div></div>
  </div>
- <div class="hs-ui"><div class="in">
-  <div class="hs-dots" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
-  <span class="hs-n" aria-hidden="true"><b id="hsi">01</b> / 03</span>
-  
- </div></div>
+ 
 </section>
 <div data-view="bar" class="promise"><ul>
  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Livraison partout au Québec</li>
@@ -1110,16 +1106,16 @@ const route=()=>{const h=location.hash,el=h&&h.length>1?document.getElementById(
 addEventListener('hashchange',route);
 /* Accueil boutique */
 (()=>{const HS=$('#accueil');if(!HS)return;const S=[...HS.querySelectorAll('.hs-s')],D=[...HS.querySelectorAll('.hs-dots span')],DUR=7000,still=false;let i=0,t=null;
- const go=n=>{i=(n+S.length)%S.length;S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);s.querySelectorAll('a,button').forEach(b=>b.tabIndex=k===i?0:-1)});D.forEach((d,k)=>{d.classList.remove('on','done');void d.offsetWidth;if(k===i)d.classList.add('on');else if(k<i)d.classList.add('done')});$('#hsi').textContent=String(i+1).padStart(2,'0');plan()};
+ const go=n=>{i=(n+S.length)%S.length;S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);s.querySelectorAll('a,button').forEach(b=>b.tabIndex=k===i?0:-1)});plan()};
  const plan=()=>{clearTimeout(t);if(still||HS.classList.contains('paused'))return;t=setTimeout(()=>go(i+1),DUR)};
  HS.style.setProperty('--hsd',DUR+'ms');
- const pause=p=>{HS.classList.toggle('paused',p);if(p)clearTimeout(t);else{D[i].classList.remove('on');void D[i].offsetWidth;D[i].classList.add('on');plan()}};
+ const pause=p=>{HS.classList.toggle('paused',p);if(p)clearTimeout(t);else plan()};
  HS.addEventListener('focusin',()=>pause(true));HS.addEventListener('focusout',()=>pause(false));
  document.addEventListener('visibilitychange',()=>pause(document.hidden));
  go(0);
  const toShop=()=>{limit=16;draw();setTimeout(()=>$('#bar').scrollIntoView({behavior:'smooth'}),30)};
  HS.addEventListener('click',e=>{const b=e.target.closest('[data-hstag]');if(!b)return;mode='besoin';cur='';mine=false;F.tag.clear();F.tag.add(b.dataset.hstag);toShop()});
- const NIMG={"Colorés et blonds": "photo-1678567535515-e23d231697a1", "Boucles": "photo-1632984814154-6e07a671ae58", "Fins et volume": "photo-1619218533116-f050e7d91d91", "Secs et abîmés": "photo-1608571423539-e951b9b3871e", "Cuir chevelu": "photo-1733685373279-a10ac3f255e7", "Coiffage": "photo-1675034741473-afed58a142e8", "Coffrets et cadeaux": "photo-1759563871370-692ab3de97ed", "Outils et accessoires": "photo-1715220169023-c1d5c8d2be37"};
+ const NIMG={"Colorés et blonds": "photo-1678567535515-e23d231697a1", "Boucles": "photo-1632984814154-6e07a671ae58", "Fins et volume": "photo-1619218533116-f050e7d91d91", "Secs et abîmés": "photo-1608571423539-e951b9b3871e", "Cuir chevelu": "photo-1757066033606-b9552acb2dd0", "Coiffage": "photo-1675034741473-afed58a142e8", "Coffrets et cadeaux": "photo-1759563871370-692ab3de97ed", "Outils et accessoires": "photo-1715220169023-c1d5c8d2be37"};
  const IMGS={'Colorés et blonds':'r1','Boucles':'r3','Fins et volume':'r4','Secs et abîmés':'r2','Cuir chevelu':'deco','Coiffage':'p-livingproof','Coffrets et cadeaux':'p-to112','Outils et accessoires':'salon'};
  $('#ntiles').innerHTML=NEEDS.map(([n,s])=>{const c=CAT.filter(x=>x.need===n).length;return `<button class="ntile" type="button" data-need="${esc(n)}"><img src="https://cdn.shopify.com/s/files/1/0874/6608/2525/files/${NIMG[n]}.jpg?v=1797183368&width=640" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/${IMGS[n]}.webp'"><span class="t"><b>${esc(n)}</b><small>${c} produit${c>1?'s':''}<i aria-hidden="true">→</i></small></span></button>`}).join('');
  $('#ntiles').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(!b)return;mode='besoin';cur=b.dataset.need;mine=false;toShop()});
