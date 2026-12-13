@@ -187,7 +187,7 @@ b,strong{font-weight:600}a{color:inherit}
 @media(max-width:700px){.ntiles{grid-auto-columns:62vw}.picks{grid-auto-columns:70vw}.shead .rbtn{display:none}.ntile b{font-size:22px}}
 </style>
 <section data-view="bar" class="hs" id="accueil" aria-roledescription="carrousel" aria-label="À la une">
- <div class="hs-s on" aria-roledescription="diapositive" aria-label="1 sur 3">
+ <div class="hs-s on" aria-roledescription="diapositive" aria-label="1 sur 4">
   <img src="img/hs-3.webp" alt="Les postes de coiffure lumineux du salon Les Ébouriffés à Varennes" style="object-position:50% 58%" fetchpriority="high">
   <div class="hs-c"><div class="in">
    <span class="hs-k">Boutique en ligne · Salon de coiffure à Varennes</span>
@@ -196,7 +196,7 @@ b,strong{font-weight:600}a{color:inherit}
    <div class="acts"><a class="btn" href="#bar">Magasiner</a><a class="btn gh" href="#profil">Trouver mon profil</a></div>
   </div></div>
  </div>
- <div class="hs-s" aria-roledescription="diapositive" aria-label="2 sur 3">
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="2 sur 4">
   <img src="img/hs-2.webp" alt="Martine, propriétaire et coiffeuse des Ébouriffés, au salon" style="object-position:70% 30%" loading="lazy">
   <div class="hs-c"><div class="in">
    <span class="hs-k">Le quiz des Ébouriffés</span>
@@ -205,8 +205,17 @@ b,strong{font-weight:600}a{color:inherit}
    <div class="acts"><a class="btn" href="#profil">Faire le quiz</a><a class="btn gh" href="#pdir">Voir les 15 profils</a></div>
   </div></div>
  </div>
- <div class="hs-s" aria-roledescription="diapositive" aria-label="3 sur 3">
-  <img src="img/hs-3.webp" alt="Une plante et la carte des Ébouriffés sur le comptoir du salon" style="object-position:50% 45%" loading="lazy">
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="3 sur 4">
+  <img src="img/hs-4.webp" alt="Cliente aux longs cheveux blonds ondulés, coiffée au salon Les Ébouriffés" style="object-position:70% 25%" loading="lazy">
+  <div class="hs-c"><div class="in">
+   <span class="hs-k">Couleur et soins au salon</span>
+   <h2>Le même éclat, <em>à la maison</em></h2>
+   <p>Les produits qu'on utilise sur vos cheveux au salon, avec nos conseils pour bien les utiliser chez vous.</p>
+   <div class="acts"><button class="btn" type="button" data-hsneed="Colorés et blonds">Colorés et blonds</button><a class="btn gh" href="#ph">Les incontournables</a></div>
+  </div></div>
+ </div>
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="4 sur 4">
+  <img src="img/hs-3.webp" alt="Une plante et la carte des Ébouriffés sur le comptoir du salon" style="object-position:80% 100%" loading="lazy">
   <div class="hs-c"><div class="in">
    <span class="hs-k">Salon écoresponsable Green Circle</span>
    <h2>Le format litre, <em>moins d'emballage</em></h2>
@@ -1162,7 +1171,7 @@ addEventListener('hashchange',route);
  document.addEventListener('visibilitychange',()=>pause(document.hidden));
  go(0);
  const toShop=()=>{limit=16;draw();setTimeout(()=>$('#bar').scrollIntoView({behavior:'smooth'}),30)};
- HS.addEventListener('click',e=>{const b=e.target.closest('[data-hstag]');if(!b)return;mode='besoin';cur='';mine=false;F.tag.clear();F.tag.add(b.dataset.hstag);toShop()});
+ HS.addEventListener('click',e=>{const nb=e.target.closest('[data-hsneed]');if(nb){mode='besoin';cur=nb.dataset.hsneed;mine=false;F.tag.clear();toShop();return}const b=e.target.closest('[data-hstag]');if(!b)return;mode='besoin';cur='';mine=false;F.tag.clear();F.tag.add(b.dataset.hstag);toShop()});
  const NIMG={"Colorés et blonds": "photo-1678567535515-e23d231697a1", "Boucles": "photo-1632984814154-6e07a671ae58", "Fins et volume": "photo-1619218533116-f050e7d91d91", "Secs et abîmés": "photo-1608571423539-e951b9b3871e", "Cuir chevelu": "photo-1757066033606-b9552acb2dd0", "Coiffage": "photo-1675034741473-afed58a142e8", "Coffrets et cadeaux": "photo-1759563871370-692ab3de97ed", "Outils et accessoires": "photo-1715220169023-c1d5c8d2be37"};
  const IMGS={'Colorés et blonds':'r1','Boucles':'r3','Fins et volume':'r4','Secs et abîmés':'r2','Cuir chevelu':'deco','Coiffage':'p-livingproof','Coffrets et cadeaux':'p-to112','Outils et accessoires':'salon'};
  $('#ntiles').innerHTML=NEEDS.map(([n,s])=>{const c=CAT.filter(x=>x.need===n).length;return `<button class="ntile" type="button" data-need="${esc(n)}"><img src="https://cdn.shopify.com/s/files/1/0874/6608/2525/files/${NIMG[n]}.jpg?v=1797183368&width=640" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/${IMGS[n]}.webp'"><span class="t"><b>${esc(n)}</b><small>${c} produit${c>1?'s':''}<i aria-hidden="true">→</i></small></span></button>`}).join('');
