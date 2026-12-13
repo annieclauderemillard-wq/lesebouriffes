@@ -172,6 +172,7 @@ b,strong{font-weight:600}a{color:inherit}
 .ntile:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 .picks{grid-auto-columns:clamp(230px,24vw,290px)}
 .picks .prod{animation:none}
+#picks{grid-template-columns:none!important}
 .homeband{padding-block:clamp(44px,6vw,80px) 0}
 @media(max-width:700px){.ntiles{grid-auto-columns:62vw}.picks{grid-auto-columns:70vw}.shead .rbtn{display:none}.ntile b{font-size:22px}}
 </style>
@@ -559,9 +560,11 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .story p{color:var(--soft)}
 .mission{background:var(--rose);text-align:center}
 .mission blockquote{margin:0 auto;max-width:24em;font-family:Montserrat,sans-serif;font-style:italic;font-size:clamp(26px,3.4vw,40px);line-height:1.3}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
-.steps3 div{background:var(--paper);border-radius:24px;padding:28px 26px}
-.steps3 div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--deep);color:var(--deep);font-family:Montserrat,sans-serif;margin-bottom:12px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s;margin-top:10px}
+.steps3 div{position:relative;padding:0 22px;text-align:center}
+.steps3 div:not(:last-child)::after{content:"";position:absolute;top:27px;left:calc(50% + 40px);right:calc(-50% + 40px);border-top:1.5px dashed var(--rose3)}
+.steps3 div:not(:last-child) b::after{content:"";position:absolute;top:22px;right:calc(-50% + 34px);width:9px;height:9px;border-top:1.5px solid var(--rose3);border-right:1.5px solid var(--rose3);transform:rotate(45deg)}
+.steps3 div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:#141112;color:#fff;font:400 22px Montserrat,sans-serif;box-shadow:0 0 0 6px var(--rose2)}
 .steps3 b{display:block;font-weight:500;font-size:18px;margin-bottom:4px}.steps3 p{margin:0;color:var(--soft);font-size:15px}
 .eco{background:#EEF2EA}
 .eco .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -575,8 +578,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .hours td{padding:8px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:right;white-space:nowrap}
 .hours tr.today td{font-weight:600}
-@media(max-width:900px){.sv-hero .wrap,.story{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}.eco .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.eco .grid4{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.sv-hero .wrap,.story{grid-template-columns:1fr}.steps3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(6vw,18px));padding:4px max(6vw,18px) 6px}.steps3::-webkit-scrollbar{display:none}.steps3 div{scroll-snap-align:center}.eco .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.eco .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#le-salon .band{padding-block:48px}}
 </style>
 <div data-view="salon" hidden id="le-salon">
 <section class="band sv-hero">
@@ -635,7 +639,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .prom i svg{width:24px;height:24px}
 .prom b{display:block;font-family:Montserrat,sans-serif;font-weight:400;font-size:22px;line-height:1.25;margin-bottom:6px}
 .prom p{margin:0;color:var(--soft);font-size:15px}
-@media(max-width:860px){.prom{grid-template-columns:1fr}}
+@media(max-width:860px){.prom{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(6vw,18px));padding-inline:max(6vw,18px);gap:14px;margin-top:26px}.prom::-webkit-scrollbar{display:none}.prom>div{scroll-snap-align:center}}
 </style>
 <section class="band manif reveal" aria-label="Notre façon de conseiller">
  <div class="wrap">
@@ -688,7 +692,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .tip .tg{font-size:12px;color:var(--deep);letter-spacing:.03em}
 .tip h3{margin:0}.tip .more{font-size:14px;color:var(--deeper);font-weight:500}.tip[open] .more{display:none}
 .tip ul{margin:0;padding:0 28px 28px 46px;color:var(--ink);font-size:15px}.tip li{margin-bottom:8px}
-@media(max-width:860px){.tips{grid-template-columns:1fr}}
+@media(max-width:860px){.tips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(6vw,18px));padding-inline:max(6vw,18px);gap:14px}.tips::-webkit-scrollbar{display:none}.tips>*{scroll-snap-align:center}}
 </style>
 <section class="band reveal" id="conseils">
  <div class="wrap">
@@ -915,7 +919,7 @@ const PERS={
  minimaliste:{n:"Le Minimaliste",t:"Simple, zen et bon pour la planète.",d:"Tu préfères moins de produits, mais des bons. Tu lis les étiquettes, tu aimes les grands formats et tu fais attention à ton cuir chevelu. Pour toi, prendre soin de tes cheveux, c'est aussi prendre soin du reste.",tip:"Les formats litre, c'est plus économique et moins de plastique. Garde ta pompe et réutilise-la!"},
  artiste:{n:"L'Artiste",t:"Une nouvelle tête à chaque saison.",d:"Des mèches blondes au printemps, du cuivré à l'automne, et qui sait la suite? Tu aimes changer et essayer les tendances. Ta couleur, c'est ta signature, et elle mérite qu'on en prenne soin pour qu'elle reste éclatante.",tip:"Attends 48 heures avant ton premier shampooing après une couleur, et lave-toi à l'eau tiède."},
  lustre:{n:"Le Lustré",t:"Des racines pleines d'énergie.",d:"Le matin, tout est beau. Ton cuir chevelu est généreux : il produit naturellement un peu plus de sébum, alors tes racines aiment être lavées plus souvent. Il te faut des produits légers qui nettoient en douceur, sans assécher tes longueurs.",tip:"Laver tous les jours avec un shampooing trop fort, ça empire les choses! Choisis un shampooing doux, applique le revitalisant seulement sur les longueurs, et garde le shampooing sec pour le jour 2."},
- chanceux:{n:"Le Chanceux",t:"Des cheveux sans histoire, et tu le sais!",d:"Pas de frisottis, pas de pointes sèches, pas de drame : tes cheveux se tiennent tranquilles. Ton défi, c'est de les garder comme ça! Une bonne routine de base, de bons produits et un peu de prévention, c'est tout ce qu'il te faut.",tip:"Même des cheveux en santé aiment un masque de temps en temps. La prévention, c'est la meilleure routine!"},
+ chanceux:{n:"Le Chanceux",t:"Des cheveux faciles, et tu le sais!",d:"Tes cheveux sont faciles à entretenir : ils se placent bien, sèchent sans chichi et restent beaux d'un lavage à l'autre. Ton défi, c'est de les garder comme ça! Une bonne routine de base, de bons produits et un peu de prévention, c'est tout ce qu'il te faut.",tip:"Même des cheveux en santé aiment un masque de temps en temps. La prévention, c'est la meilleure routine!"},
  equilibriste:{n:"L'Équilibriste",t:"Deux zones, deux besoins.",d:"Tes cheveux sont mixtes : tes racines aiment la légèreté, et tes pointes réclament de la douceur. Le truc, c'est de traiter les deux zones séparément. Un shampooing léger pour les racines, du soin seulement sur les longueurs.",tip:"Shampooing sur le cuir chevelu seulement, revitalisant à partir des oreilles jusqu'aux pointes. Jamais l'inverse!"},
  majestueux:{n:"Le Majestueux",t:"Du volume, du ressort et une vraie couronne.",d:"Tes cheveux frisés ou crépus sont magnifiques, mais fragiles : ils se dessèchent vite et cassent si on les brusque. Ils aiment l'hydratation, la douceur et les soins riches. Avec la bonne routine, ils sont imbattables.",tip:"Démêle toujours sur cheveux mouillés, avec ton revitalisant et un peigne à larges dents, des pointes vers les racines."},
  argente:{n:"L'Argenté",t:"Des reflets d'argent, et fier de l'être.",d:"Tes cheveux blancs ou gris ont un éclat bien à eux, et tu as choisi de les porter. Ils demandent un peu d'attention pour garder leur brillance et éviter qu'ils jaunissent avec le soleil, l'eau ou la pollution.",tip:"Le soleil et l'eau dure font jaunir les cheveux blancs. Un soin brillance une fois par semaine les garde lumineux."},
@@ -1051,7 +1055,7 @@ const clubHTML=a=>{const p=ptsOf(a),T=tierOf(p),N=TIERS[TIERS.indexOf(T)+1],pct=
  <h4>Comment accumuler des points</h4><ul class="earn">${EARN.map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}</ul>
  <h4>Les trois niveaux</h4><div class="tiers">${TIERS.map(x=>`<div class="${x===T?'on':''}"><b>${x.n}</b><small>${x.min?`dès ${x.min} points`:'dès ton inscription'}</small><ul>${x.perks.map(k=>`<li>${k}</li>`).join('')}</ul></div>`).join('')}</div></div></div>`};
 const SAMPLE={"coupdevent": {"temps": "rapide", "epa": "fin", "con": ["volume"]}, "eclatant": {"chal": "souvent", "col": "couleur"}, "tignasse": {"tex": "boucle", "con": ["frisottis"], "chal": "jamais"}, "cactus": {"pointes": "abimees", "con": ["abime", "sec"]}, "lustre": {"sebum": "gras", "con": ["gras"]}, "equilibriste": {"sebum": "gras", "pointes": "seches", "con": ["gras", "sec"]}, "majestueux": {"tex": "crepu", "con": ["sec"]}, "argente": {"col": "blanc"}, "precieux": {"dens": "peu", "con": ["chute"]}, "barbu": {"tex": "court", "pointes": "court", "barbe": "oui"}, "minimaliste": {"pref": ["eco", "qc"]}, "artiste": {"col": "couleur", "con": ["terne"]}, "intemporel": {"col": "couvre"}, "chanceux": {}};
-Object.entries({"coupdevent": "Peu de temps le matin, cheveux fins", "eclatant": "Séchoir, fer et mise en plis", "tignasse": "Cheveux ondulés ou bouclés", "cactus": "Cheveux secs, pointes abîmées", "lustre": "Cheveux gras", "equilibriste": "Racines grasses, pointes sèches", "majestueux": "Cheveux frisés ou crépus", "argente": "Cheveux blancs ou gris", "precieux": "Chute ou cheveux clairsemés", "barbu": "Barbe et cheveux courts", "minimaliste": "Peu de produits, grands formats", "artiste": "Change souvent de couleur", "intemporel": "Couvre ses cheveux blancs, toujours la même coupe", "chanceux": "Cheveux normaux, sans problème"}).forEach(([k,w])=>PERS[k].w=w);
+Object.entries({"coupdevent": "Peu de temps le matin, cheveux fins", "eclatant": "Séchoir, fer et mise en plis", "tignasse": "Cheveux ondulés ou bouclés", "cactus": "Cheveux secs, pointes abîmées", "lustre": "Cheveux gras", "equilibriste": "Racines grasses, pointes sèches", "majestueux": "Cheveux frisés ou crépus", "argente": "Cheveux blancs ou gris", "precieux": "Chute ou cheveux clairsemés", "barbu": "Barbe et cheveux courts", "minimaliste": "Peu de produits, grands formats", "artiste": "Change souvent de couleur", "intemporel": "Couvre ses cheveux blancs, toujours la même coupe", "chanceux": "Cheveux faciles à entretenir"}).forEach(([k,w])=>PERS[k].w=w);
 const prodsOf=k=>{const pr=Object.assign({tex:'ondule',epa:'moyen',dens:'moyenne',sebum:'normal',pointes:'ok',col:'naturel',barbe:'non',chal:'parfois',temps:'temps',con:[],pref:[],persona:k},SAMPLE[k]);const r=routine(pr),n=needsOf(pr);return [...new Set([...r,...CAT.filter(x=>n.includes(x.need)).map(x=>x.h)])].slice(0,12)};
 const PIMG=(()=>{const B='https://cdn.shopify.com/s/files/1/0874/6608/2525/files/',U={"coupdevent": "photo-1681132012916-1724466b67c4", "eclatant": "photo-1554519934-e32b1629d9ee", "tignasse": "photo-1560264641-1b5191cc63e2", "sahara": "photo-1571605517323-954344416b37", "lustre": "photo-1574621100236-d25b64cfd647", "equilibriste": "photo-1491616569293-e27f7f4cd41a", "majestueux": "photo-1632765854612-9b02b6ec2b15", "argente": "photo-1611077094636-7e961b38de30", "precieux": "photo-1776196256129-729528f393dd", "barbu": "photo-1629189784191-9afdcbcb0398", "minimaliste": "photo-1661308652356-8ef47c030d41", "artiste": "photo-1659348448223-e0d51c69d43e", "intemporel": "photo-1614283233556-f35b0c801ef1", "chanceux": "photo-1758315949140-1972ace0644e"};return Object.fromEntries(Object.entries(U).map(([k,id])=>[k==='sahara'?'cactus':k,B+id+'.jpg?v=1797183235&width=720']))})();
 const ILL={coupdevent:'<path d="M6 18h22a5 5 0 1 0-5-5"/><path d="M4 26h30a5 5 0 1 1-5 5"/><path d="M8 34h12"/>',
