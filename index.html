@@ -254,6 +254,17 @@ b,strong{font-weight:600}a{color:inherit}
 .picks button{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg);border:0;border-radius:16px;padding:14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .picks button small{color:var(--soft)}
 @media(max-width:700px){.baskets,.picks{grid-template-columns:1fr}}
+.hfiche{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin:0 0 30px}
+.hfiche-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hfiche dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 22px;margin:0}
+.hfiche dl>div{border-top:1px solid var(--line);padding-top:8px}
+.hfiche dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.hfiche dd{margin:2px 0 0;font-size:15px}
+.qpart{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);margin-bottom:4px}
+.mag-opts button.sel{border-color:#141112;background:var(--rose)}.mag-opts button.sel b{background:var(--deep)}
+.qnext{margin-top:16px}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);margin:4px 0 10px}.cons input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--deep)}
+
 .club{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(22px,4vw,44px);align-items:start;margin:34px 0 10px;padding-top:30px;border-top:1px solid var(--line)}
 .ccard{position:sticky;top:120px;background:radial-gradient(120% 120% at 100% 0%,#5a2c36 0%,#141112 58%);color:#fff;border-radius:22px;padding:24px;aspect-ratio:1.58;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(20,17,18,.6)}
 .ccard img{width:104px;height:auto;margin-bottom:auto}
@@ -329,7 +340,7 @@ b,strong{font-weight:600}a{color:inherit}
 </style>
 <section data-view="bar" class="band qteaser reveal" aria-label="Le quiz de la mixologue">
  <div class="wrap">
-  <div><span class="kick" style="color:#E7A9A0">Tu hésites?</span><h2>Quel Ébouriffé <em>es-tu?</em></h2><p>Fais le quiz : huit questions, deux minutes. Martine te prépare tes paniers, et tu deviens membre du Club des Ébouriffés.</p><div class="mag-menu"><span>Le Coup de vent</span><span>L'Éclatant</span><span>La Tignasse</span><span>L'Assoiffé</span><span>Le Minimaliste</span><span>L'Artiste</span><span>L'Intemporel</span><span>Le Chanceux</span><span>Le Lustré</span></div></div>
+  <div><span class="kick" style="color:#E7A9A0">Tu hésites?</span><h2>Quel Ébouriffé <em>es-tu?</em></h2><p>Fais le quiz : treize questions, trois minutes. Martine te prépare tes paniers, et tu deviens membre du Club des Ébouriffés.</p><div class="mag-menu"><span>Le Coup de vent</span><span>L'Éclatant</span><span>La Tignasse</span><span>L'Assoiffé</span><span>Le Minimaliste</span><span>L'Artiste</span><span>L'Intemporel</span><span>Le Chanceux</span><span>Le Lustré</span><span>L'Équilibriste</span><span>Le Majestueux</span><span>L'Argenté</span><span>Le Précieux</span><span>Le Barbu</span></div></div>
   <a class="btn" href="#profil">Je fais le quiz</a>
  </div>
 </section>
@@ -633,62 +644,137 @@ $('#mixes').addEventListener('click',e=>{const a=e.target.closest('a[data-open]'
    Au lancement : comptes clients Shopify (connexion par code reçu par courriel) et profil enregistré dans la fiche cliente. */
 const PERS={
  coupdevent:{n:"Le Coup de vent",t:"Vite fait, bien fait.",d:"Toi, tu n'as pas de temps à perdre le matin, et tes cheveux le savent. Il te faut des produits qui font la job du premier coup, sans douze étapes. L'efficacité avant tout, et toujours à l'heure (ou presque).",tip:"Un bon shampooing sec, c'est ton meilleur ami : il te fait gagner une journée entre deux lavages."},
- vedette:{n:"L'Éclatant",t:"Le brushing parfait, et ça paraît.",d:"Tu aimes sortir du salon avec le brushing parfait, et le garder le plus longtemps possible. Séchoir, fer, brosse ronde : tu aimes que ça se remarque. Tu mérites des produits qui protègent tout ça et qui font durer ta mise en plis.",tip:"Jamais de séchoir sans protecteur thermique. Jamais! Même quand tu es à la course."},
+ eclatant:{n:"L'Éclatant",t:"Le brushing parfait, et ça paraît.",d:"Tu aimes sortir du salon avec le brushing parfait, et le garder le plus longtemps possible. Séchoir, fer, brosse ronde : tu aimes que ça se remarque. Tu mérites des produits qui protègent tout ça et qui font durer ta mise en plis.",tip:"Jamais de séchoir sans protecteur thermique. Jamais! Même quand tu es à la course."},
  tignasse:{n:"La Tignasse",t:"Du naturel et un brin de rébellion.",d:"Tes cheveux ont du caractère et tu les laisses s'exprimer. Séchage à l'air, boucles ou vagues en liberté : tu veux de la définition sans perdre ce côté naturel qui te ressemble.",tip:"Applique tes produits sur les cheveux bien mouillés, puis ne touche plus à rien jusqu'à ce que ce soit sec. Ça change tout!"},
  cactus:{n:"L'Assoiffé",t:"Toujours soif, mais plein de caractère.",d:"Tes cheveux boivent tout ce que tu leur donnes et en redemandent. Pointes sèches, frisottis, blond qui a vécu : ils ont besoin d'hydratation et de réparation, pas de trente produits. Bonne nouvelle : des cheveux bien hydratés, ça paraît tout de suite!",tip:"Un masque une fois par semaine, et un soin sans rinçage sur les pointes chaque jour. Tes cheveux vont te dire merci."},
  minimaliste:{n:"Le Minimaliste",t:"Simple, zen et bon pour la planète.",d:"Tu préfères moins de produits, mais des bons. Tu lis les étiquettes, tu aimes les grands formats et tu fais attention à ton cuir chevelu. Pour toi, prendre soin de tes cheveux, c'est aussi prendre soin du reste.",tip:"Les formats litre, c'est plus économique et moins de plastique. Garde ta pompe et réutilise-la!"},
  artiste:{n:"L'Artiste",t:"Une nouvelle tête à chaque saison.",d:"Des mèches blondes au printemps, du cuivré à l'automne, et qui sait la suite? Tu aimes changer et essayer les tendances. Ta couleur, c'est ta signature, et elle mérite qu'on en prenne soin pour qu'elle reste éclatante.",tip:"Attends 48 heures avant ton premier shampooing après une couleur, et lave-toi à l'eau tiède."},
  lustre:{n:"Le Lustré",t:"Des racines qui brillent un peu trop vite.",d:"Le matin, tout est beau. Le lendemain, tes racines ont déjà besoin d'un lavage. Ce n'est pas ta faute : ton cuir chevelu produit un peu trop de sébum. Il te faut des produits légers qui nettoient en douceur, sans assécher tes longueurs.",tip:"Laver tous les jours avec un shampooing trop fort, ça empire les choses! Choisis un shampooing doux, applique le revitalisant seulement sur les longueurs, et garde le shampooing sec pour le jour 2."},
  chanceux:{n:"Le Chanceux",t:"Des cheveux sans histoire, et tu le sais!",d:"Pas de frisottis, pas de pointes sèches, pas de drame : tes cheveux se tiennent tranquilles. Ton défi, c'est de les garder comme ça! Une bonne routine de base, de bons produits et un peu de prévention, c'est tout ce qu'il te faut.",tip:"Même des cheveux en santé aiment un masque de temps en temps. La prévention, c'est la meilleure routine!"},
+ equilibriste:{n:"L'Équilibriste",t:"Gras aux racines, sec aux pointes.",d:"Tes cheveux sont mixtes : tes racines graissent vite, mais tes pointes, elles, ont soif. Le truc, c'est de traiter les deux zones séparément. Un shampooing léger pour les racines, du soin seulement sur les longueurs.",tip:"Shampooing sur le cuir chevelu seulement, revitalisant à partir des oreilles jusqu'aux pointes. Jamais l'inverse!"},
+ majestueux:{n:"Le Majestueux",t:"Du volume, du ressort et une vraie couronne.",d:"Tes cheveux frisés ou crépus sont magnifiques, mais fragiles : ils se dessèchent vite et cassent si on les brusque. Ils aiment l'hydratation, la douceur et les soins riches. Avec la bonne routine, ils sont imbattables.",tip:"Démêle toujours sur cheveux mouillés, avec ton revitalisant et un peigne à larges dents, des pointes vers les racines."},
+ argente:{n:"L'Argenté",t:"Des reflets d'argent, et fier de l'être.",d:"Tes cheveux blancs ou gris ont un éclat bien à eux, et tu as choisi de les porter. Ils demandent un peu d'attention pour garder leur brillance et éviter qu'ils jaunissent avec le soleil, l'eau ou la pollution.",tip:"Le soleil et l'eau dure font jaunir les cheveux blancs. Un soin brillance une fois par semaine les garde lumineux."},
+ precieux:{n:"Le Précieux",t:"Chaque cheveu compte, alors on en prend soin.",d:"Tes cheveux s'éclaircissent ou tombent plus qu'avant. C'est plus courant qu'on pense, et ça se travaille! Un cuir chevelu en santé et des soins densifiants font une vraie différence. Et si ça t'inquiète, parles-en à Martine ou à ton médecin.",tip:"Masse ton cuir chevelu deux minutes en appliquant ton sérum : ça stimule la circulation, et c'est un beau moment pour toi."},
+ barbu:{n:"Le Barbu",t:"Une barbe qui mérite autant d'attention que les cheveux.",d:"Cheveux courts, barbe soignée : pour toi, le style se joue aussi sous le menton. Ta barbe a besoin d'être lavée, hydratée et disciplinée, comme tes cheveux. Pas besoin de vingt produits, juste les bons.",tip:"Lave ta barbe deux ou trois fois par semaine seulement, et hydrate-la tous les jours. Une barbe sèche, ça gratte!"},
  intemporel:{n:"L'Intemporel",t:"Le classique qui ne se démode pas.",d:"Tu sais ce qui te va et tu n'as pas besoin de tout changer. « Comme d'habitude » est ta phrase préférée chez la coiffeuse, et c'est très bien comme ça. Ton défi : garder tes cheveux en santé, coupe après coupe.",tip:"Un masque une fois par semaine, et ta coupe aura toujours l'air de sortir du salon."}};
+/* Questions : partie 1 = tes cheveux (la fiche capillaire), partie 2 = ta routine et ton style.
+   Chaque réponse : [texte, champs de la fiche, points par profil]. multi = plusieurs réponses possibles. */
 const QZ=[
- {q:"Ton réveil sonne. Devant le miroir, tu...",o:[["fais un chignon, prends ton café et pars. Cinq minutes, max.",{temps:'rapide'},'coupdevent'],["sors le séchoir et la brosse ronde : c'est ton moment.",{temps:'temps',chal:'souvent'},'vedette'],["laisses sécher à l'air et fais confiance à la vie.",{chal:'jamais'},'tignasse'],["décides selon ton humeur. Lundi lisse, mardi ondulé!",{chal:'parfois'},'artiste']]},
- {q:"Laissés à eux-mêmes, tes cheveux ressemblent à...",o:[["une rivière tranquille. Raides, raides, raides.",{tex:'raide'},'vedette'],["une vague en fin de journée à la plage.",{tex:'ondule'},'tignasse'],["un ressort qui a du caractère. Bouclés ou frisés!",{tex:'boucle'},'tignasse'],["honnêtement? Un mystère chaque matin.",{tex:'ondule'},'cactus']]},
- {q:"Quand tu passes la main dedans, tu sens...",o:[["pas grand-chose. J'en voudrais plus!",{epa:'fin',con:'volume'},'coupdevent'],["juste ce qu'il faut.",{epa:'moyen'},'intemporel'],["une vraie crinière de lionne.",{epa:'epais'},'tignasse'],["de la paille au soleil...",{con:'sec'},'cactus']]},
- {q:"Ta couleur, en ce moment?",o:[["100 % naturelle, jamais touchée.",{col:'naturel'},'minimaliste'],["blonde, et elle demande beaucoup d'amour.",{col:'blond'},'cactus'],["elle change avec les saisons (et mes envies).",{col:'couleur'},'artiste'],["toujours la même teinte, fidèle au poste.",{col:'couleur'},'intemporel']]},
- {q:"Ton pire ennemi capillaire?",o:[["L'humidité de juillet et ses frisottis.",{con:'frisottis'},'tignasse'],["La couleur qui ternit ou qui jaunit.",{con:'terne'},'artiste'],["Les pointes qui cassent.",{con:'abime'},'cactus'],["Un cuir chevelu qui gratte ou qui pique.",{con:'cuir'},'minimaliste'],["Des racines qui graissent le lendemain du lavage.",{con:'gras'},'lustre'],["Honnêtement? Je n'en ai pas vraiment!",{},'chanceux']]},
- {q:"Dans la chaise de ta coiffeuse, tu dis...",o:[["« Comme d'habitude! »",{},'intemporel'],["« Surprends-moi! »",{},'artiste'],["« J'ai vu ça sur Pinterest... »",{},'artiste'],["« Juste les pointes, promis. »",{},'chanceux']]},
- {q:"Ta tablette de salle de bain, c'est...",o:[["un shampooing, un revitalisant, point.",{},'chanceux'],["une collection de flacons à moitié vides.",{},'vedette'],["des produits choisis avec soin, en grand format.",{pref:'eco'},'minimaliste'],["ce que ma coiffeuse m'a dit d'acheter (et je l'écoute!).",{},'intemporel'],["un shampooing sec, toujours à portée de main.",{con:'gras'},'lustre']]},
- {q:"Ce qui compte le plus pour toi?",o:[["Que ce soit vite fait, bien fait.",{temps:'rapide'},'coupdevent'],["Me sentir belle comme en sortant du salon.",{},'vedette'],["Que ce soit bon pour moi et pour la planète.",{pref:'eco'},'minimaliste'],["Que ça me ressemble, sans tout contrôler.",{},'chanceux'],["Des cheveux qui restent propres plus d'une journée!",{con:'gras'},'lustre']]}];
+ {part:1,q:"Laissés à eux-mêmes, tes cheveux sont...",o:[
+  ["lisses, comme une rivière tranquille.",{tex:'raide'},{}],
+  ["en vagues, comme après une journée à la plage.",{tex:'ondule'},{tignasse:2}],
+  ["en boucles bien dessinées, comme des ressorts.",{tex:'boucle'},{tignasse:3}],
+  ["frisés serrés ou crépus, avec un volume de nuage.",{tex:'crepu'},{majestueux:9}],
+  ["trop courts pour le savoir (ou rasés!).",{tex:'court'},{coupdevent:1,barbu:1}]]},
+ {part:1,q:"Un seul de tes cheveux, entre tes doigts, c'est...",o:[
+  ["un fil de soie : fin et léger.",{epa:'fin'},{coupdevent:1}],
+  ["ni trop fin, ni trop épais.",{epa:'moyen'},{}],
+  ["un vrai fil de pêche : épais et solide.",{epa:'epais'},{tignasse:1}]]},
+ {part:1,q:"Et en quantité, tu en as...",o:[
+  ["peu, ou de moins en moins : on voit mon cuir chevelu.",{dens:'peu',con:'chute'},{precieux:5}],
+  ["une quantité normale.",{dens:'moyenne'},{}],
+  ["beaucoup! De quoi en donner à tout le monde.",{dens:'beaucoup'},{tignasse:1,eclatant:1}]]},
+ {part:1,q:"Le lendemain du lavage, tes racines sont...",o:[
+  ["déjà grasses. Vive le chignon!",{sebum:'gras',con:'gras'},{lustre:6}],
+  ["correctes jusqu'au jour 2 ou 3.",{sebum:'normal'},{chanceux:2}],
+  ["sèches : ça tire, ça gratte un peu.",{sebum:'sec',con:'sec'},{cactus:2}],
+  ["accompagnées de pellicules ou de démangeaisons.",{sebum:'pellicules',con:'cuir'},{minimaliste:2}]]},
+ {part:1,q:"Et tes pointes?",o:[
+  ["douces et souples.",{pointes:'ok'},{chanceux:2}],
+  ["sèches, comme de la paille au soleil.",{pointes:'seches',con:'sec'},{cactus:4}],
+  ["fourchues, elles cassent.",{pointes:'abimees',con:'abime'},{cactus:4}],
+  ["trop courtes pour en avoir!",{pointes:'court'},{coupdevent:1,barbu:1}]]},
+ {part:1,q:"Ta couleur, en ce moment?",o:[
+  ["naturelle, jamais touchée.",{col:'naturel'},{minimaliste:1,chanceux:1}],
+  ["colorée : foncé, cuivré, roux...",{col:'couleur'},{artiste:2}],
+  ["blonde, méchée ou décolorée.",{col:'blond'},{cactus:1,artiste:1}],
+  ["colorée pour couvrir mes cheveux blancs.",{col:'couvre'},{intemporel:2}],
+  ["blanche ou grise, et je l'assume!",{col:'blanc'},{argente:9}]]},
+ {part:1,multi:1,q:"Qu'est-ce qui te dérange?",hint:"Choisis tout ce qui s'applique.",o:[
+  ["L'humidité et les frisottis.",{con:'frisottis'},{tignasse:1}],
+  ["Le manque de volume.",{con:'volume'},{coupdevent:1}],
+  ["Des cheveux qui tombent ou s'éclaircissent.",{con:'chute'},{precieux:5}],
+  ["La couleur qui ternit ou qui jaunit.",{con:'terne'},{artiste:2}],
+  ["Honnêtement? Pas grand-chose!",{},{chanceux:3}]]},
+ {part:1,q:"Une barbe dans le portrait?",o:[
+  ["Oui, et elle mérite autant d'attention que mes cheveux!",{barbe:'oui'},{barbu:8}],
+  ["Non, pas de barbe.",{barbe:'non'},{}]]},
+ {part:2,q:"Ton réveil sonne. Devant le miroir, tu...",o:[
+  ["fais vite, prends ton café et pars. Cinq minutes, max.",{temps:'rapide'},{coupdevent:3}],
+  ["sors le séchoir et la brosse ronde : c'est ton moment.",{temps:'temps',chal:'souvent'},{eclatant:3}],
+  ["laisses sécher à l'air et fais confiance à la vie.",{chal:'jamais'},{tignasse:2,minimaliste:1}],
+  ["décides selon ton humeur. Lundi lisse, mardi ondulé!",{chal:'parfois'},{artiste:2,eclatant:1}]]},
+ {part:2,q:"Dans la chaise de ta coiffeuse, tu dis...",o:[
+  ["« Comme d'habitude! »",{},{intemporel:3}],
+  ["« Surprends-moi! »",{},{artiste:3}],
+  ["« J'ai vu ça sur Pinterest... »",{},{eclatant:2,artiste:1}],
+  ["« Juste les pointes, promis. »",{},{coupdevent:1,intemporel:1}]]},
+ {part:2,q:"Ta tablette de salle de bain, c'est...",o:[
+  ["un shampooing, un revitalisant, point.",{},{minimaliste:2,coupdevent:1}],
+  ["une collection de flacons à moitié vides.",{},{artiste:1,eclatant:1}],
+  ["ce que ma coiffeuse m'a dit d'acheter (et je l'écoute!).",{},{intemporel:2}],
+  ["un shampooing sec, toujours à portée de main.",{con:'gras'},{lustre:2,coupdevent:1}]]},
+ {part:2,multi:1,q:"Tes petites préférences?",hint:"Optionnel : choisis tout ce qui s'applique.",o:[
+  ["Des marques québécoises.",{pref:'qc'},{minimaliste:1}],
+  ["Des grands formats, moins d'emballage.",{pref:'eco'},{minimaliste:2}],
+  ["Des produits véganes.",{pref:'vegan'},{minimaliste:1}],
+  ["Je cherche aussi un cadeau.",{pref:'cadeau'},{}]]},
+ {part:2,q:"Ce qui compte le plus pour toi?",o:[
+  ["Que ce soit vite fait, bien fait.",{},{coupdevent:2}],
+  ["Me sentir comme en sortant du salon.",{},{eclatant:2}],
+  ["Que ce soit bon pour moi et pour la planète.",{},{minimaliste:2}],
+  ["Que ça me ressemble, sans tout contrôler.",{},{tignasse:1,artiste:1}],
+  ["Des cheveux en santé, longtemps.",{},{intemporel:1,precieux:1,chanceux:1}]]}];
 const L='ABCDEF';
 const AK='ebouriffes-compte';
 const load=()=>{try{return JSON.parse(localStorage.getItem(AK))||null}catch(e){return null}};
 const save=a=>{try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}};
 let acct=load(),draft=null,codeStep=null,quiz=null;const QB=$('#qbox');
-if(acct&&acct.profile&&!PERS[acct.profile.persona])acct.profile=null;
-const compute=ans=>{const pr={tex:'ondule',epa:'moyen',col:'naturel',chal:'parfois',temps:'temps',con:[],pref:[]},sc={};
- ans.forEach((a,i)=>{const [,s,p]=QZ[i].o[a];Object.entries(s).forEach(([k,v])=>{if(k==='con'||k==='pref')pr[k].push(v);else pr[k]=v});sc[p]=(sc[p]||0)+1});
- const seq=ans.map((a,i)=>QZ[i].o[a][2]),mx=Math.max(...Object.values(sc));pr.persona=seq.reverse().find(k=>sc[k]===mx);pr.ans=ans;return pr};
-const routine=pr=>{const c=pr.con||[];let r=[];
- if(c.includes('gras')&&!c.includes('abime')&&pr.tex!=='boucle'){r=['shampooing-densifiant-acidic-grow-full','revitalisant-densifiant-acidic-grow-full','shampooing-sec-quickie-me'];if(c.includes('cuir'))r.unshift('shampooing-antipelliculaire-scalp-relief');return [...new Set(r)].filter(h=>byH[h])}
- if(pr.persona==='chanceux'&&!c.length){r=['shampooing-hydratant-gloss-me','soin-multi-bienfaits-one-united','masque-liquide-5-minutes-acidic-bonding-concentrate'];if(pr.chal==='souvent')r.push('soin-sans-rincage-acidic-bonding-concentrate');return r.filter(h=>byH[h])}
- if(c.includes('cuir'))r.push('shampooing-antipelliculaire-scalp-relief');
- if(pr.tex==='boucle')r.push('shampooing-boucles-acidic-bonding-curls','revitalisant-boucles-acidic-bonding-curls',c.includes('frisottis')?'creme-sans-rincage-acidic-bonding-curls':'mousse-pour-boucles');
+if(acct&&acct.profile&&(!PERS[acct.profile.persona]||!acct.profile.v2))acct.profile=null;
+const compute=ans=>{const pr={v2:1,tex:'ondule',epa:'moyen',dens:'moyenne',sebum:'normal',pointes:'ok',col:'naturel',barbe:'non',chal:'parfois',temps:'temps',con:[],pref:[]},sc={},seq=[];
+ ans.forEach((a,i)=>[].concat(a).forEach(j=>{const [,s,p]=QZ[i].o[j];Object.entries(s).forEach(([k,v])=>{if(k==='con'||k==='pref')pr[k].push(v);else pr[k]=v});Object.entries(p).forEach(([k,w])=>{sc[k]=(sc[k]||0)+w;seq.push(k)})}));
+ pr.con=[...new Set(pr.con)];pr.pref=[...new Set(pr.pref)];
+ if(pr.sebum==='gras'&&(pr.pointes==='seches'||pr.pointes==='abimees'))sc.equilibriste=(sc.equilibriste||0)+12;
+ const mx=Math.max(...Object.values(sc));pr.persona=seq.concat(Object.keys(sc)).reverse().find(k=>sc[k]===mx)||'chanceux';
+ if(pr.col==='blanc')pr.persona='argente';else if(pr.tex==='crepu')pr.persona='majestueux';
+ pr.ans=ans;pr.date=new Date().toISOString().slice(0,10);return pr};
+const routine=pr=>{const c=pr.con||[],curly=pr.tex==='boucle'||pr.tex==='crepu';let r=[];
+ if(curly)r.push('shampooing-boucles-acidic-bonding-curls','revitalisant-boucles-acidic-bonding-curls',pr.tex==='crepu'||c.includes('frisottis')?'creme-sans-rincage-acidic-bonding-curls':'mousse-pour-boucles',...(pr.tex==='crepu'||c.includes('sec')?['masque-liquide-5-minutes-acidic-bonding-concentrate']:[]));
+ else if(c.includes('chute'))r.push('shampooing-traitant-densifiant-recover','revitalisant-densifiant-recover','serum-cuir-chevelu-et-cheveux-acidic-grow-full');
+ else if(pr.sebum==='gras'&&(pr.pointes==='seches'||pr.pointes==='abimees'))r.push('shampooing-densifiant-acidic-grow-full','revitalisant-reparateur-acidic-bonding-concentrate','soin-sans-rincage-acidic-bonding-concentrate');
+ else if(pr.sebum==='gras')r.push('shampooing-densifiant-acidic-grow-full','revitalisant-densifiant-acidic-grow-full','shampooing-sec-quickie-me');
+ else if(pr.col==='blanc')r.push('shampooing-eclat-couleur-acidic-color-gloss','revitalisant-eclat-couleur-acidic-color-gloss','traitement-brillance-miroir-acidic-color-gloss');
+ else if(pr.pointes==='abimees'||(pr.col==='blond'&&pr.pointes!=='ok'))r.push('shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','masque-liquide-5-minutes-acidic-bonding-concentrate');
+ else if(pr.col!=='naturel')r.push('shampooing-eclat-couleur-acidic-color-gloss','revitalisant-eclat-couleur-acidic-color-gloss','traitement-brillance-miroir-acidic-color-gloss');
+ else if(pr.pointes==='seches'||pr.sebum==='sec')r.push('shampooing-hydratant-gloss-me','revitalisant-reparateur-acidic-bonding-concentrate','soin-multi-bienfaits-one-united');
  else if(pr.epa==='fin'||c.includes('volume'))r.push('shampooing-densifiant-acidic-grow-full','revitalisant-densifiant-acidic-grow-full',pr.temps==='rapide'?'poudre-volumisante-puff-me':'serum-cuir-chevelu-et-cheveux-acidic-grow-full');
- else if(pr.col!=='naturel'&&(c.includes('terne')||pr.col==='blond')&&!c.includes('abime'))r.push('shampooing-eclat-couleur-acidic-color-gloss','revitalisant-eclat-couleur-acidic-color-gloss','traitement-brillance-miroir-acidic-color-gloss');
- else if(c.includes('abime')||pr.col==='blond')r.push('shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','masque-liquide-5-minutes-acidic-bonding-concentrate');
- else if(c.includes('sec'))r.push('shampooing-hydratant-gloss-me','revitalisant-reparateur-acidic-bonding-concentrate','soin-multi-bienfaits-one-united');
- else r.push('shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','soin-multi-bienfaits-one-united');
- if(c.includes('frisottis')&&pr.tex!=='boucle')r.push('spray-anti-frisottis-dream-coat');
- if(pr.chal==='souvent'&&!r.some(x=>/protecteur|soin-sans-rincage|blowout/.test(x)))r.push(pr.col!=='naturel'?'protecteur-thermique-sans-rincage-acidic-color-gloss':'soin-sans-rincage-acidic-bonding-concentrate');
+ else r.push('shampooing-hydratant-gloss-me','soin-multi-bienfaits-one-united','masque-liquide-5-minutes-acidic-bonding-concentrate');
+ if(pr.sebum==='pellicules')r.unshift('shampooing-antipelliculaire-scalp-relief');
+ if(c.includes('frisottis')&&!curly)r.push('spray-anti-frisottis-dream-coat');
+ if(pr.chal==='souvent'&&!r.some(x=>/protecteur|soin-sans-rincage/.test(x)))r.push(pr.col!=='naturel'&&pr.col!=='blanc'?'protecteur-thermique-sans-rincage-acidic-color-gloss':'soin-sans-rincage-acidic-bonding-concentrate');
+ if(pr.barbe==='oui')r.push('soin-multi-bienfaits-one-united');
+ if((pr.pref||[]).includes('eco'))r=r.map(h=>byH[h+'-format-litre']?h+'-format-litre':h);
  return [...new Set(r)].filter(h=>byH[h])};
-const needsOf=pr=>{const c=pr.con||[],s=new Set();if(pr.col!=='naturel')s.add('Colorés et blonds');if(pr.tex==='boucle')s.add('Boucles');if(pr.epa==='fin'||c.includes('volume'))s.add('Fins et volume');if(c.includes('abime')||c.includes('sec'))s.add('Secs et abîmés');if(c.includes('cuir'))s.add('Cuir chevelu');if(c.includes('frisottis')||c.includes('gras')||pr.chal==='souvent')s.add('Coiffage');if((pr.pref||[]).includes('cadeau'))s.add('Coffrets et cadeaux');return [...s]};
-const TR={tex:{raide:'Raides',ondule:'Ondulés',boucle:'Bouclés ou frisés'},epa:{fin:'Fins',epais:'Épais'},col:{naturel:'Couleur naturelle',blond:'Blonds',couleur:'Colorés'},con:{gras:'Racines qui graissent vite',frisottis:'Frisottis',terne:'Couleur qui ternit',abime:'Pointes qui cassent',cuir:'Cuir chevelu sensible',volume:'Envie de volume',sec:'Cheveux secs'},chal:{souvent:'Séchoir tous les jours',jamais:"Séchage à l'air"},temps:{rapide:'Cinq minutes le matin'},pref:{eco:'Grands formats'}};
-const traitsOf=pr=>Object.entries(TR).flatMap(([k,m])=>[].concat(pr[k]||[]).map(v=>m[v])).filter(Boolean);
+const needsOf=pr=>{const c=pr.con||[],s=new Set();if(pr.col!=='naturel')s.add('Colorés et blonds');if(pr.tex==='boucle'||pr.tex==='crepu')s.add('Boucles');if(pr.epa==='fin'||c.includes('volume')||c.includes('chute'))s.add('Fins et volume');if(c.includes('abime')||c.includes('sec'))s.add('Secs et abîmés');if(pr.sebum==='pellicules'||pr.sebum==='sec')s.add('Cuir chevelu');if(c.includes('frisottis')||c.includes('gras')||pr.chal==='souvent')s.add('Coiffage');if((pr.pref||[]).includes('cadeau'))s.add('Coffrets et cadeaux');return [...s]};
+/* La fiche capillaire : ce qui sera enregistré dans la fiche client */
+const FICHE=[['Texture','tex',{raide:'Raides',ondule:'Ondulés',boucle:'Bouclés',crepu:'Frisés ou crépus',court:'Très courts'}],['Épaisseur','epa',{fin:'Fins',moyen:'Moyens',epais:'Épais'}],['Densité','dens',{peu:'Clairsemés',moyenne:'Normale',beaucoup:'Abondante'}],['Racines','sebum',{gras:'Grasses',normal:'Normales',sec:'Sèches',pellicules:'Pellicules ou démangeaisons'}],['Pointes','pointes',{ok:'En santé',seches:'Sèches',abimees:'Abîmées',court:'Courtes'}],['Couleur','col',{naturel:'Naturelle',couleur:'Colorée',blond:'Blonde ou décolorée',couvre:'Couvre les cheveux blancs',blanc:'Blanche ou grise'}],['Préoccupations','con',{frisottis:'Frisottis',volume:'Volume',chute:'Chute ou éclaircissement',terne:'Couleur terne',abime:'Casse',sec:'Sécheresse',gras:'Sébum',cuir:'Cuir chevelu'}],['Barbe','barbe',{oui:'Oui',non:'Non'}],['Séchoir','chal',{souvent:'Tous les jours',parfois:'De temps en temps',jamais:'Jamais'}],['Le matin','temps',{rapide:'Cinq minutes',temps:'Prend son temps'}],['Préférences','pref',{qc:'Marques québécoises',eco:'Grands formats',vegan:'Véganes',cadeau:'Cherche un cadeau'}]];
+const ficheHTML=pr=>`<div class="hfiche"><div class="hfiche-h"><span class="kick" style="margin:0">Ta fiche capillaire</span><span class="note">Remplie le ${esc(pr.date?new Date(pr.date+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'}):'')}</span></div><dl>${FICHE.map(([l,k,m])=>{const v=[].concat(pr[k]||[]).map(x=>m[x]).filter(Boolean).join(', ');return `<div><dt>${l}</dt><dd>${esc(v||'Rien de spécial')}</dd></div>`}).join('')}</dl><p class="note" style="margin:12px 0 0">Martine la consulte pour mieux te conseiller, en ligne comme au salon.</p></div>`;
+const traitsOf=pr=>FICHE.slice(0,6).map(([l,k,m])=>m[pr[k]]).filter(Boolean);
 const profName=pr=>pr&&pr.persona?PERS[pr.persona].n:'Profil à refaire';
 const menu=cur=>`<div class="mag-menu">${Object.entries(PERS).map(([k,p])=>`<span${k===cur?' class="on"':''}>${esc(p.n)}</span>`).join('')}</div>`;
-const introHTML=()=>`<div class="mag"><span class="mag-k">Mon profil</span><h3 class="mag-h">Quel Ébouriffé<br><em>es-tu?</em></h3><p class="mag-p">Huit questions, deux minutes, comme les quiz qu'on faisait dans les revues. Réponds sans trop réfléchir : à la fin, Martine te révèle ton profil, et les produits qui vont avec.</p><button class="btn" type="button" data-start>Je fais le quiz</button><p class="mag-s">Les 9 profils d'Ébouriffés</p>${menu()}</div>`;
-const qHTML=i=>`<div class="qbar"><i style="width:${i/QZ.length*100}%"></i></div><p class="qstep">Question ${i+1} sur ${QZ.length}</p><h3 class="qq">${esc(QZ[i].q)}</h3><div class="mag-opts">${QZ[i].o.map((o,j)=>`<button type="button" data-a="${j}"${quiz.ans[i]===j?' class="was"':''}><b>${L[j]}</b><span>${esc(o[0].charAt(0).toUpperCase()+o[0].slice(1))}</span></button>`).join('')}</div>${i?'<button class="qback" type="button" data-prev>← Question précédente</button>':''}`;
-const acctHTML=()=>`<div class="lock"><span class="mag-k" style="color:#E7A9A0">Ton résultat est prêt!</span><h3>Tu es... <span class="blur">${esc(PERS[draft.persona].n)}</span></h3><p>Crée ton compte pour découvrir ton profil d'Ébouriffé, les paniers que Martine a préparés pour toi et ta carte du Club.</p></div><p style="color:var(--soft);font-size:15px">Ton résultat et tes paniers seront gardés dans ton compte. Pas de mot de passe : tu reçois un code par courriel pour te connecter.</p>${codeStep?`<form id="cform"><div class="field"><label for="code">Code reçu à ${esc(codeStep.email)}</label><input id="code" inputmode="numeric" required placeholder="6 chiffres"></div><p class="note">Démo : entre n'importe quels 6 chiffres.</p><button class="btn" type="submit">Voir mon résultat</button></form>`:`<form id="aform"><div class="field"><label for="pn">Prénom</label><input id="pn" required autocomplete="given-name"></div><div class="field"><label for="ce">Courriel</label><input id="ce" type="email" required autocomplete="email"></div><label style="display:flex;gap:10px;font-size:14px;color:var(--soft);margin:4px 0 16px"><input type="checkbox" id="nlc" checked>Recevoir le carnet de la mixologue, une fois par mois</label><button class="btn" type="submit">Recevoir mon code</button></form>`}<button class="qback" type="button" data-redo>Refaire le quiz</button>`;
+const introHTML=()=>`<div class="mag"><span class="mag-k">Mon profil</span><h3 class="mag-h">Quel Ébouriffé<br><em>es-tu?</em></h3><p class="mag-p">Treize questions, trois minutes, comme les quiz qu'on faisait dans les revues. D'abord tes cheveux, ensuite ta routine. À la fin, Martine te révèle ton profil, ta fiche capillaire et les produits qui vont avec.</p><button class="btn" type="button" data-start>Je fais le quiz</button><p class="mag-s">Les 14 profils d'Ébouriffés</p>${menu()}</div>`;
+const qHTML=i=>{const Q=QZ[i],cur=quiz.ans[i],isSel=j=>Q.multi?(cur||[]).includes(j):cur===j;return `<div class="qbar"><i style="width:${i/QZ.length*100}%"></i></div><span class="qpart">${Q.part===1?'Partie 1 · Tes cheveux':'Partie 2 · Ta routine et ton style'}</span><p class="qstep">Question ${i+1} sur ${QZ.length}</p><h3 class="qq">${esc(Q.q)}</h3>${Q.hint?`<p class="note" style="margin:-6px 0 12px">${esc(Q.hint)}</p>`:''}<div class="mag-opts">${Q.o.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${isSel(j)}"${isSel(j)?` class="${Q.multi?'sel':'was'}"`:''}><b>${L[j]}</b><span>${esc(o[0].charAt(0).toUpperCase()+o[0].slice(1))}</span></button>`).join('')}</div>${Q.multi?`<button class="btn qnext" type="button" data-next>${i<QZ.length-1?'Question suivante':'Voir mon résultat'}</button>`:''}${i?'<button class="qback" type="button" data-prev>← Question précédente</button>':''}`};
+const acctHTML=()=>`<div class="lock"><span class="mag-k" style="color:#E7A9A0">Ton résultat est prêt!</span><h3>Tu es... <span class="blur">${esc(PERS[draft.persona].n)}</span></h3><p>Crée ton compte pour découvrir ton profil d'Ébouriffé, les paniers que Martine a préparés pour toi et ta carte du Club.</p></div><p style="color:var(--soft);font-size:15px">Ton résultat et tes paniers seront gardés dans ton compte. Pas de mot de passe : tu reçois un code par courriel pour te connecter.</p>${codeStep?`<form id="cform"><div class="field"><label for="code">Code reçu à ${esc(codeStep.email)}</label><input id="code" inputmode="numeric" required placeholder="6 chiffres"></div><p class="note">Démo : entre n'importe quels 6 chiffres.</p><button class="btn" type="submit">Voir mon résultat</button></form>`:`<form id="aform"><div class="field"><label for="pn">Prénom</label><input id="pn" required autocomplete="given-name"></div><div class="field"><label for="ce">Courriel</label><input id="ce" type="email" required autocomplete="email"></div><label class="cons"><input type="checkbox" id="cons" required><span>J'accepte que Les Ébouriffés conserve ma fiche capillaire pour me conseiller. <a href="#" onclick="return false">Politique de confidentialité</a></span></label><label class="cons" style="margin-bottom:16px"><input type="checkbox" id="nlc"><span>Recevoir le carnet de Martine, une fois par mois</span></label><button class="btn" type="submit">Recevoir mon code</button></form>`}<button class="qback" type="button" data-redo>Refaire le quiz</button>`;
 const resultHTML=a=>{const pr=a.profile,P=PERS[pr.persona],r=routine(pr),ess=r.slice(0,2),all=r.slice(0,4),tot=l=>l.reduce((s,h)=>s+byH[h].p,0);
  const picks=CAT.filter(x=>needsOf(pr).includes(x.need)&&!all.includes(x.h)).slice(0,6);
  const bk=(n,d,l)=>`<div class="basket"><h4>${n}</h4><p class="note" style="margin:0">${d}</p><ul>${l.map(h=>`<li><a href="#" data-open="${esc(h)}">${esc(byH[h].n)}</a></li>`).join('')}</ul><div class="tot">${money(tot(l))}</div><button class="btn" type="button" data-basket="${esc(l.join(','))}" data-name="${esc(n)}">Ajouter ce panier</button></div>`;
  return `<div class="reveal-card"><span class="mag-k">${esc(a.prenom)}, tu es...</span><h3>${esc(P.n)}</h3><p class="tag-line">${esc(P.t)}</p><p>${esc(P.d)}</p><div class="traits">${traitsOf(pr).map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="mtip"><b>Le conseil de Martine</b>${esc(P.tip)}</div></div>
+ ${ficheHTML(pr)}
  <span class="kick">Préparés pour toi</span><h3 style="margin:0">Tes paniers</h3><p style="margin:4px 0 0;color:var(--soft);font-size:15px">Commence par l'essentiel. Tu pourras toujours ajouter le reste plus tard.</p>
  <div class="baskets">${bk('Panier essentiel','Le shampooing et le revitalisant qu’il te faut.',ess)}${all.length>2?bk('Panier complet','Toute ta routine, du lavage au coiffage.',all):''}</div>
  ${picks.length?`<h3 style="margin:0">Pour tes besoins</h3><p style="margin:4px 0 0;color:var(--soft);font-size:15px">D'autres produits qui pourraient te plaire.</p><div class="picks">${picks.map(x=>`<button type="button" data-open="${esc(x.h)}"><b style="font-weight:500">${esc(x.n)}</b><small>${esc(x.b)} · ${money(x.p)}</small></button>`).join('')}</div>`:''}
  ${clubHTML(a)}
- <p class="mag-s" style="margin-top:28px;text-align:center">Les 9 profils d'Ébouriffés</p>${menu(pr.persona)}
+ <p class="mag-s" style="margin-top:28px;text-align:center">Les 14 profils d'Ébouriffés</p>${menu(pr.persona)}
  <p class="note" style="margin-top:22px">Tu hésites? <a href="#" data-ask>Écris-nous</a>, on va t'aider à choisir. · <button class="qback" type="button" data-redo style="margin:0">Refaire le quiz</button></p>`};
 const TIERS=[{n:'La Mèche',min:0,perks:['Tes conseils personnalisés selon ton profil','Le carnet de Martine, une fois par mois']},{n:'La Boucle',min:300,perks:['Un échantillon choisi pour ton profil dans chaque commande','Les vidéos de Martine en primeur']},{n:'La Crinière',min:800,perks:['Une consultation privée de 15 minutes avec Martine','Une invitation aux soirées du salon','Une surprise à ton anniversaire']}];
 const EARN=[['1 point',"par dollar d'achat, en ligne ou au salon"],['50 points','pour avoir fait le quiz'],['25 points','par avis laissé sur un produit'],['15 points','par contenant vide rapporté au salon'],['100 points','quand une personne que tu réfères fait son premier achat']];
@@ -707,7 +793,9 @@ QB.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 QB.addEventListener('click',e=>{
  if(e.target.closest('[data-start]')||e.target.closest('[data-redo]')){quiz={i:0,ans:[]};draft=null;codeStep=null;drawQ();top2();return}
  if(e.target.closest('[data-prev]')){quiz.i--;drawQ();return}
- const o=e.target.closest('[data-a]');if(o){quiz.ans[quiz.i]=+o.dataset.a;if(quiz.i<QZ.length-1){quiz.i++;drawQ()}else{const pr=compute(quiz.ans);quiz=null;if(acct){acct.profile=pr;save(acct)}else draft=pr;drawQ();top2()}return}
+ const nextQ=()=>{if(quiz.i<QZ.length-1){quiz.i++;drawQ()}else{const pr=compute(quiz.ans.map((a,k)=>QZ[k].multi?(a||[]):a));quiz=null;if(acct){acct.profile=pr;save(acct)}else draft=pr;drawQ();top2()}};
+ const o=e.target.closest('[data-a]');if(o){const j=+o.dataset.a;if(QZ[quiz.i].multi){const s=new Set(quiz.ans[quiz.i]||[]);s.has(j)?s.delete(j):s.add(j);quiz.ans[quiz.i]=[...s];drawQ()}else{quiz.ans[quiz.i]=j;nextQ()}return}
+ if(e.target.closest('[data-next]')){if(!quiz.ans[quiz.i])quiz.ans[quiz.i]=[];nextQ();return}
  const b=e.target.closest('[data-basket]');if(b)add(b.dataset.basket.split(','),b.dataset.name);
  if(e.target.closest('a[data-open]'))e.preventDefault()});
 
