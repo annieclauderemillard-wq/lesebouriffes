@@ -218,10 +218,10 @@ b,strong{font-weight:600}a{color:inherit}
  <div class="hs-s" aria-roledescription="diapositive" aria-label="4 sur 4">
   <img src="img/hs-3.webp" alt="Produits TO112, une plante et la carte des Ébouriffés sur le comptoir du salon" style="object-position:85% 50%" loading="lazy">
   <div class="hs-c"><div class="in">
-   <span class="hs-k">Salon écoresponsable Green Circle</span>
-   <h2>Le format litre, <em>moins d'emballage</em></h2>
-   <p>Vos produits préférés en grand format, et des contenants à rapporter au salon.</p>
-   <div class="acts"><button class="btn" type="button" data-hstag="litre">Voir les formats litre</button><a class="btn gh" href="#le-salon">Notre engagement</a></div>
+   <span class="hs-k">Fabriqué au Canada</span>
+   <h2>Des marques d'ici, <em>choisies par Martine</em></h2>
+   <p>TO112 et les autres marques qu'on aime au salon : de bons produits, faits près de chez nous.</p>
+   <div class="acts"><button class="btn" type="button" data-hsbrand="TO112">Découvrir TO112</button><a class="btn gh" href="#bar">Toute la boutique</a></div>
   </div></div>
  </div>
  
@@ -1172,7 +1172,7 @@ addEventListener('hashchange',route);
  document.addEventListener('visibilitychange',()=>pause(document.hidden));
  go(0);
  const toShop=()=>{limit=16;draw();setTimeout(()=>$('#bar').scrollIntoView({behavior:'smooth'}),30)};
- HS.addEventListener('click',e=>{const nb=e.target.closest('[data-hsneed]');if(nb){mode='besoin';cur=nb.dataset.hsneed;mine=false;F.tag.clear();toShop();return}const b=e.target.closest('[data-hstag]');if(!b)return;mode='besoin';cur='';mine=false;F.tag.clear();F.tag.add(b.dataset.hstag);toShop()});
+ HS.addEventListener('click',e=>{const br=e.target.closest('[data-hsbrand]');if(br){mode='besoin';cur='';mine=false;F.tag.clear();F.brand.clear();F.brand.add(br.dataset.hsbrand);toShop();return}const nb=e.target.closest('[data-hsneed]');if(nb){mode='besoin';cur=nb.dataset.hsneed;mine=false;F.tag.clear();toShop();return}const b=e.target.closest('[data-hstag]');if(!b)return;mode='besoin';cur='';mine=false;F.tag.clear();F.tag.add(b.dataset.hstag);toShop()});
  const NIMG={"Colorés et blonds": "photo-1678567535515-e23d231697a1", "Boucles": "photo-1632984814154-6e07a671ae58", "Fins et volume": "photo-1619218533116-f050e7d91d91", "Secs et abîmés": "photo-1608571423539-e951b9b3871e", "Cuir chevelu": "photo-1757066033606-b9552acb2dd0", "Coiffage": "photo-1675034741473-afed58a142e8", "Coffrets et cadeaux": "photo-1759563871370-692ab3de97ed", "Outils et accessoires": "photo-1715220169023-c1d5c8d2be37"};
  const IMGS={'Colorés et blonds':'r1','Boucles':'r3','Fins et volume':'r4','Secs et abîmés':'r2','Cuir chevelu':'deco','Coiffage':'p-livingproof','Coffrets et cadeaux':'p-to112','Outils et accessoires':'salon'};
  $('#ntiles').innerHTML=NEEDS.map(([n,s])=>{const c=CAT.filter(x=>x.need===n).length;return `<button class="ntile" type="button" data-need="${esc(n)}"><img src="https://cdn.shopify.com/s/files/1/0874/6608/2525/files/${NIMG[n]}.jpg?v=1797183368&width=640" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/${IMGS[n]}.webp'"><span class="t"><b>${esc(n)}</b><small>${c} produit${c>1?'s':''}<i aria-hidden="true">→</i></small></span></button>`}).join('');
