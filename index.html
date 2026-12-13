@@ -392,6 +392,14 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .pdir{margin-top:clamp(50px,7vw,90px)}
 .pdir-h{text-align:center;max-width:40em;margin:0 auto 30px}.pdir-h p{color:var(--soft);margin:8px 0 0}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+#pdir{position:relative}
+#pdir.locked .pgrid{filter:blur(7px) saturate(.8);opacity:.75;pointer-events:none;user-select:none;max-height:560px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.plock{position:absolute;left:0;right:0;bottom:40px;top:150px;display:grid;place-items:center;padding:0 18px;z-index:3}
+.plock[hidden]{display:none}
+.plock-in{background:#141112;color:#E9CFC8;border-radius:26px;padding:34px 30px;text-align:center;max-width:460px;box-shadow:0 40px 80px -40px rgba(20,17,18,.6)}
+.plock-in h3{color:#fff;font-size:28px;margin:12px 0 8px}.plock-in p{margin:0 0 22px;font-size:15px}
+.plock-i{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#E7A9A0;color:#141112}.plock-i svg{width:26px;height:26px}
+.plock .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.plock .btn.soft{color:#F6D8CC;border-color:rgba(246,216,204,.5)}
 .pcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px}
 .pcard.me{border-color:#141112;box-shadow:0 0 0 1px #141112}
 .pcard h3{margin:0;font-size:23px}.pcard .t{font-style:italic;font-family:Montserrat,sans-serif;color:var(--deep);margin:0}
@@ -528,6 +536,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
   <div class="pdir" id="pdir">
    <div class="pdir-h"><span class="kick">Pas envie de faire le quiz?</span><h2 style="margin:0">Les 15 profils d'Ébouriffés</h2><p>Trouve celui qui te ressemble et va directement aux produits faits pour toi.</p></div>
    <div class="pgrid" id="pgrid"></div>
+   <div class="plock" id="plock" hidden><div class="plock-in"><span class="plock-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Réservé aux membres</h3><p>Connecte-toi pour découvrir les 15 profils d'Ébouriffés et les produits faits pour chacun. C'est gratuit!</p><div class="acts"><button class="btn" type="button" data-auth="up">Créer mon compte</button><button class="btn soft" type="button" data-auth="in">Me connecter</button></div></div></div>
   </div>
  </div>
 </section>
@@ -856,7 +865,7 @@ const draw=()=>{seg();chips();actives();const L=results();
  const m=$('#fmine');m.setAttribute('aria-pressed',mine);m.textContent=acct&&acct.profile?`✦ Pour moi · ${PERS[acct.profile.persona].n}`:'✦ Pour mon profil';
  CNT.textContent=L.length+(L.length>1?' produits':' produit');G.className='grid'+(dens==='small'?' small':'');document.querySelectorAll('.dens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===dens));
  G.innerHTML=L.slice(0,limit).map(card).join('');fill(G);EMPTY.hidden=!!L.length;MORE.hidden=L.length<=limit;MORE.textContent=`Voir plus (${L.length-limit})`};
-$('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;cur='';limit=16;draw()});
+$('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;if(b.dataset.mode==='profil'&&!acct){toast('Connecte-toi pour magasiner par profil.');auth={tab:'up',step:1,email:'',prenom:'',err:''};acctPanel();return}mode=b.dataset.mode;cur='';limit=16;draw()});
 N.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;cur=b.dataset.n;limit=16;draw();b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
 let qt;$('#fq').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');limit=16;draw()},150)});
 $('#fsort').onchange=e=>{sortBy=e.target.value;draw()};
@@ -1089,7 +1098,7 @@ delicat:'<path d="M38 8C24 10 14 20 12 36l-2 6"/><path d="M38 8c0 14-8 24-24 26"
 chanceux:'<path d="M24 24c-6-2-10-6-8-10s7-3 8 1c1-4 6-5 8-1s-2 8-8 10z"/><path d="M24 24c-6 2-10 6-8 10s7 3 8-1c1 4 6 5 8 1s-2-8-8-10z"/><path d="M24 24c2 8 4 14 10 18"/>'};
 const ill=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ILL[k]||ILL.chanceux}</svg>`;
 const pph=(k,i)=>`<div class="pph"><span class="pill-big">${ill(k)}</span>${PIMG[k]?`<img src="${PIMG[k]}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pno">Nº ${String(i+1).padStart(2,'0')}</span><span class="pbadge">${ill(k)}</span></div>`;
-const drawDir=()=>{const me=acct&&acct.profile&&acct.profile.persona;$('#pdir .kick').textContent=me?'Les autres profils':'Pas envie de faire le quiz?';$('#pgrid').innerHTML=Object.entries(PERS).map(([k,P],i)=>`<div class="pcard${k===me?' me':''}">${pph(k,i)}<div class="pbody"><h3>${esc(P.n)}</h3><p class="t">${esc(P.t)}</p><p class="w">${esc(P.w)}${k===me?' · Ton profil':''}</p><button type="button" data-prof="${k}">Voir les produits →</button></div></div>`).join('')};
+const drawDir=()=>{const me=acct&&acct.profile&&acct.profile.persona;$('#pdir .kick').textContent=me?'Les autres profils':'Pas envie de faire le quiz?';$('#pdir').classList.toggle('locked',!acct);$('#plock').hidden=!!acct;$('#pgrid').innerHTML=Object.entries(PERS).slice(0,acct?99:6).map(([k,P],i)=>`<div class="pcard${k===me?' me':''}">${pph(k,i)}<div class="pbody"><h3>${esc(P.n)}</h3><p class="t">${esc(P.t)}</p><p class="w">${esc(P.w)}${k===me?' · Ton profil':''}</p><button type="button" data-prof="${k}">Voir les produits →</button></div></div>`).join('')};
 $('#pdir').addEventListener('click',e=>{const b=e.target.closest('[data-prof]');if(!b)return;mode='profil';cur=b.dataset.prof;mine=false;limit=16;draw();location.hash='#bar'});
 const drawQ=()=>{QB.innerHTML=quiz?qHTML(quiz.i):draft?acctHTML():acct&&acct.profile?resultHTML(acct):introHTML();fill(QB);refreshAcct();drawDir();draw();$('#pdir').hidden=!!quiz||!!draft};
 const top2=()=>scrollTo({top:0,behavior:'smooth'});
@@ -1127,7 +1136,7 @@ $('#acctbody').addEventListener('submit',e=>{e.preventDefault();const f=e.target
 const acctPanel=()=>{const B=$('#acctbody');
  B.innerHTML=acct?`<span class="kick">Mon compte</span><h3 style="font-size:26px">Bonjour ${esc(acct.prenom)}</h3><p class="note" style="margin-top:-6px">${esc(acct.email)}</p>${acct.profile?`<div class="profile" style="padding:20px;margin:18px 0"><span class="note">Mon profil d'Ébouriffé</span><h3 style="font-size:22px;margin:4px 0 0">${esc(profName(acct.profile))}</h3><p class="note" style="margin:8px 0 0">Club des Ébouriffés : ${tierOf(ptsOf(acct)).n} · ${ptsOf(acct)} points</p></div><a class="btn" href="#profil" data-closeacct>Voir mes paniers</a>`:`<a class="btn" href="#profil" data-closeacct>Faire le quiz</a>`}<div style="margin-top:26px;display:grid;gap:10px;font-size:15px"><a href="#profil" data-closeacct>Refaire le quiz</a><span class="note">Mes commandes : disponible au lancement de la boutique.</span><button class="qback" type="button" data-logout style="text-align:left;margin:0">Me déconnecter</button></div>`
  :authHTML();open('acctp')};
-document.addEventListener('click',e=>{if(e.target.closest('[data-acct]'))acctPanel();if(e.target.closest('[data-closeacct]'))close($('#acctp'));if(e.target.closest('[data-logout]')){try{localStorage.removeItem(AK)}catch(x){}acct=null;close($('#acctp'));drawQ();toast('Vous êtes déconnecté de votre compte.')}});
+document.addEventListener('click',e=>{const au=e.target.closest('[data-auth]');if(au){auth={tab:au.dataset.auth,step:1,email:'',prenom:'',err:''};acctPanel();return}if(e.target.closest('[data-acct]'))acctPanel();if(e.target.closest('[data-closeacct]'))close($('#acctp'));if(e.target.closest('[data-logout]')){try{localStorage.removeItem(AK)}catch(x){}acct=null;close($('#acctp'));drawQ();toast('Vous êtes déconnecté de votre compte.')}});
 
 /* ---- Divers ---- */
 $('#askf').addEventListener('submit',e=>{e.preventDefault();$('#askok').textContent='Merci ! (démo : ce formulaire sera relié au courriel du salon)';e.target.reset()});
