@@ -638,6 +638,32 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
  <p class="cities">On accueille toute la Rive-Sud : Boucherville, Sainte-Julie, Verchères, Saint-Amable, Contrecœur et les environs. Produits au salon ou livrés partout au Québec.</p>
  <span class="sig">Martine et l'équipe des Ébouriffés</span>
 </div></div>
+<style>
+.svc{background:var(--bg)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
+.svc-c{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:8px;transition:transform .3s,box-shadow .3s}
+.svc-c:hover{transform:translateY(-4px);box-shadow:0 24px 40px -30px rgba(59,42,46,.4)}
+.svc-c i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--rose2);color:var(--deeper);margin-bottom:6px}
+.svc-c i svg{width:34px;height:34px}
+.svc-c h3{font-size:21px;margin:0}
+.svc-c p{margin:0;color:var(--soft);font-size:14px;flex:1}
+.svc-c .pr{margin-top:8px;font-size:13px;color:var(--soft)}.svc-c .pr b{display:block;font:400 26px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.svc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:15px;color:var(--soft)}
+.svc-foot a{color:var(--deeper);font-weight:500}
+@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.svc-c{padding:20px 16px}.svc-c h3{font-size:18px}.svc-c .pr b{font-size:22px}}
+</style>
+<section class="band svc" id="services">
+ <div class="wrap">
+  <div class="shead"><div><span class="kick">Au salon</span><h2>Nos services et nos prix</h2><p>Le prix final dépend de la longueur et de l'épaisseur de vos cheveux.</p></div></div>
+  <div class="svc-grid">
+   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="34" r="5"/><circle cx="14" cy="14" r="5"/><path d="M18 17l22 16M18 31l22-16"/></svg></i><h3>Coupe et mise en plis</h3><p>Une coupe qui vous ressemble, avec le séchage et la mise en forme.</p><span class="pr">À partir de<b>50 $</b></span></div>
+   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a18 18 0 1 0 0 36c3 0 4-2 3-4s0-5 3-5h5a7 7 0 0 0 7-7C42 14 34 6 24 6z"/><circle cx="15" cy="20" r="2"/><circle cx="23" cy="14" r="2"/><circle cx="32" cy="18" r="2"/><circle cx="14" cy="29" r="2"/></svg></i><h3>Coloration</h3><p>Couvrir les cheveux blancs, raviver votre couleur ou changer de tête.</p><span class="pr">À partir de<b>50 $</b></span></div>
+   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c2 9 7 14 16 16-9 2-14 7-16 16-2-9-7-14-16-16 9-2 14-7 16-16z"/><path d="M38 6v8M34 10h8"/></svg></i><h3>Balayage</h3><p>Des reflets lumineux peints à la main, pour un effet naturel.</p><span class="pr">À partir de<b>120 $</b></span></div>
+   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36 6 15l10 8 8-14 8 14 10-8-2 21z"/><path d="M8 41h32"/></svg></i><h3>Coiffure d'événement</h3><p>Mariage, bal, party : une coiffure qui tient toute la soirée.</p><span class="pr">À partir de<b>50 $</b></span></div>
+  </div>
+  <div class="svc-foot"><span>Pour prendre rendez-vous, appelez-nous au <a href="tel:+14509292777">450 929-2777</a>.</span><span class="note">Prix à confirmer avec Martine.</span></div>
+ </div>
+</section>
 <section class="band">
  <div class="wrap story">
   <div><span class="kick">Notre histoire</span><h2>Née en 2019, à Varennes</h2><p>Les Ébouriffés Bar Capillaire a ouvert ses portes en 2019 sur la route 132, avec une idée simple : un salon où chaque tête est accueillie telle qu'elle est. Belle tignasse de lionne, afro incontrôlable ou cheveux raides comme de la broche à foin, on prend le temps de vous écouter avant de toucher à vos cheveux.</p><p>Dès le départ, Martine et son équipe ont fait un choix : exercer leur passion en étant engagées envers notre belle planète. Le salon est aujourd'hui certifié Green Circle.</p><p>En 2022, on soufflait nos 3 bougies autour d'un 5 à 7 avec nos clientes. Depuis, le bouche-à-oreille a fait le reste : l'équipe compte quatre stylistes et une technicienne en coloration, nos clientes nous recommandent à 100 %, et le salon affiche complet.</p></div>
