@@ -64,6 +64,8 @@ b,strong{font-weight:600}a{color:inherit}
 .acct{background:var(--rose2);border:0;color:var(--deeper);min-width:48px;height:48px;border-radius:30px;cursor:pointer;flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 13px;font:500 14px Raleway,sans-serif;transition:background .2s}
 .acct:hover{background:var(--rose)}
 .acct .al{white-space:nowrap;padding-right:4px}
+.askn{background:#141112;border:0;color:#fff;height:48px;border-radius:30px;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px 0 13px;font:500 14px Raleway,sans-serif}.askn:hover{background:var(--deeper)}.askn .al{white-space:nowrap}
+@media(max-width:760px){.askn .al{display:none}.askn{padding:0;width:48px;margin-left:auto}.top .askn+.cart{margin-left:0}}
 @media(max-width:760px){.acct .al{display:none}.acct{padding:0;width:48px}}
 .auth-tabs{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:30px;padding:4px;margin:6px 0 22px}
 .auth-tabs button{flex:1;border:0;background:none;border-radius:24px;padding:10px;font:500 14px Raleway,sans-serif;color:var(--soft);cursor:pointer}
@@ -87,6 +89,7 @@ b,strong{font-weight:600}a{color:inherit}
   <nav class="nav" aria-label="Navigation principale">
    <a href="#boutique" data-tab="bar">Boutique</a><a href="#profil" data-tab="profil">Mon profil</a><a href="#le-salon" data-tab="salon">Le salon</a>
   </nav>
+  <button class="askn" type="button" data-ask aria-label="Poser une question à Martine"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></svg><span class="al">Une question?</span></button>
   <button class="cart" type="button" aria-label="Panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 7h14l-1.2 12H6.2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b>0</b></button>
   <button class="acct" type="button" aria-label="Se connecter ou créer un compte" data-acct><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="al" id="acctl">Se connecter</span></button>
  </div>
@@ -852,12 +855,6 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 <div class="layer" id="fiche" hidden role="dialog" aria-modal="true" aria-label="Fiche produit"><div class="panel fiche"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll" id="fbody"></div><div class="foot2"><b id="fprice"></b><button class="btn" type="button" id="fadd">Ajouter au panier</button></div></div></div>
 <div class="layer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Panier"><div class="panel cartp"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div class="body"><h3 style="margin:0 0 10px">Votre panier</h3><div id="lines"></div></div></div><div class="foot2" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Sous-total</span><span id="subtotal">0,00 $</span></div><a class="btn" id="pay" href="#" aria-disabled="true">Passer à la caisse</a><p class="note" style="margin:0">Cueillette gratuite au salon ou livraison au Québec. Taxes et livraison calculées à la caisse.</p></div></div></div>
 <style>
-.askfab{position:fixed;right:18px;bottom:18px;z-index:31;display:inline-flex;align-items:center;gap:9px;background:var(--deeper);color:#fff;border:0;border-radius:40px;padding:12px 20px 12px 14px;font:500 15px Raleway,sans-serif;box-shadow:0 18px 40px -14px rgba(59,42,46,.7);cursor:pointer;transition:transform .25s}
-.askfab:hover{transform:translateY(-2px)}
-.askfab i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16)}
-.askfab svg{width:20px;height:20px}
-@media(max-width:700px){.askfab{padding:0;width:56px;height:56px;justify-content:center;right:14px;bottom:14px}.askfab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.askfab i{background:none}}
-body:has(.layer.on) .askfab{display:none}
 #askf [hidden]{display:none!important}
 #askf .lbl{font-size:13px;font-weight:500;margin-bottom:8px;color:var(--ink)}
 #askf label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--ink)}
@@ -880,7 +877,7 @@ body:has(.layer.on) .askfab{display:none}
 .askdone i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--rose2);color:var(--deeper);margin:0 auto 14px}
 @media(max-width:520px){.askrow{grid-template-columns:1fr}}
 </style>
-<button class="askfab" type="button" data-ask aria-label="Poser une question à Martine"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></svg></i><span>Une question?</span></button>
+
 <div class="layer" id="ask" hidden role="dialog" aria-modal="true" aria-label="Poser une question à Martine"><div class="panel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div style="padding:30px 26px" id="askwrap">
  <span class="kick">On est là pour toi</span><h3 style="font-size:26px;margin-bottom:6px;padding-right:40px">Pose ta question à Martine</h3><p style="color:var(--soft);font-size:15px;margin-top:0">Martine te répond elle-même, habituellement en 48 h. Avec près de 25 ans d'expérience en coiffure, aucune question n'est de trop!</p>
  <form id="askf" method="post" action="/contact#contact_form" accept-charset="UTF-8" style="display:grid;gap:14px;margin-top:14px" novalidate><input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓"><input type="hidden" name="contact[Produit]" id="askprodv">
