@@ -851,7 +851,56 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 </style>
 <div class="layer" id="fiche" hidden role="dialog" aria-modal="true" aria-label="Fiche produit"><div class="panel fiche"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll" id="fbody"></div><div class="foot2"><b id="fprice"></b><button class="btn" type="button" id="fadd">Ajouter au panier</button></div></div></div>
 <div class="layer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Panier"><div class="panel cartp"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div class="body"><h3 style="margin:0 0 10px">Votre panier</h3><div id="lines"></div></div></div><div class="foot2" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Sous-total</span><span id="subtotal">0,00 $</span></div><a class="btn" id="pay" href="#" aria-disabled="true">Passer à la caisse</a><p class="note" style="margin:0">Cueillette gratuite au salon ou livraison au Québec. Taxes et livraison calculées à la caisse.</p></div></div></div>
-<div class="layer" id="ask" hidden role="dialog" aria-modal="true" aria-label="Poser une question à Martine"><div class="panel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div style="padding:30px 26px"><span class="kick">Une question sur un produit ?</span><h3 style="font-size:26px">Poser une question à Martine</h3><p style="color:var(--soft);font-size:15px">Décrivez vos cheveux et ce que vous cherchez. Martine ou une styliste vous répond, habituellement en 48 h.</p><form id="askf" style="display:grid;gap:12px;margin-top:16px"><input required placeholder="Votre prénom" style="min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:16px Raleway"><input required type="email" placeholder="Votre courriel" style="min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:16px Raleway"><textarea required rows="5" placeholder="Mes cheveux sont… et je cherche…" style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px Raleway"></textarea><button class="btn" type="submit">Envoyer ma question</button><p class="note" id="askok" role="status" style="margin:0"></p></form></div></div></div></div>
+<style>
+.askfab{position:fixed;right:18px;bottom:18px;z-index:31;display:inline-flex;align-items:center;gap:9px;background:var(--deeper);color:#fff;border:0;border-radius:40px;padding:12px 20px 12px 14px;font:500 15px Raleway,sans-serif;box-shadow:0 18px 40px -14px rgba(59,42,46,.7);cursor:pointer;transition:transform .25s}
+.askfab:hover{transform:translateY(-2px)}
+.askfab i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16)}
+.askfab svg{width:20px;height:20px}
+@media(max-width:700px){.askfab{padding:0;width:56px;height:56px;justify-content:center;right:14px;bottom:14px}.askfab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.askfab i{background:none}}
+body:has(.layer.on) .askfab{display:none}
+#askf [hidden]{display:none!important}
+#askf .lbl{font-size:13px;font-weight:500;margin-bottom:8px;color:var(--ink)}
+#askf label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--ink)}
+#askf input:not([type=radio]):not([type=file]),#askf textarea,#askf select{min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:16px Raleway,sans-serif;background:#fff;color:var(--ink)}
+#askf textarea{padding:12px 14px;resize:vertical}
+.asktopics{display:flex;flex-wrap:wrap;gap:8px}
+.asktopics label{display:inline-flex!important;align-items:center;gap:0!important;cursor:pointer}
+.asktopics input{position:absolute;opacity:0;pointer-events:none}
+.asktopics span{border:1px solid var(--line);border-radius:30px;padding:9px 14px;font-size:14px;background:var(--paper)}
+.asktopics input:checked+span{background:#141112;color:#fff;border-color:#141112}
+.asktopics input:focus-visible+span{outline:2px solid var(--deep);outline-offset:2px}
+.askrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.askprod{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--rose2);border-radius:14px;padding:10px 14px;font-size:14px}
+.askprod button{border:0;background:none;color:var(--deeper);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.askfile{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--soft);cursor:pointer}
+.askfile{display:flex!important;align-items:center;justify-content:space-between;gap:12px}.askfile input{position:absolute;width:1px;height:1px;opacity:0}.askfile b{flex:none;background:var(--rose2);color:var(--deeper);border-radius:30px;padding:8px 14px;font-size:13px;font-weight:500}.askfile:focus-within{outline:2px solid var(--deep)}
+.askvia{display:flex;gap:18px;font-size:14px}
+.askvia label{display:inline-flex!important;align-items:center;gap:6px!important;font-weight:400!important}
+.askdone{text-align:center;padding:30px 10px}
+.askdone i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--rose2);color:var(--deeper);margin:0 auto 14px}
+@media(max-width:520px){.askrow{grid-template-columns:1fr}}
+</style>
+<button class="askfab" type="button" data-ask aria-label="Poser une question à Martine"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></svg></i><span>Une question?</span></button>
+<div class="layer" id="ask" hidden role="dialog" aria-modal="true" aria-label="Poser une question à Martine"><div class="panel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div style="padding:30px 26px" id="askwrap">
+ <span class="kick">On est là pour toi</span><h3 style="font-size:26px;margin-bottom:6px;padding-right:40px">Pose ta question à Martine</h3><p style="color:var(--soft);font-size:15px;margin-top:0">Martine ou une styliste te répond, habituellement en 48 h. Aucune question n'est de trop!</p>
+ <form id="askf" style="display:grid;gap:14px;margin-top:14px" novalidate>
+  <div><div class="lbl">Ta question porte sur...</div><div class="asktopics">
+   <label><input type="radio" name="sujet" value="Un produit" checked><span>Un produit</span></label>
+   <label><input type="radio" name="sujet" value="Ma routine"><span>Ma routine</span></label>
+   <label><input type="radio" name="sujet" value="Ma commande"><span>Ma commande ou la cueillette</span></label>
+   <label><input type="radio" name="sujet" value="Le salon"><span>Le salon</span></label>
+  </div></div>
+  <div class="askprod" id="askprod" hidden><span>À propos de : <b id="askprodn"></b></span><button type="button" id="askprodx">Retirer</button></div>
+  <label>Ta question<textarea name="q" required rows="4" placeholder="Ex. : Mes cheveux sont fins et colorés. Est-ce que ce shampooing est trop lourd pour moi?"></textarea></label>
+  <label class="askfile"><span id="askfn">Une photo de tes cheveux aide beaucoup Martine (optionnel)</span><b>Ajouter une photo</b><input type="file" name="photo" accept="image/*"></label>
+  <div class="askrow"><label>Ton prénom<input name="prenom" required autocomplete="given-name"></label><label>Ton courriel<input name="email" type="email" required autocomplete="email"></label></div>
+  <div><div class="lbl">On te répond par...</div><div class="askvia"><label><input type="radio" name="via" value="courriel" checked>Courriel</label><label><input type="radio" name="via" value="texto">Texto</label></div></div>
+  <label id="asktel" hidden>Ton numéro de cellulaire<input name="tel" type="tel" autocomplete="tel" placeholder="450 555-1234"></label>
+  <button class="btn" type="submit">Envoyer ma question</button>
+  <p class="note" id="askerr" role="alert" style="margin:0;color:var(--deeper)"></p>
+  <p class="note" style="margin:0">Démo : à la mise en ligne, la question arrive dans la boîte courriel du salon (formulaire de contact Shopify).</p>
+ </form>
+</div></div></div></div>
 
 <div class="layer" id="acctp" hidden role="dialog" aria-modal="true" aria-label="Mon compte"><div class="panel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div style="padding:30px 26px" id="acctbody"></div></div></div></div>
 
@@ -936,11 +985,12 @@ const showFiche=h=>{const x=byH[h];if(!x)return;curP=x;
  <div class="sec"><h4>COMMENT L'UTILISER</h4><p>${esc(x.how)}</p></div>
  <div class="sec word"><h4>LE CONSEIL DE MARTINE</h4><p>« ${esc(x.tip)} »</p><small>Martine, propriétaire des Ébouriffés</small></div>
  <div class="sec"><h4>L'ERREUR À ÉVITER</h4><p>${esc(x.avoid)}</p></div>
+ <button class="btn soft" type="button" data-ask data-prod="${esc(x.n)}" style="margin-top:16px;width:100%">Une question sur ce produit? Demande à Martine</button>
  <div class="sec vid"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>La vidéo du geste arrive bientôt.</span></div>
  ${x.pair.length?`<div class="sec"><h4>ACCORDS PARFAITS</h4><div class="pairs">${x.pair.map(h=>byH[h]).filter(Boolean).map(y=>`<button type="button" data-go="${esc(y.h)}"><span>${esc(y.n)}</span><b style="font-weight:500">${money(y.p)}</b></button>`).join('')}</div></div>`:''}
  <p class="note" style="margin:22px 0 6px">Fiche conseil à faire valider par le salon.</p></div>`;
  $('#fprice').textContent=money(x.p);fill($('#fbody'));$('#fbody').scrollTop=0;if($('#fiche').hidden)open('fiche')};
-document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){showFiche(o.dataset.open);return}const g=e.target.closest('[data-go]');if(g)showFiche(g.dataset.go);const a=e.target.closest('[data-ask]');if(a){e.preventDefault();open('ask')}});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){showFiche(o.dataset.open);return}const g=e.target.closest('[data-go]');if(g)showFiche(g.dataset.go);const a=e.target.closest('[data-ask]');if(a){e.preventDefault();openAsk(a.dataset.prod||'')}});
 $('#fadd').onclick=()=>{if(curP)add([curP.h])};
 
 /* ---- Panier ---- */
@@ -1185,7 +1235,12 @@ const acctPanel=()=>{const B=$('#acctbody');
 document.addEventListener('click',e=>{const au=e.target.closest('[data-auth]');if(au){auth={tab:au.dataset.auth,step:1,email:'',prenom:'',err:''};acctPanel();return}if(e.target.closest('[data-acct]'))acctPanel();if(e.target.closest('[data-closeacct]'))close($('#acctp'));if(e.target.closest('[data-logout]')){try{localStorage.removeItem(AK)}catch(x){}acct=null;close($('#acctp'));drawQ();toast('Vous êtes déconnecté de votre compte.')}});
 
 /* ---- Divers ---- */
-$('#askf').addEventListener('submit',e=>{e.preventDefault();$('#askok').textContent='Merci ! (démo : ce formulaire sera relié au courriel du salon)';e.target.reset()});
+const ASKHTML=$('#askwrap').innerHTML;let askProd='';
+const askInit=()=>{const f=$('#askf');f.addEventListener('submit',askSubmit);f.addEventListener('change',e=>{if(e.target.name==='photo'&&e.target.files[0])$('#askfn').textContent='Photo : '+e.target.files[0].name;if(e.target.name==='via')$('#asktel').hidden=e.target.value!=='texto';$('#asktel input').required=!$('#asktel').hidden});$('#askprodx').onclick=()=>{askProd='';$('#askprod').hidden=true}};
+const openAsk=prod=>{$('#askwrap').innerHTML=ASKHTML;askInit();askProd=prod;const f=$('#askf');if(prod){$('#askprodn').textContent=prod;$('#askprod').hidden=false}if(acct){f.prenom.value=acct.prenom||'';f.email.value=acct.email||''}open('ask');setTimeout(()=>f.q.focus(),350)};
+const askSubmit=e=>{e.preventDefault();const f=e.target;const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));if(bad){$('#askerr').textContent=bad.name==='q'?'Écris ta question avant d\'envoyer.':bad.name==='email'?'Vérifie ton courriel.':bad.name==='tel'?'Ajoute ton numéro pour recevoir un texto.':'Ajoute ton prénom.';bad.focus();return}
+ const pr=esc(f.prenom.value.trim());$('#askwrap').innerHTML=`<div class="askdone"><i><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h3 style="font-size:24px">Merci ${pr}!</h3><p style="color:var(--soft)">Ta question est bien partie. Martine te répond par ${f.via.value==='texto'?'texto':'courriel'}, habituellement en 48 h.</p><button class="btn soft" type="button" data-close>Retour à la boutique</button></div>`};
+askInit();
 $('#nl').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent='Merci ! (démo : l\'inscription sera reliée à Shopify Email)';e.target.reset()});
 const H=[['Lundi','9 h à 21 h'],['Mardi','9 h à 21 h'],['Mercredi','9 h à 21 h'],['Jeudi','9 h à 21 h'],['Vendredi','9 h à 16 h'],['Samedi','8 h à 15 h'],['Dimanche','Fermé']];
 const d=(new Date().getDay()+6)%7;
