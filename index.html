@@ -11,7 +11,7 @@
 <meta property="og:title" content="Les Ébouriffés | Salon de coiffure à Varennes et boutique en ligne">
 <meta property="og:description" content="Produits capillaires professionnels choisis par nos coiffeuses, avec leurs conseils. Fais le quiz : quel Ébouriffé es-tu?">
 <meta property="og:image" content="img/hero.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Les Ébouriffés Bar Capillaire","description":"Salon de coiffure écoresponsable certifié Green Circle et boutique en ligne de produits capillaires professionnels.","url":"https://www.lesebouriffesbarcapillaire.com/","telephone":"+1-450-929-2777","email":"salon@lesebouriffesbarcapillaire.com","image":"img/hero.webp","address":{"@type":"PostalAddress","streetAddress":"1623, route 132, local 2","addressLocality":"Varennes","addressRegion":"QC","postalCode":"J3X 1P7","addressCountry":"CA"},"areaServed":["Varennes","Boucherville","Sainte-Julie","Verchères","Saint-Amable","Contrecœur","Rive-Sud de Montréal","Québec"],"sameAs":["https://www.facebook.com/lesebouriffesbarcapillaire"],"foundingDate":"2019"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Les Ébouriffés Bar Capillaire","description":"Salon de coiffure écoresponsable certifié Green Circle et boutique en ligne de produits capillaires professionnels.","url":"https://www.lesebouriffesbarcapillaire.com/","telephone":"+1-450-929-2777","email":"salon@lesebouriffesbarcapillaire.com","image":"img/hero.webp","address":{"@type":"PostalAddress","streetAddress":"1623, route 132, local 2","addressLocality":"Varennes","addressRegion":"QC","postalCode":"J3X 1P7","addressCountry":"CA"},"areaServed":["Varennes","Boucherville","Sainte-Julie","Verchères","Saint-Amable","Contrecœur","Rive-Sud de Montréal","Québec"],"sameAs":["https://www.facebook.com/lesebouriffesbarcapillaire","https://www.instagram.com/les_ebouriffes_bar_capillaire/"],"foundingDate":"2019"}</script>
 <link rel="icon" href="img/logo-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -600,7 +600,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .eco .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .eco .grid4 div{background:#fff;border-radius:22px;padding:24px}
 .eco .grid4 b{display:block;font-family:Montserrat,sans-serif;font-weight:400;font-size:21px;line-height:1.2;margin-bottom:6px;color:#4E6B4A}
+.eco .grid4 .gc img{width:72px;height:auto;float:right;margin:-6px -6px 6px 10px}
 .eco .grid4 p{margin:0;font-size:15px;color:var(--soft)}
+.teamph{margin:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(59,42,46,.5)}.teamph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .team div{text-align:center}.team .pic{aspect-ratio:3/4;border-radius:120px 120px 18px 18px;margin-bottom:10px}
 .team b{display:block;font-weight:500}.team span{font-size:14px;color:var(--soft)}
@@ -647,29 +649,33 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .svc-c i svg{width:34px;height:34px}
 .svc-c h3{font-size:21px;margin:0}
 .svc-c p{margin:0;color:var(--soft);font-size:14px;flex:1}
+.svc-c h3 small,.pl small{display:block;font:400 12px Raleway,sans-serif;color:var(--soft);letter-spacing:0;margin-top:3px}
+.pl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.pl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink)}
+.pl li:first-child{border-top:0}
+.pl li b{font:400 18px Montserrat,sans-serif;white-space:nowrap;color:var(--deeper)}
 .svc-c .pr{margin-top:8px;font-size:13px;color:var(--soft)}.svc-c .pr b{display:block;font:400 26px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.02em}
 .svc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:15px;color:var(--soft)}
 .svc-foot a{color:var(--deeper);font-weight:500}
-@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.svc-c{padding:20px 16px}.svc-c h3{font-size:18px}.svc-c .pr b{font-size:22px}}
+@media(max-width:1100px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.svc-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(6vw,18px));padding:4px max(6vw,18px) 6px}.svc-grid::-webkit-scrollbar{display:none}.svc-c{scroll-snap-align:center}}
+@media(max-width:900px){.svc-grid{gap:12px}.svc-c{padding:20px 16px}.svc-c h3{font-size:18px}.svc-c .pr b{font-size:22px}}
 </style>
 <section class="band svc" id="services">
  <div class="wrap">
-  <div class="shead"><div><span class="kick">Au salon</span><h2>Nos services et nos prix</h2><p>Le prix final dépend de la longueur et de l'épaisseur de vos cheveux.</p></div></div>
+  <div class="shead"><div><span class="kick">Au salon</span><h2>Nos services et nos prix</h2><p>Nos prix de base. Pour une couleur ou des cheveux très longs, on en jase avant de commencer.</p></div></div>
   <div class="svc-grid">
-   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="34" r="5"/><circle cx="14" cy="14" r="5"/><path d="M18 17l22 16M18 31l22-16"/></svg></i><h3>Coupe et mise en plis</h3><p>Une coupe qui vous ressemble, avec le séchage et la mise en forme.</p><span class="pr">À partir de<b>50 $</b></span></div>
-   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a18 18 0 1 0 0 36c3 0 4-2 3-4s0-5 3-5h5a7 7 0 0 0 7-7C42 14 34 6 24 6z"/><circle cx="15" cy="20" r="2"/><circle cx="23" cy="14" r="2"/><circle cx="32" cy="18" r="2"/><circle cx="14" cy="29" r="2"/></svg></i><h3>Coloration</h3><p>Couvrir les cheveux blancs, raviver votre couleur ou changer de tête.</p><span class="pr">À partir de<b>50 $</b></span></div>
-   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c2 9 7 14 16 16-9 2-14 7-16 16-2-9-7-14-16-16 9-2 14-7 16-16z"/><path d="M38 6v8M34 10h8"/></svg></i><h3>Balayage</h3><p>Des reflets lumineux peints à la main, pour un effet naturel.</p><span class="pr">À partir de<b>120 $</b></span></div>
-   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36 6 15l10 8 8-14 8 14 10-8-2 21z"/><path d="M8 41h32"/></svg></i><h3>Coiffure d'événement</h3><p>Mariage, bal, party : une coiffure qui tient toute la soirée.</p><span class="pr">À partir de<b>50 $</b></span></div>
+   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="34" r="5"/><circle cx="14" cy="14" r="5"/><path d="M18 17l22 16M18 31l22-16"/></svg></i><h3>Coupe et mise en plis</h3><ul class="pl"><li><span>Coupe et mise en plis</span><b>70 $</b></li><li><span>Coupe seule</span><b>60 $</b></li><li><span>Mise en plis</span><b>45 $</b></li><li><span>Coupe homme</span><b>40 $</b></li></ul></div><div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="9"/><path d="M12 42c1-8 6-12 12-12s11 4 12 12"/><path d="M18 12c3 2 9 2 12-1"/></svg></i><h3>Enfants <small>14 ans et moins</small></h3><ul class="pl"><li><span>Cheveux longs</span><b>40 $</b></li><li><span>Cheveux courts</span><b>40 $</b></li><li><span>Coupe et mise en plis</span><b>60 $</b></li></ul></div><div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a18 18 0 1 0 0 36c3 0 4-2 3-4s0-5 3-5h5a7 7 0 0 0 7-7C42 14 34 6 24 6z"/><circle cx="15" cy="20" r="2"/><circle cx="23" cy="14" r="2"/><circle cx="32" cy="18" r="2"/><circle cx="14" cy="29" r="2"/></svg></i><h3>Couleur</h3><ul class="pl"><li><span>Couleur racine</span><b>70 $</b></li><li><span>Nuanceur seul</span><b>60 $</b></li><li><span>Mèches demi-tête</span><b>225 $</b></li><li><span>Mèches tête complète</span><b>275 $</b></li><li><span>Balayage <small>nuanceur compris</small></span><b>300 $</b></li></ul></div><div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 9 12 15 12 22a12 12 0 0 1-24 0c0-7 6-13 12-22z"/><path d="M19 30a5 5 0 0 0 5 5"/></svg></i><h3>Soins</h3><ul class="pl"><li><span>Traitement</span><b>25 $</b></li><li><span>Botox capillaire</span><b>175 $</b></li><li><span>Nanoplastie</span><b>200 $</b></li><li><span>Extensions</span><b>Sur consultation</b></li></ul></div>
   </div>
-  <div class="svc-foot"><span>Pour prendre rendez-vous, appelez-nous au <a href="tel:+14509292777">450 929-2777</a>.</span><span class="note">Prix à confirmer avec Martine.</span></div>
+  <div class="svc-foot"><span>Pour prendre rendez-vous, appelez-nous au <a href="tel:+14509292777">450 929-2777</a>.</span></div>
  </div>
 </section>
 <section class="band">
  <div class="wrap story">
-  <div><span class="kick">Notre histoire</span><h2>Née en 2019, à Varennes</h2><p>Les Ébouriffés Bar Capillaire a ouvert ses portes en 2019 sur la route 132, avec une idée simple : un salon où chaque tête est accueillie telle qu'elle est. Belle tignasse de lionne, afro incontrôlable ou cheveux raides comme de la broche à foin, on prend le temps de vous écouter avant de toucher à vos cheveux.</p><p>Dès le départ, Martine et son équipe ont fait un choix : exercer leur passion en étant engagées envers notre belle planète. Le salon est aujourd'hui certifié Green Circle.</p><p>En 2022, on soufflait nos 3 bougies autour d'un 5 à 7 avec nos clientes. Depuis, le bouche-à-oreille a fait le reste : l'équipe compte quatre stylistes et une technicienne en coloration, nos clientes nous recommandent à 100 %, et le salon affiche complet.</p></div>
-  <div class="pic" data-img="deco" data-cap="Un coin du salon" style="aspect-ratio:4/3;align-self:center"></div>
+  <div><span class="kick">Notre histoire</span><h2>Née en 2019, à Varennes</h2><p>Fondé en 2019 par Martine Dalpé, propriétaire et coiffeuse coloriste, Les Ébouriffés Bar Capillaire a ouvert ses portes sur la route 132, avec une idée simple : un salon où chaque tête est accueillie telle qu'elle est. Belle tignasse de lionne, afro incontrôlable ou cheveux raides comme de la broche à foin, on prend le temps de vous écouter avant de toucher à vos cheveux.</p><p>Dès le départ, Martine et son équipe ont fait un choix : exercer leur passion en étant engagées envers notre belle planète. Le salon est aujourd'hui certifié Green Circle.</p><p>En 2022, on soufflait nos 3 bougies autour d'un 5 à 7 avec nos clientes. Depuis, le bouche-à-oreille a fait le reste : l'équipe compte maintenant 6 stylistes, nos clientes nous recommandent à 100 %, et le salon affiche complet.</p></div>
+  <div class="pic" data-img="salon-postes" data-cap="Les postes du salon, à Varennes" style="aspect-ratio:16/9;align-self:center"></div>
  </div>
- <p class="note" style="max-width:1180px;margin:18px auto 0">Tiré de la page Facebook et du site actuel. À valider avec Martine, et à enrichir avec son parcours avant 2019.</p>
+ 
 </section>
 <section class="band mission">
  <div class="wrap"><span class="kick" style="color:var(--deeper)">Notre mission</span><blockquote>Être à l'écoute de nos clientes pour bien répondre à leurs besoins.</blockquote></div>
@@ -712,7 +718,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 <section class="band eco">
  <div class="wrap"><div class="head"><div><span class="kick" style="color:#4E6B4A">Nos engagements</span><h2 style="margin:0">Un salon éco-responsable</h2></div><p>Exercer notre passion en prenant soin de notre belle planète, c'est une valeur qui nous tient à cœur.</p></div>
   <div class="grid4">
-   <div><b>Certifié Green Circle Salons</b><p>Cheveux, papier d'aluminium, contenants et surplus de couleur sont récupérés et détournés des sites d'enfouissement.</p></div>
+   <div class="gc"><img src="img/greencircle.webp" alt="Badge Green Circle Salons certifié" loading="lazy"><b>Certifié Green Circle Salons</b><p>Cheveux, papier d'aluminium, contenants et surplus de couleur sont récupérés et détournés des sites d'enfouissement.</p></div>
    <div><b>Acheter juste ce qu'il faut</b><p>On vous conseille ce dont vous avez besoin. Moins de produits qui traînent, c'est moins de déchets.</p></div>
    <div><b>Formats litre</b><p>Vos produits préférés en grand format, avec moins de plastique et une pompe à réutiliser.</p></div>
    <div><b>Cueillette au salon</b><p>Commandez en ligne et passez chercher vos produits : moins de transport, moins d'emballage.</p></div>
@@ -725,7 +731,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
   <div class="pic" data-img="couleur" data-cap="Photo de Martine à venir"></div>
   <div>
    <span class="kick">Derrière le comptoir</span>
-   <h2>Martine, propriétaire et coiffeuse</h2>
+   <h2>Martine, propriétaire et coiffeuse coloriste</h2>
    <p style="color:var(--soft)">Martine a ouvert Les Ébouriffés en 2019. Des cheveux de toutes sortes, elle en voit passer tous les jours, et elle sait quoi leur donner. Son salon est plein, alors elle partage ses conseils ici, avec tout le monde.</p>
    <blockquote>« Un bon produit mal utilisé, ça ne donne rien. Moi, je vous montre comment l'utiliser! »</blockquote>
    <p class="note" style="margin-top:-8px">Citation à faire valider par Martine.</p>
@@ -775,13 +781,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
  </div>
 </section>
 <section class="band">
- <div class="wrap"><div class="head"><div><span class="kick">Derrière le comptoir</span><h2 style="margin:0">L'équipe</h2></div><p>Quatre stylistes et une technicienne en coloration. Les noms et les photos seront ajoutés avec Martine.</p></div>
-  <div class="team" id="team"></div>
+ <div class="wrap"><div class="head"><div><span class="kick">Derrière le comptoir</span><h2 style="margin:0">L'équipe</h2></div><p>Notre équipe est formée de 6 stylistes passionnées, toujours prêtes à vous conseiller.</p></div>
+  <figure class="teamph"><img src="img/equipe.webp" alt="Les 6 stylistes de l'équipe des Ébouriffés au comptoir du salon" loading="lazy"></figure>
  </div>
 </section>
 <section class="band" style="background:var(--paper)">
  <div class="wrap story">
-  <div><span class="kick">Cueillette au salon</span><h2>Nous trouver</h2><p style="color:var(--ink)">1623, route 132, local 2<br>Varennes (Québec) J3X 1P7<br>450 929-2777 · salon@lesebouriffesbarcapillaire.com</p><p><a href="https://www.facebook.com/lesebouriffesbarcapillaire/">Facebook</a> · <a href="https://www.google.com/maps/search/?api=1&query=1623+route+132+Varennes+QC">Itinéraire</a></p></div>
+  <div><span class="kick">Cueillette au salon</span><h2>Nous trouver</h2><p style="color:var(--ink)">1623, route 132, local 2<br>Varennes (Québec) J3X 1P7<br>450 929-2777 · salon@lesebouriffesbarcapillaire.com</p><p><a href="https://www.facebook.com/lesebouriffesbarcapillaire/">Facebook</a> · <a href="https://www.instagram.com/les_ebouriffes_bar_capillaire/">Instagram</a> · <a href="https://www.google.com/maps/search/?api=1&query=1623+route+132+Varennes+QC">Itinéraire</a></p></div>
   <div><h3 style="font-size:20px;margin:0">Heures de cueillette</h3><table class="hours" id="hours"></table></div>
  </div>
 </section>
@@ -880,7 +886,7 @@ const PRICES=[['p1','Moins de 30 $',x=>x.p<30],['p2','30 $ à 45 $',x=>x.p>=30&&
 CAT.forEach(x=>{x.type=typeOf(x);x.tags=TAGS.filter(t=>t[2](x)).map(t=>t[0])});
 let mode='besoin',cur='',q='',mine=false,sortBy='',dens='big',limit=16;const F={brand:new Set(),price:new Set(),tag:new Set()};
 const N=$('#needs'),G=$('#grid'),MORE=$('#more'),CNT=$('#count'),PF=$('#pfbar'),EMPTY=$('#empty');
-let FIT=null;const fitOf=h=>{if(!FIT){FIT={};Object.keys(PERS).forEach(k=>{const pr=Object.assign({tex:'ondule',epa:'moyen',dens:'moyenne',sebum:'normal',pointes:'ok',col:'naturel',barbe:'non',chal:'parfois',temps:'temps',con:[],pref:[],persona:k},SAMPLE[k]);routine(pr).forEach(x=>(FIT[x]=FIT[x]||[]).push(PERS[k].n))})}return FIT[h]||[]};
+let FIT=null;const fitOf=h=>{if(!FIT){FIT={};Object.keys(PERS).forEach(k=>{const pr=Object.assign({tex:'ondule',epa:'moyen',dens:'moyenne',sebum:'normal',pointes:'ok',col:'naturel',chal:'parfois',temps:'temps',con:[],pref:[],persona:k},SAMPLE[k]);routine(pr).forEach(x=>(FIT[x]=FIT[x]||[]).push(PERS[k].n))})}return FIT[h]||[]};
 const myList=()=>acct&&acct.profile?(()=>{const pr=acct.profile,n=needsOf(pr);return [...new Set([...routine(pr),...CAT.filter(x=>n.includes(x.need)).map(x=>x.h)])]})():[];
 const pass=(x,skip)=>(skip==='brand'||!F.brand.size||F.brand.has(x.b))&&(skip==='price'||!F.price.size||PRICES.some(([k,,f])=>F.price.has(k)&&f(x)))&&(skip==='tag'||!F.tag.size||[...F.tag].every(t=>x.tags.includes(t)))&&(!q||(x.n+' '+x.b+' '+x.need+' '+x.type).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q));
 const scope=()=>{let L=CAT;if(mine){const m=myList();L=m.map(h=>byH[h]).filter(Boolean)}return L};
@@ -981,7 +987,7 @@ const PERS={
  argente:{n:"L'Argenté",t:"Des reflets d'argent, et fier de l'être.",d:"Tes cheveux blancs ou gris ont un éclat bien à eux, et tu as choisi de les porter. Ils demandent un peu d'attention pour garder leur brillance et éviter qu'ils jaunissent avec le soleil, l'eau ou la pollution.",tip:"Le soleil et l'eau dure font jaunir les cheveux blancs. Un soin brillance une fois par semaine les garde lumineux."},
  precieux:{n:"Le Précieux",t:"Chaque cheveu compte, alors on en prend soin.",d:"Tes cheveux s'éclaircissent ou tombent plus qu'avant. C'est plus courant qu'on pense, et ça se travaille! Un cuir chevelu en santé et des soins densifiants font une vraie différence. Et si ça t'inquiète, parles-en à Martine ou à ton médecin.",tip:"Masse ton cuir chevelu deux minutes en appliquant ton sérum : ça stimule la circulation, et c'est un beau moment pour toi."},
 delicat:{n:"Le Délicat",t:"Un cuir chevelu qui mérite toute ta douceur.",d:"Ton cuir chevelu est sensible : il réagit vite, pique parfois ou fait des pellicules quand il est contrarié. Pas de panique, ça se calme! Des produits doux, un bon rinçage et un peu de patience font toute la différence.",tip:"Rince à l'eau tiède, jamais trop chaude, et masse ton cuir chevelu du bout des doigts, sans les ongles."},
- barbu:{n:"Le Barbu",t:"Une barbe qui mérite autant d'attention que les cheveux.",d:"Cheveux courts, barbe soignée : pour toi, le style se joue aussi sous le menton. Ta barbe a besoin d'être lavée, hydratée et disciplinée, comme tes cheveux. Pas besoin de vingt produits, juste les bons.",tip:"Lave ta barbe deux ou trois fois par semaine seulement, et hydrate-la tous les jours. Une barbe sèche, ça gratte!"},
+ leger:{n:"Le Léger",t:"Des cheveux fins qu'on aime voir plus fournis.",d:"Ta raie s'élargit, ton cuir chevelu se voit plus qu'avant, et ta queue de cheval a perdu de son épaisseur. Cette perte de cheveux, avec le temps ou les hormones, c'est super courant chez les femmes! Des soins densifiants pour un cuir chevelu en santé, une touche de volume aux racines, et tes cheveux paraissent tout de suite plus pleins.",tip:"Applique ta poudre volumisante seulement aux racines, sur cheveux secs, puis ébouriffe du bout des doigts. Effet densité garanti!"},
  intemporel:{n:"L'Intemporel",t:"Le classique qui ne se démode pas.",d:"Tu sais ce qui te va et tu n'as pas besoin de tout changer. « Comme d'habitude » est ta phrase préférée chez la coiffeuse, et c'est très bien comme ça. Ton défi : garder tes cheveux en santé, coupe après coupe.",tip:"Un masque une fois par semaine, et ta coupe aura toujours l'air de sortir du salon."}};
 /* Questions : partie 1 = tes cheveux (la fiche capillaire), partie 2 = ta routine et ton style.
    Chaque réponse : [texte, champs de la fiche, points par profil]. multi = plusieurs réponses possibles. */
@@ -991,13 +997,13 @@ const QZ=[
   ["en vagues, comme après une journée à la plage.",{tex:'ondule'},{tignasse:2}],
   ["en boucles bien dessinées, comme des ressorts.",{tex:'boucle'},{tignasse:3}],
   ["frisés serrés ou crépus, avec un volume de nuage.",{tex:'crepu'},{majestueux:9}],
-  ["trop courts pour le savoir (ou rasés!).",{tex:'court'},{coupdevent:1,barbu:1}]]},
+  ["trop courts pour le savoir.",{tex:'court'},{coupdevent:1}]]},
  {part:1,q:"Un seul de tes cheveux, entre tes doigts, c'est...",o:[
   ["un fil de soie : fin et léger.",{epa:'fin'},{coupdevent:1}],
   ["ni trop fin, ni trop épais.",{epa:'moyen'},{}],
   ["un vrai fil de pêche : épais et solide.",{epa:'epais'},{tignasse:1}]]},
  {part:1,q:"Et en quantité, tu en as...",o:[
-  ["peu, ou de moins en moins : on voit mon cuir chevelu.",{dens:'peu',con:'chute'},{precieux:5}],
+  ["peu, ou de moins en moins : on voit mon cuir chevelu.",{dens:'peu'},{leger:4,precieux:2}],
   ["une quantité normale.",{dens:'moyenne'},{}],
   ["beaucoup! De quoi en donner à tout le monde.",{dens:'beaucoup'},{tignasse:1,eclatant:1}]]},
  {part:1,q:"Le lendemain du lavage, tes racines sont...",o:[
@@ -1009,7 +1015,7 @@ const QZ=[
   ["douces et souples.",{pointes:'ok'},{chanceux:2}],
   ["sèches, comme de la paille au soleil.",{pointes:'seches',con:'sec'},{cactus:4}],
   ["fourchues, elles cassent.",{pointes:'abimees',con:'abime'},{cactus:4}],
-  ["trop courtes pour en avoir!",{pointes:'court'},{coupdevent:1,barbu:1}]]},
+  ["trop courtes pour en avoir!",{pointes:'court'},{coupdevent:1}]]},
  {part:1,q:"Ta couleur, en ce moment?",o:[
   ["naturelle, jamais touchée.",{col:'naturel'},{minimaliste:1,chanceux:1}],
   ["colorée : foncé, cuivré, roux...",{col:'couleur'},{artiste:2}],
@@ -1019,13 +1025,15 @@ const QZ=[
  {part:1,multi:1,q:"Qu'est-ce qui te dérange?",hint:"Choisis tout ce qui s'applique.",o:[
   ["L'humidité et les frisottis.",{con:'frisottis'},{tignasse:1}],
   ["Le manque de volume.",{con:'volume'},{coupdevent:1}],
-  ["Des cheveux qui tombent ou s'éclaircissent.",{con:'chute'},{precieux:5}],
+  ["Des cheveux qui tombent plus qu'avant.",{con:'chute'},{precieux:5}],
+  ["Des cheveux qui manquent de densité.",{con:'densite'},{leger:5}],
   ["Un cuir chevelu qui pique, rougit ou réagit.",{con:'cuir'},{delicat:6}],
   ["La couleur qui ternit ou qui jaunit.",{con:'terne'},{artiste:2}],
   ["Honnêtement? Pas grand-chose!",{},{chanceux:3}]]},
- {part:1,q:"Une barbe dans le portrait?",o:[
-  ["Oui, et elle mérite autant d'attention que mes cheveux!",{barbe:'oui'},{barbu:8}],
-  ["Non, pas de barbe.",{barbe:'non'},{}]]},
+ {part:1,q:"Depuis quelque temps, tu remarques...",o:[
+  ["plus de cheveux dans ta brosse ou dans la douche.",{con:'chute'},{precieux:6}],
+  ["ta raie qui s'élargit ou ton cuir chevelu plus visible.",{dens:'peu',con:'densite'},{leger:6}],
+  ["rien de spécial, tout va bien!",{},{chanceux:1}]]},
  {part:2,q:"Ton réveil sonne. Devant le miroir, tu...",o:[
   ["fais vite, prends ton café et pars. Cinq minutes, max.",{temps:'rapide'},{coupdevent:3}],
   ["sors le séchoir et la brosse ronde : c'est ton moment.",{temps:'temps',chal:'souvent'},{eclatant:3}],
@@ -1060,7 +1068,7 @@ const MK='ebouriffes-membres';const members=()=>{try{return JSON.parse(localStor
 const save=a=>{try{localStorage.setItem(AK,JSON.stringify(a));if(a&&a.email){const m=members();m[a.email.toLowerCase()]=a;localStorage.setItem(MK,JSON.stringify(m))}}catch(e){}};
 let acct=load(),draft=null,codeStep=null,quiz=null;const QB=$('#qbox');
 if(acct&&acct.profile&&(!PERS[acct.profile.persona]||!acct.profile.v2))acct.profile=null;
-const compute=ans=>{const pr={v2:1,tex:'ondule',epa:'moyen',dens:'moyenne',sebum:'normal',pointes:'ok',col:'naturel',barbe:'non',chal:'parfois',temps:'temps',con:[],pref:[]},sc={},seq=[];
+const compute=ans=>{const pr={v2:1,tex:'ondule',epa:'moyen',dens:'moyenne',sebum:'normal',pointes:'ok',col:'naturel',chal:'parfois',temps:'temps',con:[],pref:[]},sc={},seq=[];
  ans.forEach((a,i)=>[].concat(a).forEach(j=>{const [,s,p]=QZ[i].o[j];Object.entries(s).forEach(([k,v])=>{if(k==='con'||k==='pref')pr[k].push(v);else pr[k]=v});Object.entries(p).forEach(([k,w])=>{sc[k]=(sc[k]||0)+w;seq.push(k)})}));
  pr.con=[...new Set(pr.con)];pr.pref=[...new Set(pr.pref)];
  if(pr.sebum==='gras'&&(pr.pointes==='seches'||pr.pointes==='abimees'))sc.equilibriste=(sc.equilibriste||0)+12;
@@ -1069,6 +1077,7 @@ const compute=ans=>{const pr={v2:1,tex:'ondule',epa:'moyen',dens:'moyenne',sebum
  pr.ans=ans;pr.date=new Date().toISOString().slice(0,10);return pr};
 const routine=pr=>{const c=pr.con||[],curly=pr.tex==='boucle'||pr.tex==='crepu';let r=[];
  if(curly)r.push('shampooing-boucles-acidic-bonding-curls','revitalisant-boucles-acidic-bonding-curls',pr.tex==='crepu'||c.includes('frisottis')?'creme-sans-rincage-acidic-bonding-curls':'revitalisant-boucles-bounce-me',...(pr.tex==='crepu'||c.includes('sec')?['masque-liquide-5-minutes-acidic-bonding-concentrate']:[]));
+ else if(c.includes('densite')||(pr.dens==='peu'&&!c.includes('chute')))r.push('shampooing-densifiant-acidic-grow-full','revitalisant-densifiant-acidic-grow-full','serum-cuir-chevelu-et-cheveux-acidic-grow-full','poudre-volumisante-puff-me');
  else if(c.includes('chute'))r.push('shampooing-traitant-densifiant-recover','revitalisant-densifiant-recover','serum-cuir-chevelu-et-cheveux-acidic-grow-full');
  else if(pr.sebum==='gras'&&(pr.pointes==='seches'||pr.pointes==='abimees'))r.push('shampooing-densifiant-acidic-grow-full','revitalisant-reparateur-acidic-bonding-concentrate','soin-sans-rincage-acidic-bonding-concentrate');
  else if(pr.sebum==='gras')r.push('shampooing-densifiant-acidic-grow-full','revitalisant-densifiant-acidic-grow-full','shampooing-sec-quickie-me');
@@ -1081,12 +1090,11 @@ const routine=pr=>{const c=pr.con||[],curly=pr.tex==='boucle'||pr.tex==='crepu';
  if(pr.sebum==='pellicules'||c.includes('cuir'))r.unshift('shampooing-antipelliculaire-scalp-relief');
  if(c.includes('frisottis')&&!curly)r.push('spray-anti-frisottis-dream-coat');
  if(pr.chal==='souvent'&&!r.some(x=>/protecteur|soin-sans-rincage/.test(x)))r.push(pr.col!=='naturel'&&pr.col!=='blanc'?'protecteur-thermique-sans-rincage-acidic-color-gloss':'soin-sans-rincage-acidic-bonding-concentrate');
- if(pr.barbe==='oui')r.push('soin-multi-bienfaits-one-united');
  if((pr.pref||[]).includes('eco'))r=r.map(h=>byH[h+'-format-litre']?h+'-format-litre':h);
  return [...new Set(r)].filter(h=>byH[h])};
-const needsOf=pr=>{const c=pr.con||[],s=new Set();if(pr.col!=='naturel')s.add('Colorés et blonds');if(pr.tex==='boucle'||pr.tex==='crepu')s.add('Boucles');if(pr.epa==='fin'||c.includes('volume')||c.includes('chute'))s.add('Fins et volume');if(c.includes('abime')||c.includes('sec'))s.add('Secs et abîmés');if(pr.sebum==='pellicules'||pr.sebum==='sec'||(pr.con||[]).includes('cuir'))s.add('Cuir chevelu');if(c.includes('frisottis')||c.includes('gras')||pr.chal==='souvent')s.add('Coiffage');if((pr.pref||[]).includes('cadeau'))s.add('Coffrets et cadeaux');return [...s]};
+const needsOf=pr=>{const c=pr.con||[],s=new Set();if(pr.col!=='naturel')s.add('Colorés et blonds');if(pr.tex==='boucle'||pr.tex==='crepu')s.add('Boucles');if(pr.epa==='fin'||c.includes('volume')||c.includes('chute')||c.includes('densite'))s.add('Fins et volume');if(c.includes('abime')||c.includes('sec'))s.add('Secs et abîmés');if(pr.sebum==='pellicules'||pr.sebum==='sec'||(pr.con||[]).includes('cuir'))s.add('Cuir chevelu');if(c.includes('frisottis')||c.includes('gras')||pr.chal==='souvent')s.add('Coiffage');if((pr.pref||[]).includes('cadeau'))s.add('Coffrets et cadeaux');return [...s]};
 /* La fiche capillaire : ce qui sera enregistré dans la fiche client */
-const FICHE=[['Texture','tex',{raide:'Raides',ondule:'Ondulés',boucle:'Bouclés',crepu:'Frisés ou crépus',court:'Très courts'}],['Épaisseur','epa',{fin:'Fins',moyen:'Moyens',epais:'Épais'}],['Densité','dens',{peu:'Clairsemés',moyenne:'Normale',beaucoup:'Abondante'}],['Racines','sebum',{gras:'Grasses',normal:'Normales',sec:'Sèches',pellicules:'Pellicules ou démangeaisons'}],['Pointes','pointes',{ok:'En santé',seches:'Sèches',abimees:'Abîmées',court:'Courtes'}],['Couleur','col',{naturel:'Naturelle',couleur:'Colorée',blond:'Blonde ou décolorée',couvre:'Couvre les cheveux blancs',blanc:'Blanche ou grise'}],['Préoccupations','con',{frisottis:'Frisottis',volume:'Volume',chute:'Chute ou éclaircissement',terne:'Couleur terne',abime:'Casse',sec:'Sécheresse',gras:'Sébum',cuir:'Cuir chevelu'}],['Barbe','barbe',{oui:'Oui',non:'Non'}],['Séchoir','chal',{souvent:'Tous les jours',parfois:'De temps en temps',jamais:'Jamais'}],['Le matin','temps',{rapide:'Cinq minutes',temps:'Prend son temps'}],['Préférences','pref',{qc:'Marques québécoises',eco:'Grands formats',vegan:'Véganes',cadeau:'Cherche un cadeau'}]];
+const FICHE=[['Texture','tex',{raide:'Raides',ondule:'Ondulés',boucle:'Bouclés',crepu:'Frisés ou crépus',court:'Très courts'}],['Épaisseur','epa',{fin:'Fins',moyen:'Moyens',epais:'Épais'}],['Densité','dens',{peu:'Clairsemés',moyenne:'Normale',beaucoup:'Abondante'}],['Racines','sebum',{gras:'Grasses',normal:'Normales',sec:'Sèches',pellicules:'Pellicules ou démangeaisons'}],['Pointes','pointes',{ok:'En santé',seches:'Sèches',abimees:'Abîmées',court:'Courtes'}],['Couleur','col',{naturel:'Naturelle',couleur:'Colorée',blond:'Blonde ou décolorée',couvre:'Couvre les cheveux blancs',blanc:'Blanche ou grise'}],['Préoccupations','con',{frisottis:'Frisottis',volume:'Volume',chute:'Cheveux qui tombent',densite:'Perte de densité',terne:'Couleur terne',abime:'Casse',sec:'Sécheresse',gras:'Sébum',cuir:'Cuir chevelu'}],['Séchoir','chal',{souvent:'Tous les jours',parfois:'De temps en temps',jamais:'Jamais'}],['Le matin','temps',{rapide:'Cinq minutes',temps:'Prend son temps'}],['Préférences','pref',{qc:'Marques québécoises',eco:'Grands formats',vegan:'Véganes',cadeau:'Cherche un cadeau'}]];
 const ficheHTML=pr=>`<div class="hfiche"><div class="hfiche-h"><span class="kick" style="margin:0">Ta fiche capillaire</span><span class="note">Remplie le ${esc(pr.date?new Date(pr.date+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'}):'')}</span></div><dl>${FICHE.map(([l,k,m])=>{const v=[].concat(pr[k]||[]).map(x=>m[x]).filter(Boolean).join(', ');return `<div><dt>${l}</dt><dd>${esc(v||'Rien de spécial')}</dd></div>`}).join('')}</dl><p class="note" style="margin:12px 0 0">Martine la consulte pour mieux te conseiller, en ligne comme au salon.</p></div>`;
 const traitsOf=pr=>FICHE.slice(0,6).map(([l,k,m])=>m[pr[k]]).filter(Boolean);
 const profName=pr=>pr&&pr.persona?PERS[pr.persona].n:'Profil à refaire';
@@ -1114,10 +1122,10 @@ const clubHTML=a=>{const p=ptsOf(a),T=tierOf(p),N=TIERS[TIERS.indexOf(T)+1],pct=
  <div class="cinfo"><span class="kick">Ta carte de membre</span><h3 style="margin:0 0 8px">Le Club des Ébouriffés</h3><p>Ici, pas de rabais à tout casser : on reconnaît ta fidélité avec des petites attentions, choisies selon ton profil.</p>
  <h4>Comment accumuler des points</h4><ul class="earn">${EARN.map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}</ul>
  <h4>Les trois niveaux</h4><div class="tiers">${TIERS.map(x=>`<div class="${x===T?'on':''}"><b>${x.n}</b><small>${x.min?`dès ${x.min} points`:'dès ton inscription'}</small><ul>${x.perks.map(k=>`<li>${k}</li>`).join('')}</ul></div>`).join('')}</div></div></div>`};
-const SAMPLE={"delicat": {"sebum": "pellicules", "con": ["cuir"]}, "coupdevent": {"temps": "rapide", "epa": "fin", "con": ["volume"]}, "eclatant": {"chal": "souvent", "col": "couleur"}, "tignasse": {"tex": "boucle", "con": ["frisottis"], "chal": "jamais"}, "cactus": {"pointes": "abimees", "con": ["abime", "sec"]}, "lustre": {"sebum": "gras", "con": ["gras"]}, "equilibriste": {"sebum": "gras", "pointes": "seches", "con": ["gras", "sec"]}, "majestueux": {"tex": "crepu", "con": ["sec"]}, "argente": {"col": "blanc"}, "precieux": {"dens": "peu", "con": ["chute"]}, "barbu": {"tex": "court", "pointes": "court", "barbe": "oui"}, "minimaliste": {"pref": ["eco", "qc"]}, "artiste": {"col": "couleur", "con": ["terne"]}, "intemporel": {"col": "couvre"}, "chanceux": {}};
-Object.entries({"coupdevent": "Peu de temps le matin, cheveux fins", "eclatant": "Séchoir, fer et mise en plis", "tignasse": "Cheveux ondulés ou bouclés", "cactus": "Cheveux secs, pointes abîmées", "lustre": "Cheveux gras", "equilibriste": "Racines grasses, pointes sèches", "majestueux": "Cheveux frisés ou crépus", "argente": "Cheveux blancs ou gris", "precieux": "Chute ou cheveux clairsemés", "barbu": "Barbe et cheveux courts", "minimaliste": "Routine simple, sportif, grands formats", "delicat": "Cuir chevelu sensible, pellicules", "artiste": "Change souvent de couleur", "intemporel": "Couvre ses cheveux blancs, toujours la même coupe", "chanceux": "Cheveux faciles à entretenir"}).forEach(([k,w])=>PERS[k].w=w);
-const prodsOf=k=>{const pr=Object.assign({tex:'ondule',epa:'moyen',dens:'moyenne',sebum:'normal',pointes:'ok',col:'naturel',barbe:'non',chal:'parfois',temps:'temps',con:[],pref:[],persona:k},SAMPLE[k]);const r=routine(pr),n=needsOf(pr);return [...new Set([...r,...CAT.filter(x=>n.includes(x.need)).map(x=>x.h)])].slice(0,12)};
-const PIMG=(()=>{const B='https://cdn.shopify.com/s/files/1/0874/6608/2525/files/',U={"coupdevent": "photo-1681132012916-1724466b67c4", "eclatant": "photo-1554519934-e32b1629d9ee", "tignasse": "photo-1560264641-1b5191cc63e2", "sahara": "photo-1571605517323-954344416b37", "lustre": "photo-1574621100236-d25b64cfd647", "equilibriste": "photo-1491616569293-e27f7f4cd41a", "majestueux": "photo-1632765854612-9b02b6ec2b15", "argente": "photo-1611077094636-7e961b38de30", "precieux": "photo-1776196256129-729528f393dd", "barbu": "photo-1629189784191-9afdcbcb0398", "minimaliste": "photo-1661308652356-8ef47c030d41", "delicat": "photo-1723189039450-d6436456dc62", "artiste": "photo-1659348448223-e0d51c69d43e", "intemporel": "photo-1614283233556-f35b0c801ef1", "chanceux": "photo-1758315949140-1972ace0644e"};return Object.fromEntries(Object.entries(U).map(([k,id])=>[k==='sahara'?'cactus':k,B+id+'.jpg?v=1797183235&width=720']))})();
+const SAMPLE={"delicat": {"sebum": "pellicules", "con": ["cuir"]}, "coupdevent": {"temps": "rapide", "epa": "fin", "con": ["volume"]}, "eclatant": {"chal": "souvent", "col": "couleur"}, "tignasse": {"tex": "boucle", "con": ["frisottis"], "chal": "jamais"}, "cactus": {"pointes": "abimees", "con": ["abime", "sec"]}, "lustre": {"sebum": "gras", "con": ["gras"]}, "equilibriste": {"sebum": "gras", "pointes": "seches", "con": ["gras", "sec"]}, "majestueux": {"tex": "crepu", "con": ["sec"]}, "argente": {"col": "blanc"}, "precieux": {"dens": "peu", "con": ["chute"]}, "leger": {"dens": "peu", "epa": "fin", "con": ["densite"]}, "minimaliste": {"pref": ["eco", "qc"]}, "artiste": {"col": "couleur", "con": ["terne"]}, "intemporel": {"col": "couvre"}, "chanceux": {}};
+Object.entries({"coupdevent": "Peu de temps le matin, cheveux fins", "eclatant": "Séchoir, fer et mise en plis", "tignasse": "Cheveux ondulés ou bouclés", "cactus": "Cheveux secs, pointes abîmées", "lustre": "Cheveux gras", "equilibriste": "Racines grasses, pointes sèches", "majestueux": "Cheveux frisés ou crépus", "argente": "Cheveux blancs ou gris", "precieux": "Cheveux qui tombent plus qu'avant", "leger": "Perte de cheveux, cheveux clairsemés", "minimaliste": "Routine simple, sportif, grands formats", "delicat": "Cuir chevelu sensible, pellicules", "artiste": "Change souvent de couleur", "intemporel": "Couvre ses cheveux blancs, toujours la même coupe", "chanceux": "Cheveux faciles à entretenir"}).forEach(([k,w])=>PERS[k].w=w);
+const prodsOf=k=>{const pr=Object.assign({tex:'ondule',epa:'moyen',dens:'moyenne',sebum:'normal',pointes:'ok',col:'naturel',chal:'parfois',temps:'temps',con:[],pref:[],persona:k},SAMPLE[k]);const r=routine(pr),n=needsOf(pr);return [...new Set([...r,...CAT.filter(x=>n.includes(x.need)).map(x=>x.h)])].slice(0,12)};
+const PIMG=(()=>{const B='https://cdn.shopify.com/s/files/1/0874/6608/2525/files/',U={"coupdevent": "photo-1681132012916-1724466b67c4", "eclatant": "photo-1554519934-e32b1629d9ee", "tignasse": "photo-1560264641-1b5191cc63e2", "sahara": "photo-1571605517323-954344416b37", "lustre": "photo-1574621100236-d25b64cfd647", "equilibriste": "photo-1491616569293-e27f7f4cd41a", "majestueux": "photo-1632765854612-9b02b6ec2b15", "argente": "photo-1611077094636-7e961b38de30", "precieux": "photo-1776196256129-729528f393dd", "leger": "https://images.unsplash.com/photo-1580973004637-1df753e7a4f3?auto=format&fit=crop&w=720&q=70", "minimaliste": "photo-1661308652356-8ef47c030d41", "delicat": "photo-1723189039450-d6436456dc62", "artiste": "photo-1659348448223-e0d51c69d43e", "intemporel": "photo-1614283233556-f35b0c801ef1", "chanceux": "photo-1758315949140-1972ace0644e"};return Object.fromEntries(Object.entries(U).map(([k,id])=>[k==='sahara'?'cactus':k,/^https?:/.test(id)?id:B+id+'.jpg?v=1797183235&width=720']))})();
 const ILL={coupdevent:'<path d="M6 18h22a5 5 0 1 0-5-5"/><path d="M4 26h30a5 5 0 1 1-5 5"/><path d="M8 34h12"/>',
 eclatant:'<path d="M22 6c2 9 7 14 16 16-9 2-14 7-16 16-2-9-7-14-16-16 9-2 14-7 16-16z"/><path d="M38 6v8M34 10h8"/>',
 tignasse:'<path d="M12 34c-5-6-3-16 5-19s15 2 15 9-5 9-9 8-5-5-2-7 6 0 5 3"/><path d="M30 40c4-2 8-6 9-12"/>',
@@ -1127,7 +1135,7 @@ equilibriste:'<path d="M24 8v30M15 40h18M8 15h32"/><path d="M8 15 3 26h10zM40 15
 majestueux:'<path d="M8 36 6 15l10 8 8-14 8 14 10-8-2 21z"/><path d="M8 41h32"/><circle cx="24" cy="27" r="2"/>',
 argente:'<path d="M28 7a15 15 0 1 0 13 23A13 13 0 1 1 28 7z"/><path d="M38 8v6M35 11h6"/>',
 precieux:'<path d="M14 10h20l8 10-18 20L6 20z"/><path d="M6 20h36M19 10l-4 10 9 20 9-20-4-10"/>',
-barbu:'<path d="M24 22c-3-4-8-5-12-2-3 2-6 2-8 0 2 6 10 8 16 6 2-1 3-2 4-4 1 2 2 3 4 4 6 2 14 0 16-6-2 2-5 2-8 0-4-3-9-2-12 2z"/><path d="M14 32c3 7 7 10 10 10s7-3 10-10"/>',
+leger:'<path d="M8 30c6-10 14-14 26-14"/><path d="M12 36c6-8 13-11 24-11"/><path d="M18 41c5-5 11-7 20-7"/><circle cx="38" cy="12" r="2"/><circle cx="41" cy="20" r="1.5"/>',
 minimaliste:'<path d="M10 38c0-18 10-28 28-28 0 18-10 28-28 28z"/><path d="M10 38 26 22"/>',
 artiste:'<path d="M24 6a18 18 0 1 0 0 36c3 0 4-2 3-4s0-5 3-5h5a7 7 0 0 0 7-7C42 14 34 6 24 6z"/><circle cx="15" cy="20" r="2"/><circle cx="23" cy="14" r="2"/><circle cx="32" cy="18" r="2"/><circle cx="14" cy="29" r="2"/>',
 intemporel:'<path d="M14 6h20M14 42h20"/><path d="M16 6c0 10 16 12 16 18s-16 8-16 18M32 6c0 10-16 12-16 18s16 8 16 18"/>',
@@ -1184,7 +1192,6 @@ $('#hours').innerHTML=H.map((h,i)=>`<tr class="${i===d?'today':''}"><td>${h[0]}$
 const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>40),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.getElementById('team').innerHTML=[['Martine Dalpe','Propriétaire et coiffeuse'],['Styliste','Nom à venir'],['Styliste','Nom à venir'],['Styliste','Nom à venir'],['Coloriste','Nom à venir']].map(([a,b])=>`<div><div class="pic" data-cap="Photo à venir"></div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 const route=()=>{const h=location.hash,el=h&&h.length>1?document.getElementById(h.slice(1)):null,host=el&&(el.dataset.view?el:el.closest('[data-view]')),v=host?host.dataset.view:'bar';document.querySelectorAll('[data-view]').forEach(x=>x.hidden=x.dataset.view!==v);
  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===v));
  if(!el||el===host||h==='#accueil'||h==='#boutique')scrollTo(0,0);else setTimeout(()=>el.scrollIntoView(),0);fill(document)};
