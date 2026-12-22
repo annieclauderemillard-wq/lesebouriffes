@@ -1,0 +1,312 @@
+<script>window.LIVE={ {%- paginate collections.all.products by 250 -%}{%- for p in collections.all.products -%}{{ p.handle | json }}:{ {%- if p.featured_image -%}"_img":{{ p.featured_image | image_url: width: 800 | prepend: 'https:' | json }},{%- endif -%}{%- for v in p.variants -%}{{ v.title | json }}:{"id":{{ v.id }},"price":{{ v.price | divided_by: 100.0 }},"avail":{{ v.available }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endpaginate -%} };</script>
+<div style="background:#141112;color:#F6D8CC;text-align:center;font-size:14px;padding:9px 16px;letter-spacing:.02em">Cueillette gratuite au salon de Varennes · Livraison partout au Québec</div>
+
+
+{%- if settings.annonce_active and settings.annonce_texte != blank -%}<div class="promo" role="region" aria-label="Promotion">{%- if settings.annonce_lien != blank -%}<a href="{{ settings.annonce_lien }}">{{ settings.annonce_texte }}</a>{%- else -%}{{ settings.annonce_texte }}{%- endif -%}</div><style>.promo{background:var(--deeper);color:#fff;text-align:center;font-size:14px;line-height:1.5;padding:9px 16px;letter-spacing:.02em}.promo a{color:#fff;text-decoration:underline;text-underline-offset:3px}</style>{%- endif -%}
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="logo" href="#accueil"><img src="{{ 'logo-noir.webp' | asset_url }}" alt="Les Ébouriffés Bar Capillaire" width="176" height="89"></a>
+  <nav class="nav" aria-label="Navigation principale">
+   <a href="#boutique" data-tab="bar">Boutique</a><a href="#profil" data-tab="profil">Mon profil</a><a href="#le-salon" data-tab="salon">Le salon</a>
+  </nav>
+  <button class="cart" type="button" aria-label="Panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 7h14l-1.2 12H6.2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b>0</b></button>
+  <button class="acct" type="button" aria-label="Se connecter ou créer un compte" data-acct><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="al" id="acctl">Se connecter</span></button>
+  <button class="askn" type="button" data-ask aria-label="Poser une question à Martine"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></svg><span class="al">Une question?</span></button>
+ </div>
+</header>
+
+
+
+<section data-view="bar" class="hs" id="accueil" aria-roledescription="carrousel" aria-label="À la une">
+ <div class="hs-s on" aria-roledescription="diapositive" aria-label="1 sur 3">
+  <img src="{{ 'hs-salon.webp' | asset_url }}" alt="Les postes de coiffure lumineux du salon Les Ébouriffés à Varennes" style="object-position:50% 58%" fetchpriority="high">
+  <div class="hs-c"><div class="in">
+   <span class="hs-k">Boutique en ligne · Salon de coiffure à Varennes</span>
+   <h1>Les produits du salon, <em>avec nos conseils</em></h1>
+   <p>Produits capillaires professionnels choisis par Martine. Cueillette au salon à Varennes ou livraison partout au Québec.</p>
+   <div class="acts"><a class="btn" href="#bar">Magasiner</a><a class="btn gh" href="#profil">Trouver mon profil</a></div>
+  </div></div>
+ </div>
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="2 sur 3">
+  <img src="{{ 'hs-dame.webp' | asset_url }}" alt="Cliente souriante au salon Les Ébouriffés" style="object-position:70% 30%" loading="lazy">
+  <div class="hs-c"><div class="in">
+   <span class="hs-k">Le quiz des Ébouriffés</span>
+   <h2>Quel Ébouriffé <em>es-tu?</em></h2>
+   <p>Treize questions, trois minutes. Martine te prépare tes paniers selon tes cheveux.</p>
+   <div class="acts"><a class="btn" href="#profil">Faire le quiz</a><a class="btn gh" href="#pdir">Voir les 15 profils</a></div>
+  </div></div>
+ </div>
+ <div class="hs-s" aria-roledescription="diapositive" aria-label="3 sur 3">
+  <img src="{{ 'hs-blonde.webp' | asset_url }}" alt="Cliente aux longs cheveux blonds ondulés, coiffée au salon Les Ébouriffés" style="object-position:70% 25%" loading="lazy">
+  <div class="hs-c"><div class="in">
+   <span class="hs-k">Couleur et soins au salon</span>
+   <h2>Le même éclat, <em>à la maison</em></h2>
+   <p>Les produits qu'on utilise sur vos cheveux au salon, avec nos conseils pour bien les utiliser chez vous.</p>
+   <div class="acts"><button class="btn" type="button" data-hsneed="Cheveux blonds">Cheveux blonds</button><a class="btn gh" href="#ph">Les incontournables</a></div>
+  </div></div>
+ </div>
+ 
+ 
+</section>
+<div data-view="bar" class="promise"><ul>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Livraison partout au Québec</li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Cueillette au salon à Varennes</li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Un conseil de Martine sur chaque produit</li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>Salon certifié Green Circle</li>
+
+ <li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Livraison partout au Québec</li>
+ <li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Cueillette au salon à Varennes</li>
+ <li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Un conseil de Martine sur chaque produit</li>
+ <li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>Salon certifié Green Circle</li>
+</ul></div>
+<section data-view="bar" class="band homeband" aria-labelledby="nh">
+ <div class="wrap">
+  <div class="shead"><div><h2 id="nh">Magasiner par besoin</h2><p>Dites-nous ce que vos cheveux demandent.</p></div><div class="nav2"><a href="#bar">Tout voir</a><button class="rbtn" type="button" data-rail="ntiles" data-dir="-1" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rbtn" type="button" data-rail="ntiles" data-dir="1" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="rail ntiles" id="ntiles"></div>
+ </div>
+</section>
+<section data-view="bar" class="band homeband" aria-labelledby="ph">
+ <div class="wrap">
+  <div class="shead"><div><h2 id="ph">Les incontournables du salon</h2><p>Ceux qu'on utilise sur vos cheveux, chaque jour.</p></div><div class="nav2"><button class="rbtn" type="button" data-rail="picks" data-dir="-1" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rbtn" type="button" data-rail="picks" data-dir="1" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="rail picks" id="picks"></div>
+ </div>
+</section>
+
+
+
+
+
+<section data-view="bar" class="band" id="bar" style="padding-top:clamp(20px,3vw,36px)">
+ <div class="wrap">
+  <div class="shead" style="margin-bottom:18px"><div><h2>Tous les produits</h2></div></div>
+  <div class="sb-top">
+    <div class="seg" role="tablist" aria-label="Magasiner par">
+     <button type="button" role="tab" data-mode="besoin">Par besoin</button>
+     <button type="button" role="tab" data-mode="type">Par produit</button>
+     <button type="button" role="tab" data-mode="profil">Par profil</button>
+     <i class="seg-ind" aria-hidden="true"></i>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Chercher</span><input id="fq" type="search" placeholder="Chercher un produit, une marque…" autocomplete="off"></label>
+   </div>
+  <div class="shopbar" id="shopbar">
+   <div class="needs" id="needs" role="group" aria-label="Choix"></div>
+   <div class="tools">
+    <button class="tbtn" type="button" id="fopen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtres<b id="fcount" hidden></b></button>
+    <button class="tbtn mine" type="button" id="fmine" aria-pressed="false">✦ Pour mon profil</button>
+    <div class="actives" id="actives"></div>
+    <span class="count" id="count"></span>
+    <label class="sel"><span class="vh">Trier</span><select id="fsort"><option value="">Nos suggestions</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option><option value="az">Nom, de A à Z</option></select></label>
+    <div class="dens" role="group" aria-label="Affichage"><button type="button" data-d="big" aria-label="Grandes cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button type="button" data-d="small" aria-label="Petites cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z"/></svg></button></div>
+   </div>
+  </div>
+  <div id="pfbar" hidden></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><b>Aucun produit ne correspond.</b><p>Essaie d'enlever un filtre, ou <a href="#" data-ask>écris à Martine</a> : elle va te trouver la bonne affaire.</p><button class="btn soft" type="button" data-clearall>Tout effacer</button></div>
+  <button class="btn soft" type="button" id="more" hidden>Voir plus</button>
+  <p class="note" style="margin-top:18px">Prix et produits en cours de validation avec le salon. Les photos officielles des produits sont à venir.</p>
+ </div>
+</section>
+<button class="ffab" type="button" id="ffab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtrer et trier<b id="ffabn"></b></button>
+<div class="layer" id="filters" hidden role="dialog" aria-modal="true" aria-label="Filtres"><div class="panel fpanel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="fp-in"><span class="kick">Affiner</span><h3 style="font-size:28px;margin:0 0 6px">Filtres</h3><div id="fgroups"></div></div><div class="fp-foot"><button class="btn soft" type="button" data-clearall>Tout effacer</button><button class="btn" type="button" data-close id="fapply">Voir les produits</button></div></div></div>
+
+
+<section data-view="bar" class="band mix reveal" id="melanges">
+ <div class="wrap">
+  <div class="head"><div><span class="kick">Les chouchous de Martine</span><h2 style="margin:0">Mélanges signature · Routines complètes</h2></div><p style="color:var(--deeper)">Trois produits qui vont bien ensemble, avec l'ordre dans lequel les utiliser.</p></div>
+  <div class="mixes" id="mixes"></div>
+ </div>
+</section>
+
+
+
+<section class="band quiz" id="profil" data-view="profil" hidden style="padding-top:clamp(36px,5vw,70px);min-height:80vh">
+ <div class="wrap">
+  <div class="qbox" id="qbox" aria-live="polite"></div>
+  <div class="pdir" id="pdir">
+   <div class="pdir-h"><span class="kick">Pas envie de faire le quiz?</span><h2 style="margin:0">Les 15 profils d'Ébouriffés</h2><p>Trouve celui qui te ressemble et va directement aux produits faits pour toi.</p></div>
+   <div class="pgrid" id="pgrid"></div>
+   <div class="plock" id="plock" hidden><div class="plock-in"><span class="plock-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Réservé aux membres</h3><p>Connecte-toi pour découvrir les 15 profils d'Ébouriffés et les produits faits pour chacun. C'est gratuit!</p><div class="acts"><button class="btn" type="button" data-auth="up">Créer mon compte</button><button class="btn soft" type="button" data-auth="in">Me connecter</button></div></div></div>
+  </div>
+ </div>
+</section>
+
+
+
+<section data-view="bar" class="band qteaser reveal" aria-label="Le quiz des Ébouriffés">
+ <div class="wrap">
+  <div><span class="kick" style="color:#E7A9A0">Tu hésites?</span><h2>Quel Ébouriffé <em>es-tu?</em></h2><p>Fais le quiz : treize questions, trois minutes. Martine te prépare tes paniers, et tu deviens membre du Club des Ébouriffés.</p><div class="mag-menu"><span>Le Coup de vent</span><span>L'Éclatant</span><span>La Tignasse</span><span>Le Sahara</span><span>Le Minimaliste</span><span>L'Artiste</span><span>L'Intemporel</span><span>Le Chanceux</span><span>Le Lustré</span><span>L'Équilibriste</span><span>Le Majestueux</span><span>L'Argenté</span><span>Le Précieux</span><span>Le Barbu</span></div></div>
+  <a class="btn" href="#profil">Je fais le quiz</a>
+ </div>
+</section>
+
+
+
+
+<div data-view="salon" hidden id="le-salon">
+<section class="band sv-hero">
+ <div class="wrap">
+  <div><span class="kick">Le salon · Varennes, depuis 2019</span><h1>Un salon de quartier qui prend le temps de vous écouter</h1><span class="full">Notre salon affiche complet</span><p style="color:var(--soft)">Depuis 2019, on accueille à Varennes une clientèle fidèle dans un salon lumineux et éco-responsable. Nos chaises sont pleines, alors on a ouvert la boutique en ligne pour que tout le monde puisse profiter de nos conseils.</p><a class="btn" href="#bar">Visiter la boutique</a></div>
+  <div class="pic" data-img="hero" data-cap="Le salon"></div>
+ </div>
+</section>
+
+<div class="trust" id="rive-sud"><div class="wrap">
+ <p>Un salon écoresponsable à Varennes, noté <span class="tag k">4,9 ★ sur Google</span> <span style="white-space:nowrap">et certifié <span class="tag g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></svg>Green Circle</span>.</span></p>
+ <p class="cities">On accueille toute la Rive-Sud : Boucherville, Sainte-Julie, Verchères, Saint-Amable, Contrecœur et les environs. Produits au salon ou livrés partout au Québec.</p>
+ <span class="sig">Martine et l'équipe des Ébouriffés</span>
+</div></div>
+
+<section class="band svc" id="services">
+ <div class="wrap">
+  <div class="shead"><div><span class="kick">Au salon</span><h2>Nos services et nos prix</h2><p>Nos prix de base. Pour une couleur ou des cheveux très longs, on en jase avant de commencer.</p></div></div>
+  <div class="svc-grid">
+   <div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="34" r="5"/><circle cx="14" cy="14" r="5"/><path d="M18 17l22 16M18 31l22-16"/></svg></i><h3>Coupe et mise en plis</h3><ul class="pl"><li><span>Coupe et mise en plis</span><b>70 $</b></li><li><span>Coupe seule</span><b>60 $</b></li><li><span>Mise en plis</span><b>45 $</b></li><li><span>Coupe homme</span><b>40 $</b></li></ul></div><div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="9"/><path d="M12 42c1-8 6-12 12-12s11 4 12 12"/><path d="M18 12c3 2 9 2 12-1"/></svg></i><h3>Enfants <small>14 ans et moins</small></h3><ul class="pl"><li><span>Cheveux longs</span><b>40 $</b></li><li><span>Cheveux courts</span><b>40 $</b></li><li><span>Coupe et mise en plis</span><b>60 $</b></li></ul></div><div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a18 18 0 1 0 0 36c3 0 4-2 3-4s0-5 3-5h5a7 7 0 0 0 7-7C42 14 34 6 24 6z"/><circle cx="15" cy="20" r="2"/><circle cx="23" cy="14" r="2"/><circle cx="32" cy="18" r="2"/><circle cx="14" cy="29" r="2"/></svg></i><h3>Couleur</h3><ul class="pl"><li><span>Couleur racine</span><b>70 $</b></li><li><span>Nuanceur seul</span><b>60 $</b></li><li><span>Mèches demi-tête</span><b>225 $</b></li><li><span>Mèches tête complète</span><b>275 $</b></li><li><span>Balayage <small>nuanceur compris</small></span><b>300 $</b></li></ul></div><div class="svc-c"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 9 12 15 12 22a12 12 0 0 1-24 0c0-7 6-13 12-22z"/><path d="M19 30a5 5 0 0 0 5 5"/></svg></i><h3>Soins</h3><ul class="pl"><li><span>Traitement</span><b>25 $</b></li><li><span>Botox capillaire</span><b>175 $</b></li><li><span>Nanoplastie</span><b>200 $</b></li><li><span>Extensions</span><b>Sur consultation</b></li></ul></div>
+  </div>
+  <div class="svc-foot"><span>Pour prendre rendez-vous, appelez-nous au <a href="tel:+14509292777">450 929-2777</a>.</span></div>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap story">
+  <div><span class="kick">Notre histoire</span><h2>Née en 2019, à Varennes</h2><p>Fondé en 2019 par Martine Dalpé, propriétaire et coiffeuse coloriste depuis près de 25 ans, Les Ébouriffés Bar Capillaire a ouvert ses portes sur la route 132, avec une idée simple : un salon où chaque tête est accueillie telle qu'elle est. Belle tignasse de lionne, afro incontrôlable ou cheveux raides comme de la broche à foin, on prend le temps de vous écouter avant de toucher à vos cheveux.</p><p>Dès le départ, Martine et son équipe ont fait un choix : exercer leur passion en étant engagées envers notre belle planète. Le salon est aujourd'hui certifié Green Circle.</p><p>En 2022, on soufflait nos 3 bougies autour d'un 5 à 7 avec nos clientes. Depuis, le bouche-à-oreille a fait le reste : l'équipe compte maintenant 6 stylistes, nos clientes nous recommandent à 100 %, et le salon affiche complet.</p></div>
+  <div class="pic" data-img="salon-postes" data-cap="Les postes du salon, à Varennes" style="aspect-ratio:16/9;align-self:center"></div>
+ </div>
+ 
+</section>
+<section class="band mission">
+ <div class="wrap"><span class="kick" style="color:var(--deeper)">Notre mission</span><blockquote>Être à l'écoute de nos clientes pour bien répondre à leurs besoins.</blockquote></div>
+</section>
+<section class="band">
+ <div class="wrap"><div class="head"><div><span class="kick">Comment on vous conseille</span><h2 style="margin:0">On vous écoute avant de vous vendre quoi que ce soit</h2></div><p>Au salon comme en ligne, c'est la même façon de faire.</p></div>
+  <div class="steps3">
+   <div><b>On vous pose des questions</b><p>Votre type de cheveux, votre couleur, ce que vous faites le matin et votre budget.</p></div>
+   <div><b>On vous montre comment faire</b><p>Combien en mettre, à quel moment, et les erreurs à éviter.</p></div>
+   <div><b>On ne vous pousse pas à acheter</b><p>Si le produit que vous avez déjà fait la job, on va vous le dire!</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band manif reveal" aria-label="Notre façon de conseiller">
+ <div class="wrap">
+  <span class="kick">Notre façon de faire</span>
+  <h2>On vous conseille juste ce qu'il vous faut.</h2>
+  <p class="lead">Les mêmes marques se vendent un peu partout, souvent en rabais. Mais personne là-bas ne regarde vos cheveux avant de vous conseiller. Nous, c'est ce qu'on fait tous les jours au salon, et c'est ce qu'on veut faire ici aussi.</p>
+  <div class="prom">
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i><b>Des conseils de vraies coiffeuses</b><p>Chaque fiche est écrite par Martine et son équipe. Vous avez une question? Martine vous répond elle-même.</p></div>
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9"/></svg></i><b>Le bon produit pour vous</b><p>On aime mieux vous voir repartir avec deux produits que vous allez vraiment utiliser qu'avec dix qui vont dormir sous l'évier!</p></div>
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 8v8"/></svg></i><b>Bon pour la planète aussi</b><p>Acheter juste ce qu'il faut, c'est moins de gaspillage. Ajoutez à ça nos formats litre, la cueillette au salon et notre certification Green Circle.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band eco">
+ <div class="wrap"><div class="head"><div><span class="kick" style="color:#4E6B4A">Nos engagements</span><h2 style="margin:0">Un salon éco-responsable</h2></div><p>Exercer notre passion en prenant soin de notre belle planète, c'est une valeur qui nous tient à cœur.</p></div>
+  <div class="grid4">
+   <div class="gc"><img src="{{ 'greencircle.webp' | asset_url }}" alt="Badge Green Circle Salons certifié" loading="lazy"><b>Certifié Green Circle Salons</b><p>Cheveux, papier d'aluminium, contenants et surplus de couleur sont récupérés et détournés des sites d'enfouissement.</p></div>
+   <div><b>Acheter juste ce qu'il faut</b><p>On vous conseille ce dont vous avez besoin. Moins de produits qui traînent, c'est moins de déchets.</p></div>
+   <div><b>Formats litre</b><p>Vos produits préférés en grand format, avec moins de plastique et une pompe à réutiliser.</p></div>
+   <div><b>Cueillette au salon</b><p>Commandez en ligne et passez chercher vos produits : moins de transport, moins d'emballage.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">À valider avec Martine : les matières récupérées et les autres gestes verts du salon.</p>
+ </div>
+</section>
+<section class="band mx reveal" id="martine">
+ <div class="wrap">
+  <div class="pic" data-img="martine" data-cap="Martine Dalpé, propriétaire et coiffeuse coloriste"></div>
+  <div>
+   <span class="kick">Derrière le comptoir</span>
+   <h2>Martine, propriétaire et coiffeuse coloriste</h2>
+   <p style="color:var(--soft)">Coiffeuse depuis près de 25 ans, Martine a ouvert Les Ébouriffés en 2019. Des cheveux de toutes sortes, elle en voit passer tous les jours, et elle sait quoi leur donner. Ici, elle vous partage ses meilleurs conseils pour choisir les bons produits et bien les utiliser à la maison.</p>
+   <blockquote>« Un bon produit mal utilisé, ça ne donne rien. Moi, je vous montre comment l'utiliser! »</blockquote>
+   <p class="note" style="margin-top:-8px">Citation à faire valider par Martine.</p>
+   <h3 style="margin-top:28px">Les mélanges de Martine · Vidéos</h3>
+   <p style="color:var(--soft);margin:0">De courtes vidéos où Martine vous montre comment faire, étape par étape. Bientôt ici et sur notre page Facebook.</p>
+   <div class="vids">
+    <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Le Dream Coat en 30 secondes</span></div>
+    <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Garder son blond lumineux</span></div>
+    <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Définir ses boucles</span></div>
+   </div>
+   <a class="btn soft" href="#ask" style="margin-top:26px" data-ask>Poser une question à Martine</a>
+  </div>
+ </div>
+</section>
+
+<section class="band reveal" id="conseils">
+ <div class="wrap">
+  <div class="head"><div><span class="kick">Nos trucs de coiffeuses</span><h2 style="margin:0">Les conseils de Martine</h2></div><p>Des petits trucs simples pour garder vos cheveux beaux entre deux visites.</p></div>
+  <div class="tips">
+   <details class="tip" style="background:var(--rose2)"><summary><span class="tg">Routine</span><h3>3 erreurs qui abîment vos cheveux</h3><span class="more">Lire les conseils +</span></summary><ul><li>Frotter avec la serviette : épongez plutôt en douceur.</li><li>Brosser les cheveux mouillés du haut vers le bas : démêlez à partir des pointes.</li><li>Laver à l'eau trop chaude : l'eau tiède préserve la couleur.</li></ul></details>
+   <details class="tip" style="background:var(--rose)"><summary><span class="tg">Coiffage</span><h3>La protection thermique, toujours</h3><span class="more">Lire les conseils +</span></summary><ul><li>Appliquez un protecteur avant le séchoir, le fer plat ou le fer à friser.</li><li>Gardez la chaleur sous 185 °C pour les cheveux colorés.</li><li>Laissez sécher à l'air à 80 % avant de sortir le séchoir.</li></ul></details>
+   <details class="tip" style="background:var(--paper)"><summary><span class="tg">Couleur</span><h3>Garder l'éclat de sa couleur</h3><span class="more">Lire les conseils +</span></summary><ul><li>Attendez 48 h avant le premier shampooing.</li><li>Choisissez un shampooing sans sulfates, pensé pour les cheveux colorés.</li><li>Un masque par semaine, et un shampooing sec pour espacer les lavages.</li></ul></details>
+  </div>
+  <p class="note" style="margin-top:16px">Textes de départ inspirés des publications du salon, à faire valider par l'équipe.</p>
+ </div>
+</section>
+
+<section class="band quotes reveal" aria-label="Avis de clientes">
+ <div class="wrap">
+  <div style="color:var(--deep);letter-spacing:4px;margin-bottom:18px">★★★★★</div>
+  <blockquote>« Joëlle est une coiffeuse d'expérience et c'est pour moi la meilleure, ça fait plus de 15 ans que je la suis ! »</blockquote>
+  <cite>Une cliente, avis Google · 4,9 sur 5 selon 36 avis</cite>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap"><div class="head"><div><span class="kick">Derrière le comptoir</span><h2 style="margin:0">L'équipe</h2></div><p>Notre équipe est formée de 6 stylistes passionnées, toujours prêtes à vous conseiller.</p></div>
+  <figure class="teamph"><img src="{{ 'equipe.webp' | asset_url }}" alt="Les 6 stylistes de l'équipe des Ébouriffés au comptoir du salon" loading="lazy"></figure>
+ </div>
+</section>
+<section class="band" style="background:var(--paper)">
+ <div class="wrap story">
+  <div><span class="kick">Cueillette au salon</span><h2>Nous trouver</h2><p style="color:var(--ink)">1623, route 132, local 2<br>Varennes (Québec) J3X 1P7<br>450 929-2777 · salon@lesebouriffesbarcapillaire.com</p><p><a href="https://www.facebook.com/lesebouriffesbarcapillaire/">Facebook</a> · <a href="https://www.instagram.com/les_ebouriffes_bar_capillaire/">Instagram</a> · <a href="https://www.google.com/maps/search/?api=1&query=1623+route+132+Varennes+QC">Itinéraire</a></p></div>
+  <div><h3 style="font-size:20px;margin:0">Heures de cueillette</h3><table class="hours" id="hours"></table></div>
+ </div>
+</section>
+</div>
+
+
+
+<section class="band news" style="padding-block:clamp(56px,7vw,96px)">
+ <span class="kick" style="color:#fbe2e2">Infolettre</span>
+ <h2>Le carnet de Martine</h2>
+ <p>Une fois par mois : un truc de Martine en vidéo, une routine pour la saison et les nouveautés du Bar.</p>
+ <form id="nl"><label for="em" style="position:absolute;left:-9999px">Courriel</label><input id="em" type="email" required placeholder="Votre courriel"><button class="btn light" type="submit">Je m'inscris</button></form>
+ <div class="ok" id="ok" role="status"></div>
+</section>
+
+
+<footer class="band foot">
+ <img src="{{ 'logo-noir.webp' | asset_url }}" alt="Les Ébouriffés Bar Capillaire" width="300" height="152" loading="lazy">
+ <b>Au plaisir de vous ébouriffer</b>
+ Les Ébouriffés Bar Capillaire · Salon de coiffure écoresponsable · 1623, route 132, local 2, Varennes (Québec) J3X 1P7 · 450-929-2777<br>Clients de Varennes, Boucherville, Sainte-Julie, Verchères, Saint-Amable, Contrecœur et de toute la Rive-Sud · Livraison partout au Québec<br><small>Prototype par Stratégie Pragmatik, décembre 2026</small>
+</footer>
+
+
+<div class="layer" id="fiche" hidden role="dialog" aria-modal="true" aria-label="Fiche produit"><div class="panel fiche"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll" id="fbody"></div><div class="foot2"><b id="fprice"></b><button class="btn" type="button" id="fadd">Ajouter au panier</button></div></div></div>
+<div class="layer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Panier"><div class="panel cartp"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div class="body"><h3 style="margin:0 0 10px">Votre panier</h3><div id="lines"></div><div id="extras"></div></div></div><div class="foot2" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Sous-total</span><span id="subtotal">0,00 $</span></div><a class="btn" id="pay" href="#" aria-disabled="true">Passer à la caisse</a><p class="note" style="margin:0">Cueillette gratuite au salon ou livraison au Québec. Taxes et livraison calculées à la caisse.</p></div></div></div>
+
+
+<div class="layer" id="ask" hidden role="dialog" aria-modal="true" aria-label="Poser une question à Martine"><div class="panel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div style="padding:30px 26px" id="askwrap">
+ <span class="kick">On est là pour toi</span><h3 style="font-size:26px;margin-bottom:6px;padding-right:40px">Pose ta question à Martine</h3><p style="color:var(--soft);font-size:15px;margin-top:0">Martine te répond elle-même, habituellement en 48 h. Avec près de 25 ans d'expérience en coiffure, aucune question n'est de trop!</p>
+ <form id="askf" method="post" action="/contact#contact_form" accept-charset="UTF-8" style="display:grid;gap:14px;margin-top:14px" novalidate><input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓"><input type="hidden" name="contact[Produit]" id="askprodv">
+  <div><div class="lbl">Ta question porte sur...</div><div class="asktopics">
+   <label><input type="radio" name="contact[Sujet]" value="Un produit" checked><span>Un produit</span></label>
+   <label><input type="radio" name="contact[Sujet]" value="Ma routine"><span>Ma routine</span></label>
+   <label><input type="radio" name="contact[Sujet]" value="Ma commande"><span>Ma commande ou la cueillette</span></label>
+   <label><input type="radio" name="contact[Sujet]" value="Le salon"><span>Le salon</span></label>
+  </div></div>
+  <div class="askprod" id="askprod" hidden><span>À propos de : <b id="askprodn"></b></span><button type="button" id="askprodx">Retirer</button></div>
+  <label>Ta question<textarea name="contact[body]" data-k="q" required rows="4" placeholder="Ex. : Mes cheveux sont fins et colorés. Est-ce que ce shampooing est trop lourd pour moi?"></textarea></label>
+  <label class="askfile"><span id="askfn">Une photo de tes cheveux aide beaucoup Martine (optionnel)</span><b>Ajouter une photo</b><input type="file" data-k="photo" accept="image/*"></label>
+  <div class="askrow"><label>Ton prénom<input name="contact[name]" data-k="prenom" required autocomplete="given-name"></label><label>Ton courriel<input name="contact[email]" data-k="email" type="email" required autocomplete="email"></label></div>
+  <div><div class="lbl">On te répond par...</div><div class="askvia"><label><input type="radio" name="contact[Réponse par]" data-k="via" value="courriel" checked>Courriel</label><label><input type="radio" name="contact[Réponse par]" data-k="via" value="texto">Texto</label></div></div>
+  <label id="asktel" hidden>Ton numéro de cellulaire<input name="contact[phone]" data-k="tel" type="tel" autocomplete="tel" placeholder="450 555-1234"></label>
+  <button class="btn" type="submit">Envoyer ma question</button>
+  <p class="note" id="askerr" role="alert" style="margin:0;color:var(--deeper)"></p>
+  <p class="note" style="margin:0">Démo : sur la boutique Shopify, ta question arrivera directement au salon.</p>
+ </form>
+</div></div></div></div>
+
+<div class="layer" id="acctp" hidden role="dialog" aria-modal="true" aria-label="Mon compte"><div class="panel"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div style="padding:30px 26px" id="acctbody"></div></div></div></div>
+
+<div id="toast" role="status" aria-live="polite" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--deeper);color:#fff;padding:12px 20px;border-radius:40px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60;max-width:90vw"></div>
+{% schema %}
+{"name":"Site Les Ébouriffés","settings":[]}
+{% endschema %}

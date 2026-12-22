@@ -50,7 +50,7 @@ const render=()=>{let rows,tot,n;
  else{rows=demo.map(x=>[x.n,x.q,x.p*x.q]);tot=rows.reduce((s,r)=>s+r[2],0);n=demo.reduce((s,x)=>s+x.q,0);PAY.href='#';PAY.setAttribute('aria-disabled','true');PAY.textContent='Caisse disponible au lancement'}
  $('.cart b').textContent=n;
  $('#lines').innerHTML=rows.length?rows.map(r=>`<div class="line"><span>${esc(r[0])} <small>× ${r[1]}</small></span><b>${money(r[2])}</b></div>`).join(''):'<p class="note">Votre panier est vide. Créez votre profil capillaire ou parcourez la carte.</p>';
- $('#subtotal').textContent=money(tot)};
+ $('#subtotal').textContent=money(tot);extras(live&&cart?cart.items.map(i=>i.handle):demo.map(d=>d.h),tot)};
 const getCart=()=>fetch('/cart.js',{headers:{Accept:'application/json'}}).then(r=>r.json()).then(c=>{cart=c;render()});
 const add=(hs,label,vi)=>{const xs=hs.map(h=>byH[h]).filter(Boolean);if(!xs.length)return;
  const pick=x=>x.v[vi==null?(x.dv||0):vi]||x.v[0];
@@ -98,6 +98,10 @@ window.SHOPCTX={{"customer":{{% if customer %}}{{"first_name":{{{{ customer.firs
 """
 # le site utilise déjà <title> statique : on le remplace par le titre Shopify sur les pages produit
 open(f'{OUT}/layout/theme.liquid','w',encoding='utf-8').write(layout)
+PROMO='''{%- if settings.annonce_active and settings.annonce_texte != blank -%}<div class="promo" role="region" aria-label="Promotion">{%- if settings.annonce_lien != blank -%}<a href="{{ settings.annonce_lien }}">{{ settings.annonce_texte }}</a>{%- else -%}{{ settings.annonce_texte }}{%- endif -%}</div><style>.promo{background:var(--deeper);color:#fff;text-align:center;font-size:14px;line-height:1.5;padding:9px 16px;letter-spacing:.02em}.promo a{color:#fff;text-decoration:underline;text-underline-offset:3px}</style>{%- endif -%}
+'''
+assert body.count('<header class="top" id="top">')==1
+body=body.replace('<header class="top" id="top">',PROMO+'<header class="top" id="top">')
 open(f'{OUT}/sections/site.liquid','w',encoding='utf-8').write('<script>window.LIVE={ '+LIVE_LIQ+' };</script>\n'+body.strip()+"""
 {% schema %}
 {"name":"Site Les Ébouriffés","settings":[]}
@@ -110,8 +114,9 @@ for t in ['index','product','collection','list-collections','cart','page','page.
 open(f'{OUT}/layout/password.liquid','w').write("""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ shop.name }}</title>{{ content_for_header }}<style>body{font-family:Raleway,Arial,sans-serif;background:#FBEFEA;color:#141112;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}input,button{font:16px Raleway,Arial,sans-serif;padding:12px 16px;border-radius:30px;border:1px solid #d9c4bc}button{background:#8E3B46;color:#fff;border:0;cursor:pointer}</style></head><body>{{ content_for_layout }}</body></html>""")
 open(f'{OUT}/templates/password.liquid','w').write("""{% layout 'password' %}<div><img src="{{ 'logo-noir.webp' | asset_url }}" alt="{{ shop.name }}" width="260"><h1 style="font-weight:500">La nouvelle boutique arrive bientôt</h1><p>Les Ébouriffés · Varennes</p>{% form 'storefront_password' %}{{ form.errors | default_errors }}<input type="password" name="password" placeholder="Mot de passe"> <button type="submit">Entrer</button>{% endform %}</div>""")
 open(f'{OUT}/templates/gift_card.liquid','w').write("""{% layout none %}<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Carte-cadeau</title>{{ content_for_header }}</head><body style="font-family:Arial;text-align:center;padding:40px"><h1>Carte-cadeau {{ shop.name }}</h1><p>Solde : {{ gift_card.balance | money }}</p><p>Code : <b>{{ gift_card.code | format_code }}</b></p></body></html>""")
-open(f'{OUT}/config/settings_schema.json','w').write(json.dumps([{"name":"theme_info","theme_name":"Les Ébouriffés","theme_version":"1.0.0","theme_author":"Stratégie Pragmatik","theme_documentation_url":"https://pragmatik.ca","theme_support_url":"https://pragmatik.ca"}],ensure_ascii=False))
-open(f'{OUT}/config/settings_data.json','w').write(json.dumps({"current":{}}))
+open(f'{OUT}/config/settings_schema.json','w').write(json.dumps([{"name":"theme_info","theme_name":"Les Ébouriffés","theme_version":"1.0.0","theme_author":"Stratégie Pragmatik","theme_documentation_url":"https://pragmatik.ca","theme_support_url":"https://pragmatik.ca"},
+ {"name":"Bannière promo","settings":[{"type":"paragraph","content":"Bande en haut de toutes les pages, pour une promo ou une annonce (ex. Vendredi fou, Fêtes)."},{"type":"checkbox","id":"annonce_active","label":"Afficher la bannière","default":True},{"type":"text","id":"annonce_texte","label":"Texte","default":"La boutique en ligne est ouverte! 10 % sur ta 1re commande avec le code BIENVENUE10 · Livraison gratuite dès 75 $"},{"type":"url","id":"annonce_lien","label":"Lien (facultatif)"}]}],ensure_ascii=False))
+open(f'{OUT}/config/settings_data.json','w').write(json.dumps({"current":{"annonce_active":True,"annonce_texte":"La boutique en ligne est ouverte! 10 % sur ta 1re commande avec le code BIENVENUE10 · Livraison gratuite dès 75 $"}},ensure_ascii=False))
 open(f'{OUT}/locales/fr.default.json','w').write(json.dumps({"general":{"title":"Les Ébouriffés"}},ensure_ascii=False))
 z='/home/claude/theme/Les Ebouriffes - theme Shopify.zip'
 if os.path.exists(z): os.remove(z)

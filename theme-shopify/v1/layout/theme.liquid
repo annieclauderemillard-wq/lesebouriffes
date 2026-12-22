@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if template.name == 'index' %}<title>Les Ébouriffés | Salon de coiffure à Varennes et produits capillaires professionnels</title>{% else %}<title>{{ page_title }} | Les Ébouriffés</title>{% endif %}
+<meta name="description" content="Salon de coiffure écoresponsable à Varennes, sur la Rive-Sud. Boutique en ligne de produits capillaires professionnels (Redken, K18, Design.Me) avec les conseils de nos coiffeuses. Cueillette au salon ou livraison partout au Québec.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="Les Ébouriffés Bar Capillaire">
+<meta property="og:title" content="Les Ébouriffés | Salon de coiffure à Varennes et boutique en ligne">
+<meta property="og:description" content="Produits capillaires professionnels choisis par nos coiffeuses, avec leurs conseils. Fais le quiz : quel Ébouriffé es-tu?">
+<meta property="og:image" content="{{ 'hero.webp' | asset_url }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Les Ébouriffés Bar Capillaire","description":"Salon de coiffure écoresponsable certifié Green Circle et boutique en ligne de produits capillaires professionnels.","url":"https://www.lesebouriffesbarcapillaire.com/","telephone":"+1-450-929-2777","email":"salon@lesebouriffesbarcapillaire.com","image":"{{ 'hero.webp' | asset_url }}","address":{"@type":"PostalAddress","streetAddress":"1623, route 132, local 2","addressLocality":"Varennes","addressRegion":"QC","postalCode":"J3X 1P7","addressCountry":"CA"},"areaServed":["Varennes","Boucherville","Sainte-Julie","Verchères","Saint-Amable","Contrecœur","Rive-Sud de Montréal","Québec"],"sameAs":["https://www.facebook.com/lesebouriffesbarcapillaire","https://www.instagram.com/les_ebouriffes_bar_capillaire/"],"foundingDate":"2019"}</script>
+<meta name="claude:search" content="Boutique en ligne d'un bar capillaire de Varennes : produits de coiffure professionnels classés par besoin, fiches conseil de nos coiffeuses avec mode d'emploi et accords, compte client avec profil capillaire et paniers proposés, mélanges signature en ensemble et panier. Style doux et zen, rose poudré, titres Montserrat arrondis comme le logo.">
+<link rel="icon" href="{{ 'logo-192.png' | asset_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="{{ canonical_url }}">
+{{ 'site.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body>
+{{ content_for_layout }}
+<script>
+window.IMGB={{ 'hero.webp' | asset_url | split: 'hero.webp' | first | json }};
+window.SHOPCTX={"customer":{% if customer %}{"first_name":{{ customer.first_name | json }},"email":{{ customer.email | json }}}{% else %}null{% endif %},"login":{{ routes.account_login_url | append: '?return_url=/%23profil' | json }},"register":{{ routes.account_register_url | append: '?return_url=/%23profil' | json }},"logout":{{ routes.account_logout_url | json }},"account":{{ routes.account_url | json }}};
+{% if template.name == 'product' %}window.OPENH={{ product.handle | json }};{% endif %}
+{% if template.name == 'cart' %}window.OPENCART=true;{% endif %}
+</script>
+<script src="{{ 'site.js' | asset_url }}"></script>
+</body>
+</html>

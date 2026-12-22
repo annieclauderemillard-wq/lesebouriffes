@@ -46,6 +46,7 @@ b,strong{font-weight:600}a{color:inherit}
 .head p{max-width:34em;margin:0;color:var(--soft)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.freebar{margin:14px 0 4px}.freebar p{margin:0 0 6px;font-size:14px}.freebar i{display:block;height:6px;border-radius:3px;background:var(--rose2);overflow:hidden}.freebar span{display:block;height:100%;background:var(--deep)}
 </style>
 </head>
 <body>
@@ -856,7 +857,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 #pay[aria-disabled]{opacity:.55;cursor:not-allowed}
 </style>
 <div class="layer" id="fiche" hidden role="dialog" aria-modal="true" aria-label="Fiche produit"><div class="panel fiche"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll" id="fbody"></div><div class="foot2"><b id="fprice"></b><button class="btn" type="button" id="fadd">Ajouter au panier</button></div></div></div>
-<div class="layer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Panier"><div class="panel cartp"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div class="body"><h3 style="margin:0 0 10px">Votre panier</h3><div id="lines"></div></div></div><div class="foot2" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Sous-total</span><span id="subtotal">0,00 $</span></div><a class="btn" id="pay" href="#" aria-disabled="true">Passer à la caisse</a><p class="note" style="margin:0">Cueillette gratuite au salon ou livraison au Québec. Taxes et livraison calculées à la caisse.</p></div></div></div>
+<div class="layer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Panier"><div class="panel cartp"><button class="x" type="button" data-close aria-label="Fermer">×</button><div class="scroll"><div class="body"><h3 style="margin:0 0 10px">Votre panier</h3><div id="lines"></div><div id="extras"></div></div></div><div class="foot2" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Sous-total</span><span id="subtotal">0,00 $</span></div><a class="btn" id="pay" href="#" aria-disabled="true">Passer à la caisse</a><p class="note" style="margin:0">Cueillette gratuite au salon ou livraison au Québec. Taxes et livraison calculées à la caisse.</p></div></div></div>
 <style>
 #askf [hidden]{display:none!important}
 #askf .lbl{font-size:13px;font-weight:500;margin-bottom:8px;color:var(--ink)}
@@ -919,6 +920,14 @@ const MIX=[
  {n:'La Boucle parfaite',f:'Pour des boucles définies, rebondies et sans frisottis.',items:['shampooing-boucles-acidic-bonding-curls','revitalisant-boucles-acidic-bonding-curls','creme-sans-rincage-acidic-bonding-curls']},
  {n:'La Réparation intense',f:'Pour les cheveux abîmés par la décoloration et la chaleur.',items:['shampooing-reparateur-acidic-bonding-concentrate','revitalisant-reparateur-acidic-bonding-concentrate','masque-liquide-5-minutes-acidic-bonding-concentrate']}];
 const byH=Object.fromEntries(CAT.map(x=>[x.h,x]));Object.entries(ALIAS).forEach(([a,h])=>{if(!byH[a]&&byH[h])byH[a]=byH[h]});
+/* ---- Suggestions : livraison gratuite + compléter la routine ---- */
+const FREE=75;
+const extras=(hs,tot)=>{const el=$('#extras');if(!el)return;if(!hs.length){el.innerHTML='';return}
+ const reste=FREE-tot;const bar=`<div class="freebar"><p>${reste>0?`Plus que <b>${money(reste)}</b> pour la livraison gratuite`:`<b>Livraison gratuite débloquée!</b> Postes Canada ou livraison locale.`}</p><i><span style="width:${Math.min(100,tot/FREE*100)}%"></span></i></div>`;
+ const inC=new Set(hs),seen=new Set(),sug=[];hs.forEach(h=>{const x=byH[h];(x&&x.pair||[]).forEach(k=>{const y=byH[k];if(y&&!inC.has(y.h)&&!seen.has(y.h)){seen.add(y.h);sug.push(y)}})});
+ el.innerHTML=bar+(sug.length?`<div class="sec"><h4>POUR COMPLÉTER TA ROUTINE</h4><div class="pairs">${sug.slice(0,3).map(y=>`<button type="button" data-addx="${esc(y.h)}"><span>${esc(y.n)}</span><b style="font-weight:500">${money(y.p)} · Ajouter</b></button>`).join('')}</div></div>`:'')};
+const alike=x=>{const ex=new Set([x.h,...(x.pair||[])]);return CAT.filter(y=>!ex.has(y.h)&&(y.needs||[y.need]).includes(x.need)).sort((a,b)=>(b.b===x.b)-(a.b===x.b)).slice(0,4)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-addx]');if(b){e.preventDefault();add([b.dataset.addx])}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n).toFixed(2).replace('.',',')+' $';
 const $=s=>document.querySelector(s);
@@ -989,6 +998,7 @@ const showFiche=h=>{const x=byH[h];if(!x)return;curP=x;curV=x.dv||0;
  <button class="btn soft" type="button" data-ask data-prod="${esc(x.n)}" style="margin-top:16px;width:100%">Une question sur ce produit? Demande à Martine</button>
  <div class="sec vid"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>La vidéo du geste arrive bientôt.</span></div>
  ${x.pair.length?`<div class="sec"><h4>ACCORDS PARFAITS</h4><div class="pairs">${x.pair.map(h=>byH[h]).filter(Boolean).map(y=>`<button type="button" data-go="${esc(y.h)}"><span>${esc(y.n)}</span><b style="font-weight:500">${money(y.p)}</b></button>`).join('')}</div></div>`:''}
+ ${(()=>{const al=alike(x);return al.length?`<div class="sec"><h4>VOUS AIMEREZ AUSSI</h4><div class="pairs">${al.map(y=>`<button type="button" data-go="${esc(y.h)}"><span>${esc(y.n)}</span><b style="font-weight:500">${money(y.p)}</b></button>`).join('')}</div></div>`:''})()}
  </div>`;
  $('#fprice').textContent=money(x.v[curV].p);fill($('#fbody'));$('#fbody').scrollTop=0;if($('#fiche').hidden)open('fiche')};
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){showFiche(o.dataset.open);return}const g=e.target.closest('[data-go]');if(g)showFiche(g.dataset.go);const a=e.target.closest('[data-ask]');if(a){e.preventDefault();openAsk(a.dataset.prod||'')}});
@@ -1005,7 +1015,7 @@ const render=()=>{let rows,tot,n;
  else{rows=demo.map(x=>[x.n,x.q,x.p*x.q]);tot=rows.reduce((s,r)=>s+r[2],0);n=demo.reduce((s,x)=>s+x.q,0);PAY.href='#';PAY.setAttribute('aria-disabled','true');PAY.textContent=live?'Passer à la caisse':'Caisse disponible au lancement'}
  $('.cart b').textContent=n;
  $('#lines').innerHTML=rows.length?rows.map(r=>`<div class="line"><span>${esc(r[0])} <small>× ${r[1]}</small></span><b>${money(r[2])}</b></div>`).join(''):'<p class="note">Votre panier est vide. Créez votre profil capillaire ou parcourez la carte.</p>';
- $('#subtotal').textContent=money(tot)};
+ $('#subtotal').textContent=money(tot);extras(cart?[]:demo.map(d=>d.h),tot)};
 const add=(hs,label,vi)=>{const xs=hs.map(h=>byH[h]).filter(Boolean);if(!xs.length)return;
  if(live&&xs.every(x=>x.vid)){const lines=xs.map(x=>({merchandiseId:x.vid,quantity:1}));
   const q=cart?sf(`mutation($c:ID!,$l:[CartLineInput!]!){cartLinesAdd(cartId:$c,lines:$l){cart{${FIELDS}}}}`,{c:cart.id,l:lines}).then(d=>d.cartLinesAdd.cart):sf(`mutation($l:[CartLineInput!]){cartCreate(input:{lines:$l}){cart{${FIELDS}}}}`,{l:lines}).then(d=>d.cartCreate.cart);
