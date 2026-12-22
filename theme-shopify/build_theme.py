@@ -18,6 +18,7 @@ assert '<script>' not in body
 lq=lambda t: re.sub(r'(["\'])img/([\w\-.]+)\1',lambda k:k.group(1)+"{{ '"+k.group(2)+"' | asset_url }}"+k.group(1),t)
 head=lq(head); body=lq(body)
 head=re.sub(r'(<title>.*?</title>)',lambda k:'{% if template.name == \'index\' %}'+k.group(1)+'{% else %}<title>{{ page_title }} | Les Ébouriffés</title>{% endif %}',head,count=1,flags=re.S)
+exec(open('/home/claude/theme/seo_patch.py',encoding='utf-8').read())
 # images : JS
 js=js.replace("'img/'","IMGB").replace("'img/${","'${IMGB}${").replace('src="img/','src="${IMGB}')
 assert 'img/' not in js.replace('cdn.shopify.com',''), [k for k in re.findall(r'.{30}img/.{30}',js)]
