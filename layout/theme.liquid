@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if template.name == 'index' %}<title>Les Ébouriffés | Salon de coiffure à Varennes et produits capillaires professionnels</title>{% else %}<title>{{ page_title }} | Les Ébouriffés</title>{% endif %}
+{%- liquid
+ assign seo_desc = "Salon de coiffure écoresponsable à Varennes, sur la Rive-Sud. Boutique en ligne de produits capillaires professionnels (Redken, K18, Design.Me) avec les conseils de nos coiffeuses. Cueillette au salon ou livraison partout au Québec."
+ if template.name == 'product' and product.description != blank
+  assign seo_desc = product.description | strip_html | strip_newlines | truncate: 158
+ elsif template.name == 'collection' and collection.description != blank
+  assign seo_desc = collection.description | strip_html | strip_newlines | truncate: 158
+ elsif template.name == 'collection'
+  assign seo_desc = 'Produits capillaires professionnels ' | append: collection.title | append: ', choisis par Martine au salon Les Ébouriffés de Varennes. Cueillette au salon ou livraison au Québec.'
+ elsif page_description != blank and template.name != 'index'
+  assign seo_desc = page_description | truncate: 158
+ endif
+-%}
+<meta name="description" content="{{ seo_desc | escape }}">
+{% if template.name == 'product' %}<meta property="og:type" content="product"><meta property="product:price:amount" content="{{ product.price | divided_by: 100.0 }}"><meta property="product:price:currency" content="CAD">{% else %}<meta property="og:type" content="website">{% endif %}<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="Les Ébouriffés Bar Capillaire">
+{% if template.name == 'index' %}<meta property="og:title" content="Les Ébouriffés | Salon de coiffure à Varennes et boutique en ligne">{% else %}<meta property="og:title" content="{{ page_title | escape }} | Les Ébouriffés">{% endif %}
+{% if template.name == 'index' %}<meta property="og:description" content="Produits capillaires professionnels choisis par nos coiffeuses, avec leurs conseils. Fais le quiz : quel Ébouriffé es-tu?">{% else %}<meta property="og:description" content="{{ seo_desc | escape }}">{% endif %}
+{% if template.name == 'product' and product.featured_image %}<meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}"><meta property="og:image:alt" content="{{ product.featured_image.alt | default: product.title | escape }}">{% else %}<meta property="og:image" content="{{ 'hero.webp' | asset_url }}">{% endif %}<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Les Ébouriffés Bar Capillaire","description":"Salon de coiffure écoresponsable certifié Green Circle et boutique en ligne de produits capillaires professionnels.","url":"https://www.lesebouriffesbarcapillaire.com/","telephone":"+1-450-929-2777","email":"salon@lesebouriffesbarcapillaire.com","image":"{{ 'hero.webp' | asset_url }}","address":{"@type":"PostalAddress","streetAddress":"1623, route 132, local 2","addressLocality":"Varennes","addressRegion":"QC","postalCode":"J3X 1P7","addressCountry":"CA"},"areaServed":["Varennes","Boucherville","Sainte-Julie","Verchères","Saint-Amable","Contrecœur","Rive-Sud de Montréal","Québec"],"sameAs":["https://www.facebook.com/lesebouriffesbarcapillaire","https://www.instagram.com/les_ebouriffes_bar_capillaire/"],"foundingDate":"2019"}</script>
+<link rel="icon" href="{{ 'logo-192.png' | asset_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+{%- if template.name == 'product' -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ product.title | json }},"description":{{ product.description | strip_html | strip_newlines | truncate: 500 | json }},"brand":{"@type":"Brand","name":{{ product.vendor | json }}},{% if product.featured_image %}"image":[{% for img in product.images limit: 4 %}"https:{{ img | image_url: width: 1200 }}"{% unless forloop.last %},{% endunless %}{% endfor %}],{% endif %}"sku":{{ product.selected_or_first_available_variant.sku | json }},"url":{{ shop.url | append: product.url | json }},"category":{{ product.type | json }},"offers":[{% for v in product.variants %}{"@type":"Offer","name":{{ v.title | json }},"sku":{{ v.sku | json }},"price":"{{ v.price | divided_by: 100.0 }}","priceCurrency":"CAD","availability":"https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}","url":{{ shop.url | append: v.url | json }},"seller":{"@type":"Organization","name":"Les Ébouriffés Bar Capillaire"}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":{{ shop.url | json }}}{% if product.type != blank %},{"@type":"ListItem","position":2,"name":{{ product.type | json }},"item":{{ shop.url | append: '/collections/' | append: product.type | handleize | json }}}{% endif %},{"@type":"ListItem","position":{% if product.type != blank %}3{% else %}2{% endif %},"name":{{ product.title | json }}}]}</script>
+{%- endif -%}
+<link rel="canonical" href="{{ canonical_url }}">
+{{ 'site.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body>
+{{ content_for_layout }}
+<script>
+window.IMGB={{ 'hero.webp' | asset_url | split: 'hero.webp' | first | json }};
+window.SHOPCTX={"customer":{% if customer %}{"first_name":{{ customer.first_name | json }},"email":{{ customer.email | json }}}{% else %}null{% endif %},"login":{{ routes.account_login_url | append: '?return_url=/%23profil' | json }},"register":{{ routes.account_register_url | append: '?return_url=/%23profil' | json }},"logout":{{ routes.account_logout_url | json }},"account":{{ routes.account_url | json }}};
+{% if template.name == 'product' %}window.OPENH={{ product.handle | json }};{% endif %}
+{% if template.name == 'cart' %}window.OPENCART=true;{% endif %}
+</script>
+<script src="{{ 'site.js' | asset_url }}"></script>
+</body>
+</html>

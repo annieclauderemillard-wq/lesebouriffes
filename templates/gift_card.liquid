@@ -1,0 +1,1 @@
+{% layout none %}<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Carte-cadeau</title>{{ content_for_header }}</head><body style="font-family:Arial;text-align:center;padding:40px"><h1>Carte-cadeau {{ shop.name }}</h1><p>Solde : {{ gift_card.balance | money }}</p><p>Code : <b>{{ gift_card.code | format_code }}</b></p></body></html>
