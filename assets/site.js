@@ -82,11 +82,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape')layers.filter(l=>!l.hidden).f
 let curP=null;
 let curV=0;const fmtBtns=x=>x.v.length>1?`<div class="fmts" role="radiogroup" aria-label="Format">${x.v.map((v,i)=>`<button type="button" role="radio" data-vi="${i}" aria-checked="${i===curV}"><b>${esc(v.f)}</b>${v.l&&v.l!=='Régulier'?`<small>${esc(v.l)}</small>`:''}<span>${money(v.p)}</span></button>`).join('')}</div>`:'';
 const showFiche=h=>{const x=byH[h];if(!x)return;curP=x;curV=x.dv||0;
- $('#fbody').innerHTML=`${pic(x)}<div class="body"><span class="note">${esc(x.b)}${x.v.length>1?'':' · '+esc(x.fmt)}</span><h3>${esc(x.n)}</h3><div id="fmtsw">${fmtBtns(x)}</div><p style="margin:0;color:var(--soft);font-size:15px">${esc(x.d)}</p>
+ $('#fbody').innerHTML=`${pic(x)}<div class="body"><span class="note">${esc(x.b)}${x.v.length>1?'':' · '+esc(x.fmt)}</span><h3>${esc(x.n)}</h3><div id="fmtsw">${fmtBtns(x)}</div><div class="sec"><h4>RENSEIGNEMENTS SUR LE PRODUIT</h4><p>${esc(x.d)}</p></div>${x.ben?`<div class="sec"><h4>BIENFAITS</h4><ul class="ben">${x.ben.split(/\n+/).filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
  <div class="sec"><h4>POUR QUI</h4><p>${esc(x.who)}</p></div>
  <div class="sec"><h4>COMMENT L'UTILISER</h4><p>${esc(x.how)}</p></div>
  <div class="sec word"><h4>LE CONSEIL DE MARTINE</h4><p>« ${esc(x.tip)} »</p><small>Martine, propriétaire des Ébouriffés</small></div>
- <div class="sec"><h4>L'ERREUR À ÉVITER</h4><p>${esc(x.avoid)}</p></div>
+ <div class="sec"><h4>L'ERREUR À ÉVITER</h4><p>${esc(x.avoid)}</p></div>${x.ing?`<details class="sec ingd"><summary><h4>INGRÉDIENTS</h4></summary><p class="ing">${esc(x.ing)}</p></details>`:''}
  <button class="btn soft" type="button" data-ask data-prod="${esc(x.n)}" style="margin-top:16px;width:100%">Une question sur ce produit? Demande à Martine</button>
  <div class="sec vid"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>La vidéo du geste arrive bientôt.</span></div>
  ${x.pair.length?`<div class="sec"><h4>ACCORDS PARFAITS</h4><div class="pairs">${x.pair.map(h=>byH[h]).filter(Boolean).map(y=>`<button type="button" data-go="${esc(y.h)}"><span>${esc(y.n)}</span><b style="font-weight:500">${money(y.p)}</b></button>`).join('')}</div></div>`:''}
@@ -100,7 +100,7 @@ $('#fbody').addEventListener('click',e=>{const b=e.target.closest('[data-vi]');i
 /* ---- Panier ---- */
 let cart=null,demo=[],live=false;
 const LIVE=window.LIVE||{};
-CAT.forEach(x=>{const L=LIVE[x.h];if(!L)return;const ks=Object.keys(L).filter(k=>k!=='_img');x.v.forEach(v=>{const m=L[v.f]||(ks.length===1?L[ks[0]]:null);if(m){v.id=m.id;v.p=m.price;v.ok=m.avail}});x.p=x.v[x.dv||0].p;if(L._img)x.img=L._img;live=true});
+CAT.forEach(x=>{const L=LIVE[x.h];if(!L)return;const ks=Object.keys(L).filter(k=>k[0]!=='_');x.v.forEach(v=>{const m=L[v.f]||(ks.length===1?L[ks[0]]:null);if(m){v.id=m.id;v.p=m.price;v.ok=m.avail}});x.p=x.v[x.dv||0].p;if(L._img)x.img=L._img;if(L._ben)x.ben=L._ben;if(L._ing)x.ing=L._ing;live=true});
 const PAY=$('#pay');
 const render=()=>{let rows,tot,n;
  if(live&&cart){rows=cart.items.map(i=>[i.product_title+(i.variant_title&&i.variant_title!=='Default Title'?' · '+i.variant_title:''),i.quantity,i.final_line_price/100]);tot=cart.items_subtotal_price/100;n=cart.item_count;PAY.href='/checkout';if(n){PAY.removeAttribute('aria-disabled')}else PAY.setAttribute('aria-disabled','true');PAY.textContent='Passer à la caisse'}
@@ -346,15 +346,15 @@ document.addEventListener('click',e=>{const au=e.target.closest('[data-auth]');i
 
 /* ---- Divers ---- */
 const ASKHTML=$('#askwrap').innerHTML;let askProd='';
-const askInit=()=>{const f=$('#askf');f.addEventListener('submit',askSubmit);f.addEventListener('change',e=>{if(e.target.dataset.k==='photo'&&e.target.files[0])$('#askfn').textContent='Photo : '+e.target.files[0].name;if(e.target.dataset.k==='via')$('#asktel').hidden=e.target.value!=='texto';$('#asktel input').required=!$('#asktel').hidden});$('#askprodx').onclick=()=>{askProd='';$('#askprod').hidden=true;$('#askprodv').value=''}};
-const openAsk=prod=>{$('#askwrap').innerHTML=ASKHTML;askInit();askProd=prod;const f=$('#askf');const K=k=>f.querySelector(`[data-k=${k}]`);if(prod){$('#askprodn').textContent=prod;$('#askprod').hidden=false;$('#askprodv').value=prod}if(acct){K('prenom').value=acct.prenom||'';K('email').value=acct.email||''}open('ask');setTimeout(()=>K('q').focus(),350)};
+const askInit=()=>{const f=$('#askf');if(!f)return;f.addEventListener('submit',askSubmit);f.addEventListener('change',e=>{if(e.target.dataset.k==='photo'&&e.target.files[0])$('#askfn').textContent='Photo : '+e.target.files[0].name;if(e.target.dataset.k==='via')$('#asktel').hidden=e.target.value!=='texto';$('#asktel input').required=!$('#asktel').hidden});$('#askprodx').onclick=()=>{askProd='';$('#askprod').hidden=true;$('#askprodv').value=''}};
+const openAsk=prod=>{if($('#askwrap .globo-formbuilder')){open('ask');return}$('#askwrap').innerHTML=ASKHTML;askInit();askProd=prod;const f=$('#askf');const K=k=>f.querySelector(`[data-k=${k}]`);if(prod){$('#askprodn').textContent=prod;$('#askprod').hidden=false;$('#askprodv').value=prod}if(acct){K('prenom').value=acct.prenom||'';K('email').value=acct.email||''}open('ask');setTimeout(()=>K('q').focus(),350)};
 const askSubmit=e=>{e.preventDefault();const f=e.target;const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));if(bad){$('#askerr').textContent=bad.dataset.k==='q'?'Écris ta question avant d\'envoyer.':bad.dataset.k==='email'?'Vérifie ton courriel.':bad.dataset.k==='tel'?'Ajoute ton numéro pour recevoir un texto.':'Ajoute ton prénom.';bad.focus();return}
  if(window.Shopify&&window.Shopify.shop){f.submit();return}
  const pr=esc(f.querySelector('[data-k=prenom]').value.trim());$('#askwrap').innerHTML=`<div class="askdone"><i><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h3 style="font-size:24px">Merci ${pr}!</h3><p style="color:var(--soft)">Ta question est bien partie. Martine te répond par ${f.querySelector('[data-k=via]:checked').value==='texto'?'texto':'courriel'}, habituellement en 48 h.</p><button class="btn soft" type="button" data-close>Retour à la boutique</button></div>`};
 askInit();
 document.addEventListener('click',e=>{if(e.target.closest('[data-cookies]')){if(window.privacyBanner&&window.privacyBanner.showPreferences)window.privacyBanner.showPreferences();else toast('Les préférences de témoins s\'ouvriront sur la boutique en ligne.')}});
 if(/customer_posted=true/.test(location.search))setTimeout(()=>{const o=$('#ok');if(o)o.textContent='Merci! Tu es inscrit·e au carnet de Martine.';toast('Merci! Tu es inscrit·e au carnet de Martine.')},400);$('#nl').addEventListener('submit',e=>{if(window.SHOPCTX)return;e.preventDefault();$('#ok').textContent='Merci ! (démo : l\'inscription sera reliée à Shopify Email)';e.target.reset()});
-const H=[['Lundi','9 h à 21 h'],['Mardi','9 h à 21 h'],['Mercredi','9 h à 21 h'],['Jeudi','9 h à 21 h'],['Vendredi','9 h à 16 h'],['Samedi','8 h à 15 h'],['Dimanche','Fermé']];
+const H=[['Lundi','9 h à 21 h'],['Mardi','9 h à 21 h'],['Mercredi','9 h à 21 h'],['Jeudi','9 h à 21 h'],['Vendredi','9 h à 16 h'],['Samedi','8 h à 14 h'],['Dimanche','Fermé']];
 const d=(new Date().getDay()+6)%7;
 $('#hours').innerHTML=H.map((h,i)=>`<tr class="${i===d?'today':''}"><td>${h[0]}${i===d?' · aujourd\'hui':''}</td><td>${h[1]}</td></tr>`).join('');
 const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>40),{passive:true});
