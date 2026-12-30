@@ -4,7 +4,7 @@
    PICTURE: arche rose avec les produits du salon et un portrait, pastille conseil.
    COLOUR and TYPE: rose poudré dominant #F6D8CC, rose vif poudré #E7A9A0, rose profond #B5606B en accent, encre prune #3B2A2E ; Montserrat (comme le logo) + Raleway légère.
    LAYOUT: boutique au premier plan, carte par besoin, fiches en panneau latéral, empilé sous 600px. */
-:root{color-scheme:light;--bg:#FFF7F4;--paper:#fff;--ink:#1E1A1B;--soft:#8C7377;--rose:#F6D8CC;--rose2:#FCEBE5;--rose3:#E7A9A0;--deep:#B5606B;--deeper:#8E4552;--line:#F1DED8}
+:root{color-scheme:light;--bg:#FFF7F4;--paper:#fff;--ink:#1E1A1B;--soft:#5E4A4E;--rose:#F6D8CC;--rose2:#FCEBE5;--rose3:#E7A9A0;--deep:#B5606B;--deeper:#8E4552;--line:#F1DED8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Raleway,system-ui,sans-serif;overflow-x:clip}
@@ -29,6 +29,9 @@ b,strong{font-weight:600}a{color:inherit}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 .freebar{margin:14px 0 4px}.freebar p{margin:0 0 6px;font-size:14px}.freebar i{display:block;height:6px;border-radius:3px;background:var(--rose2);overflow:hidden}.freebar span{display:block;height:100%;background:var(--deep)}
+.nlcons{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;margin-top:10px;text-align:left;flex-basis:100%}.nlcons a{color:inherit}.foot .legal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:14px 0 8px;font-size:14px}.foot .legal a,.foot .legal button{color:inherit;font:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.news .nlcons{color:#E9CFC8;justify-content:center}.news .nlcons input{flex:0 0 auto;min-height:0;width:18px;height:18px;padding:0;margin:2px 0 0;accent-color:#F2B8AE}
+@media(min-width:761px) and (max-width:1180px){.top .al{display:none}.top .wrap{gap:16px}.nav{gap:22px}.top .acct,.top .askn{padding-inline:12px}}
 
 
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -596,3 +599,22 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .askdone{text-align:center;padding:30px 10px}
 .askdone i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--rose2);color:var(--deeper);margin:0 auto 14px}
 @media(max-width:520px){.askrow{grid-template-columns:1fr}}
+
+.seo-pg{padding:28px max(6vw,18px) 8px;max-width:1200px;margin:0 auto}.seo-desc h2,.seo-desc h3,.seo-desc h4{font-size:17px;margin:14px 0 4px;color:var(--ink)}.seo-pg .crumbs{font-size:13px;color:var(--soft);margin-bottom:14px}.seo-pg .crumbs a{color:inherit}.seo-grid{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:28px;align-items:start}.seo-grid img{width:100%;height:auto;border-radius:18px;background:#fff}.seo-pg h1{font-size:clamp(28px,4vw,40px)}.seo-price{font-weight:500;margin:0 0 10px}.seo-desc{color:var(--soft);max-width:60em}.seo-list{columns:2 260px;padding-left:18px;color:var(--soft)}.seo-list a{color:var(--ink)}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sv-hero h2.h1{font-size:clamp(40px,5vw,62px);margin:0 0 18px}@media(max-width:640px){.seo-grid{grid-template-columns:1fr}.seo-grid img{max-width:200px}}
+/* Retouches Martine, 29 déc. 2026 */
+.slogan{font-family:Montserrat,sans-serif;font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.3;color:var(--deeper);margin:6px 0 22px}
+.svc-c .from{align-self:flex-end;font:500 11px Raleway,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 -4px}
+.ecox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:stretch}
+.gcbig{background:#fff;border-radius:22px;padding:28px;display:flex;gap:24px;align-items:center}
+.gcbig img{width:150px;height:auto;flex:none}
+.gcbig b{display:block;font:400 22px/1.2 Montserrat,sans-serif;color:#4E6B4A;margin-bottom:8px}
+.gcbig p{margin:0;color:var(--ink);font-size:16px}
+.ecoi-w{background:#fff;border-radius:22px;padding:24px 28px}
+.ecoi-w h3{font:400 19px Montserrat,sans-serif;color:#4E6B4A;margin:0 0 16px}
+.ecoi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ecoi li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;font-size:14px;color:var(--ink)}
+.ecoi svg{width:60px;height:60px;padding:12px;border-radius:50%;background:#EEF2EA;color:#4E6B4A}
+.sec .ben{margin:0;padding-left:18px}.sec .ben li{margin-bottom:4px}
+.ingd summary{list-style:none;cursor:pointer}.ingd summary::-webkit-details-marker{display:none}.ingd summary h4::after{content:" +"}.ingd[open] summary h4::after{content:" −"}
+.ing{font-size:13px;line-height:1.55;color:var(--soft);margin:6px 0 0}
+@media(max-width:760px){.ecox{grid-template-columns:1fr}.ecoi{grid-template-columns:repeat(2,minmax(0,1fr))}.gcbig{padding:22px}.gcbig img{width:110px}}
