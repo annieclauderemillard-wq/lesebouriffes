@@ -4,7 +4,7 @@
    PICTURE: arche rose avec les produits du salon et un portrait, pastille conseil.
    COLOUR and TYPE: rose poudré dominant #F6D8CC, rose vif poudré #E7A9A0, rose profond #B5606B en accent, encre prune #3B2A2E ; Montserrat (comme le logo) + Raleway légère.
    LAYOUT: boutique au premier plan, carte par besoin, fiches en panneau latéral, empilé sous 600px. */
-:root{color-scheme:light;--bg:#FFF7F4;--paper:#fff;--ink:#1E1A1B;--soft:#5E4A4E;--rose:#F6D8CC;--rose2:#FCEBE5;--rose3:#E7A9A0;--deep:#B5606B;--deeper:#8E4552;--line:#F1DED8}
+:root{color-scheme:light;--bg:#FFF7F4;--paper:#fff;--ink:#1E1A1B;--soft:#5E4A4E;--rose:#F6D8CC;--rose2:#FCEBE5;--rose3:#E7A9A0;--deep:#AD5864;--deeper:#8E4552;--line:#F1DED8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Raleway,system-ui,sans-serif;overflow-x:clip}
@@ -656,3 +656,5 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:1
 .cartp .pairs button span{min-width:0;flex:1 1 auto}.cartp .pairs button b{flex:none}
 .pl li.ext{flex-wrap:wrap}.pl li.ext small{flex-basis:100%;margin-top:4px}
 .cartp .pairs button b{white-space:normal;text-align:right;max-width:46%}
+.svc-foot a.btn{color:#fff;text-decoration:none}
+.prod .row{flex-wrap:wrap}.prod .row .p{flex:none}
